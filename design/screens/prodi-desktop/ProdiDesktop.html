@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Studi — Institut Teknologi Banjarmasin (ITB Banjarmasin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Utama (Shell Identik) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg min-h-20 py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#0F2942"/>
+            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+          </svg>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight hidden sm:inline">Institut Teknologi Banjarmasin</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md">
+          <a href="../beranda-desktop/BerandaDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Beranda</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Profil</a>
+          <a href="../detail-fakultas-desktop/DetailFakultasDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Fakultas</a>
+          <a href="#prodi" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary border-b-2 border-biru-aksen py-1 whitespace-nowrap">Prodi</a>
+          <a href="../pascasarjana-desktop/PascasarjanaDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Pascasarjana</a>
+          <a href="../riset-desktop/RisetDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Riset dan Publikasi</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#fasilitas" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Fasilitas</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Berita dan Pengumuman</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru-aksen transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="prodi" class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-navy-utama text-putih-bersih py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-putih-bersih font-medium">Program Studi</span>
+          </nav>
+
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-putih-bersih text-balance">
+              Direktori Program Studi (S1, S2 &amp; S3)
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-container-high text-pretty">
+              Jelajahi seluruh program studi sarjana, magister, dan doktor di bawah 5 fakultas dan Sekolah Interdisiplin Institut Teknologi Banjarmasin lengkap dengan status akreditasi, prospek karier, dan ringkasan kurikulum.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blok 4 Kartu Statistik (Tepat di Bawah Header Biru Tua) -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Program Studi</span>
+              <p class="font-display text-headline-lg text-light-primary tabular-nums">47</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">5 Fakultas &amp; Interdisiplin</span>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Program Sarjana (S1)</span>
+              <p class="font-display text-headline-lg text-light-primary tabular-nums">18</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Jenjang Sarjana &amp; Terapan</span>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_book</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Program Magister (S2)</span>
+              <p class="font-display text-headline-lg text-light-primary tabular-nums">17</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">5 Fakultas &amp; Interdisiplin</span>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">workspace_premium</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Program Doktor (S3)</span>
+              <p class="font-display text-headline-lg text-light-primary tabular-nums">12</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Riset &amp; Inovasi Lanjutan</span>
+            </div>
+            <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">biotech</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Grid Program Studi -->
+      <section class="py-section bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+
+          <!-- Panel Filter Fakultas & Jenjang -->
+          <div class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+              <!-- Filter Fakultas -->
+              <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+                <label for="filter-fakultas" class="font-label text-label-md text-light-on-surface">Filter Fakultas</label>
+                <select id="filter-fakultas" onchange="resetPageAndFilter()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-biru-aksen focus:ring-biru-aksen">
+                  <option value="all">Semua Fakultas</option>
+                  <option value="ft">Fakultas Teknik</option>
+                  <option value="fti">Fakultas Teknologi Informasi</option>
+                  <option value="feb">Fakultas Ekonomi dan Bisnis</option>
+                  <option value="fpp">Fakultas Pertambangan dan Perminyakan</option>
+                  <option value="fmipa">FMIPA</option>
+                  <option value="interdisiplin">Sekolah Interdisiplin</option>
+                </select>
+              </div>
+
+              <!-- Filter Jenjang -->
+              <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Filter Jenjang</span>
+                <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Filter Jenjang">
+                  <button type="button" onclick="setJenjang('all')" id="btn-jenjang-all" class="px-4 py-2 rounded font-label text-label-md bg-light-secondary text-light-on-secondary transition-colors">Semua</button>
+                  <button type="button" onclick="setJenjang('S1')" id="btn-jenjang-S1" class="px-4 py-2 rounded font-label text-label-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">S1</button>
+                  <button type="button" onclick="setJenjang('S2')" id="btn-jenjang-S2" class="px-4 py-2 rounded font-label text-label-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">S2</button>
+                  <button type="button" onclick="setJenjang('S3')" id="btn-jenjang-S3" class="px-4 py-2 rounded font-label text-label-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">S3</button>
+                </div>
+              </div>
+
+              <!-- Jumlah Hasil -->
+              <div class="lg:col-span-2 flex items-center lg:justify-end">
+                <span id="prodi-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">47 Program Studi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Program Studi (Maks 6 kartu per halaman: 2 baris x 3 kolom) -->
+          <div id="prodi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Rendered by script -->
+          </div>
+
+          <!-- Navigasi Paginasi (otomatis disembunyikan bila hasil <= 6) -->
+          <nav id="prodi-pagination" aria-label="Navigasi Halaman Program Studi" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+            <span id="pagination-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan 1–6 dari 47 program studi</span>
+            <div id="pagination-controls" class="flex flex-wrap items-center gap-gutter-xs"></div>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Detail Program Studi (/prodi/{slug}) -->
+      <section id="detail-prodi-section" class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span id="detail-jenjang" class="px-3 py-1 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1 • Sarjana</span>
+                <span id="detail-akreditasi" class="px-3 py-1 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Unggul (BAN-PT)</span>
+                <span id="detail-fakultas-badge" class="font-label text-label-md text-light-secondary">FMIPA</span>
+              </div>
+              <h2 id="detail-nama" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                Ilmu Komputer
+              </h2>
+            </div>
+            <span id="detail-kode" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kode Prodi: 55201 • Gelar: S.Kom.</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Kolom Kiri: Data Prodi & Prospek Karier -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface">Data Program Studi</h3>
+                <dl class="grid grid-cols-2 gap-gutter-md">
+                  <div>
+                    <dt class="font-body text-body-sm text-light-on-surface-variant">Jenjang &amp; Gelar</dt>
+                    <dd id="detail-gelar" class="font-title text-title-md text-light-on-surface">S1 (S.Kom.)</dd>
+                  </div>
+                  <div>
+                    <dt class="font-body text-body-sm text-light-on-surface-variant">Masa Studi</dt>
+                    <dd id="detail-masa" class="font-title text-title-md text-light-on-surface tabular-nums">8 Semester (144 SKS)</dd>
+                  </div>
+                  <div>
+                    <dt class="font-body text-body-sm text-light-on-surface-variant">Status Akreditasi</dt>
+                    <dd id="detail-akred-sk" class="font-title text-title-md text-success">Unggul (SK 1420/2025)</dd>
+                  </div>
+                  <div>
+                    <dt class="font-body text-body-sm text-light-on-surface-variant">Fakultas Induk</dt>
+                    <dd id="detail-fak-induk" class="font-title text-title-md text-light-on-surface">FMIPA</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-light-on-surface">Prospek Kerja &amp; Karier Lulusan</h3>
+                <ul id="detail-karier" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc pl-5">
+                  <li>Data Scientist &amp; Machine Learning Engineer</li>
+                  <li>Software Architect &amp; Cloud Systems Engineer</li>
+                  <li>Peneliti Komputasi Ilmiah &amp; Analis Sistem Cerdas</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Ringkasan Kurikulum -->
+            <div class="lg:col-span-7 p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-light-on-surface">Ringkasan Kurikulum</h3>
+                <span class="font-label text-label-sm text-light-secondary">Kurikulum Berbasis OBE</span>
+              </div>
+              <p id="detail-deskripsi" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Program Studi Ilmu Komputer memadukan fondasi matematika komputasi, algoritma cerdas, dan rekayasa sistem skala besar untuk menjawab kebutuhan riset dan industri digital.
+              </p>
+
+              <div id="detail-kurikulum" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-xs">
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-secondary">Tahap Dasar (Sem 1–2)</span>
+                  <p class="font-body text-body-sm text-light-on-surface">Kalkulus, Aljabar Linear, Algoritma &amp; Pemrograman, Logika Komputasi.</p>
+                </div>
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-secondary">Tahap Inti (Sem 3–5)</span>
+                  <p class="font-body text-body-sm text-light-on-surface">Struktur Data, Kecerdasan Buatan, Basis Data Terdistribusi, Sistem Operasi.</p>
+                </div>
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-secondary">Konsentrasi (Sem 6–8)</span>
+                  <p class="font-body text-body-sm text-light-on-surface">Deep Learning, Komputasi Awan, Magang Industri, dan Skripsi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Gelap (#0F2942) -->
+    <footer class="bg-navy-utama text-putih-bersih">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+              <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+              <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
+              <span class="font-body text-body-sm text-light-surface-container-high">Institut Teknologi Banjarmasin</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-surface-container-high max-w-sm">
+            Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin, Kalimantan Selatan 70123
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <span>Telepon: (0511) 3304-812</span>
+            <span>Email: info@itb-banjarmasin.ac.id</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Navigasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <li><a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih">Beranda</a></li>
+            <li><a href="../detail-fakultas-desktop/DetailFakultasDesktop.html" class="hover:text-putih-bersih">Daftar Fakultas</a></li>
+            <li><a href="#prodi" class="hover:text-putih-bersih">Program Studi</a></li>
+            <li><a href="../riset-desktop/RisetDesktop.html" class="hover:text-putih-bersih">Riset &amp; Publikasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Sistem Informasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <li><a href="#siakad" class="hover:text-putih-bersih">SIAKAD ITB Banjarmasin</a></li>
+            <li><a href="#elearning" class="hover:text-putih-bersih">E-Learning Kampus</a></li>
+            <li><a href="#repository" class="hover:text-putih-bersih">Repository Riset</a></li>
+            <li><a href="#pmb" class="hover:text-putih-bersih">Portal Penerimaan Mahasiswa Baru</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const prodiData = [
+      // S1 (18 Program)
+      { slug: 'teknik-sipil', nama: 'Teknik Sipil', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S1', gelar: 'S.T.', kode: '22201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1125/2025', deskripsi: 'Perancangan struktur bangunan tahan gempa, geoteknik tanah lunak/gambut, dan tata air.', karier: ['Structural & Geotechnical Engineer', 'Manajer Proyek Konstruksi', 'Konsultan Tata Air'], kurikulum: ['Mekanika Teknik, Gambar Rekayasa', 'Analisis Struktur, Geoteknik Lahan Basah', 'Manajemen Konstruksi, Jembatan, Skripsi'] },
+      { slug: 'teknik-mesin', nama: 'Teknik Mesin', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S1', gelar: 'S.T.', kode: '21201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1128/2025', deskripsi: 'Konversi energi, sistem mekanikal, termodinamika terapan, dan manufaktur presisi.', karier: ['Mechanical & Energy Engineer', 'Manufacturing Operations Lead', 'Reliability & Maintenance Engineer'], kurikulum: ['Statika, Kinematika, Material Teknik', 'Termodinamika, Mekanika Fluida', 'Desain Mesin, Manufaktur CNC, Skripsi'] },
+      { slug: 'teknik-elektro', nama: 'Teknik Elektro', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S1', gelar: 'S.T.', kode: '20201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0812/2024', deskripsi: 'Sistem tenaga listrik, otomasi industri, elektronika daya, dan kendali cerdas.', karier: ['Power Systems Engineer', 'Automation & Control Specialist', 'Smart Grid & IoT Engineer'], kurikulum: ['Rangkaian Listrik, Elektronika Dasar', 'Sistem Kendali, Mesin Listrik', 'Otomasi Industri, Energi Terbarukan, Skripsi'] },
+      { slug: 'arsitektur', nama: 'Arsitektur', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S1', gelar: 'S.Ars.', kode: '23201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0845/2024', deskripsi: 'Perancangan arsitektur tropis berkelanjutan dan tata ruang tepian sungai Kalimantan.', karier: ['Arsitek Profesional (IAI)', 'Urban & Waterfront Designer', 'Konsultan Bangunan Hijau'], kurikulum: ['Estetika Bentuk, Studio Perancangan Dasar', 'Arsitektur Tropis & Lahan Basah', 'Perancangan Kota, BIM, Tugas Akhir'] },
+      { slug: 'teknik-informatika', nama: 'Teknik Informatika', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Kom.', kode: '55202', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1502/2025', deskripsi: 'Pengembangan perangkat lunak enterprise, keamanan siber, dan rekayasa jaringan terdistribusi.', karier: ['Full-Stack Software Engineer', 'Cybersecurity & Penetration Tester', 'DevOps & Site Reliability Engineer'], kurikulum: ['Pemrograman Terstruktur, Arsitektur Komputer', 'Rekayasa Perangkat Lunak, Keamanan Jaringan', 'Sistem Terdistribusi, Cloud DevOps, Skripsi'] },
+      { slug: 'sistem-informasi', nama: 'Sistem Informasi', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Kom.', kode: '57201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1508/2025', deskripsi: 'Tata kelola TI korporasi, sistem ERP, dan analitik intelijen bisnis.', karier: ['System & Business Analyst', 'IT Governance & ERP Consultant', 'Product Manager'], kurikulum: ['Dasar Sistem Informasi, Basis Data', 'Analisis Proses Bisnis, ERP Enterprise', 'Tata Kelola TI, Business Intelligence, Skripsi'] },
+      { slug: 'rekayasa-perangkat-lunak', nama: 'Rekayasa Perangkat Lunak', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Tr.Kom.', kode: '58301', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0901/2024', deskripsi: 'Pengembangan aplikasi web, mobile, pengujian otomatis, dan praktik DevOps terapan.', karier: ['Mobile & Web Application Developer', 'QA Automation Engineer', 'Platform Engineer'], kurikulum: ['Pemrograman Web & Mobile Dasar', 'Arsitektur Microservices, UI/UX Engineering', 'CI/CD Pipeline, Magang Industri, Tugas Akhir'] },
+      { slug: 'manajemen', nama: 'Manajemen', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.M.', kode: '61201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 0632/2024', deskripsi: 'Manajemen strategis, rantai pasok industri, dan kepemimpinan bisnis berbasis analitik.', karier: ['Operations & Supply Chain Manager', 'Product & Brand Strategist', 'Konsultan Manajemen Bisnis'], kurikulum: ['Pengantar Bisnis, Ekonomi Mikro & Makro', 'Manajemen Keuangan, Pemasaran Digital', 'Manajemen Strategis, Kewirausahaan, Skripsi'] },
+      { slug: 'akuntansi', nama: 'Akuntansi', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.Ak.', kode: '62201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 0640/2024', deskripsi: 'Akuntansi keuangan korporasi, audit sistem informasi, dan perpajakan digital.', karier: ['Akuntan Publik & Auditor Internal', 'Financial Controller', 'Tax & Risk Advisory Consultant'], kurikulum: ['Pengantar Akuntansi, Hukum Bisnis', 'Akuntansi Keuangan Menengah, Audit TI', 'Akuntansi Forensik, Perpajakan, Skripsi'] },
+      { slug: 'bisnis-digital', nama: 'Bisnis Digital', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.Bns.', kode: '61209', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0920/2024', deskripsi: 'E-commerce, ekonomi platform, pemasaran berbasis data, dan inovasi startup teknologi.', karier: ['Digital Growth Strategist', 'E-Commerce Operations Lead', 'Venture & Startup Analyst'], kurikulum: ['Ekosistem Ekonomi Digital, Dasar Pemasaran', 'Analitik Konsumen, Fintech & Platform', 'Inkubasi Startup, Growth Hacking, Skripsi'] },
+      { slug: 'teknik-pertambangan', nama: 'Teknik Pertambangan', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S1', gelar: 'S.T.', kode: '31201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1290/2025', deskripsi: 'Eksplorasi mineral, perencanaan tambang terbuka, K3 pertambangan, dan reklamasi pascatambang.', karier: ['Mine Planning & Operations Engineer', 'Geotechnical & Blasting Specialist', 'Ahli Reklamasi & K3 Pertambangan'], kurikulum: ['Geologi Dasar, Mekanika Batuan', 'Metode Penambangan, Pengolahan Galian', 'Perencanaan Tambang, Reklamasi, Skripsi'] },
+      { slug: 'teknik-perminyakan', nama: 'Teknik Perminyakan', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S1', gelar: 'S.T.', kode: '32201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0871/2024', deskripsi: 'Teknik reservoir, pengeboran terarah, produksi migas, dan transisi energi bersih.', karier: ['Reservoir & Drilling Engineer', 'Production Operations Specialist', 'Energy Transition Analyst'], kurikulum: ['Geologi Migas, Fluida Reservoir', 'Teknik Pengeboran, Teknik Produksi', 'Simulasi Reservoir, Geotermal, Skripsi'] },
+      { slug: 'teknik-geofisika', nama: 'Teknik Geofisika', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S1', gelar: 'S.T.', kode: '33201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0875/2024', deskripsi: 'Pemetaan bawah permukaan, survei seismik, dan eksplorasi sumber daya alam berkelanjutan.', karier: ['Exploration Geophysicist', 'Seismic Data Processor', 'Environmental Geohazard Analyst'], kurikulum: ['Fisika Bumi, Geologi Struktur', 'Metode Seismik, Geolistrik & Gravitasi', 'Inversi Geofisika, Eksplorasi, Skripsi'] },
+      { slug: 'kimia', nama: 'Kimia', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S1', gelar: 'S.Si.', kode: '47201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 0884/2024', deskripsi: 'Kimia material energi, biokimia lahan basah, dan analisis instrumen laboratorium industri.', karier: ['Analis Laboratorium Industri & Lingkungan', 'Peneliti Material & Energi Terbarukan', 'Quality Control Manufaktur'], kurikulum: ['Kimia Dasar, Fisika Dasar, Matematika', 'Kimia Organik, Kimia Analitik', 'Kimia Lahan Basah, Riset Skripsi'] },
+      { slug: 'biologi', nama: 'Biologi', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S1', gelar: 'S.Si.', kode: '46201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 0912/2024', deskripsi: 'Konservasi biodiversitas tropis Kalimantan, bioteknologi mikroba, dan ekologi perairan.', karier: ['Ahli Konservasi & Ekologi Lingkungan', 'Peneliti Bioteknologi & Mikrobiologi', 'Konsultan AMDAL'], kurikulum: ['Biologi Sel, Genetika Dasar', 'Ekologi Tropis, Mikrobiologi Terapan', 'Bioteknologi Industri, Konservasi, Skripsi'] },
+      { slug: 'ilmu-komputer', nama: 'Ilmu Komputer', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S1', gelar: 'S.Kom.', kode: '55201', masa: '8 Semester (144 SKS)', akreditasi: 'Unggul', sk: 'SK 1420/2025', deskripsi: 'Algoritma komputasi, kecerdasan buatan, pembelajaran mesin, dan sistem cerdas.', karier: ['Data Scientist & ML Engineer', 'Software Architect & Cloud Engineer', 'Peneliti Komputasi Ilmiah'], kurikulum: ['Kalkulus, Aljabar Linear, Pemrograman', 'Struktur Data, Kecerdasan Buatan', 'Deep Learning, Komputasi Awan, Skripsi'] },
+      { slug: 'matematika', nama: 'Matematika', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S1', gelar: 'S.Mat.', kode: '44201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0751/2024', deskripsi: 'Pemodelan matematika terapan, statistika aktuaria, dan riset operasi.', karier: ['Aktuaris & Analis Risiko Keuangan', 'Quantitative Analyst & Data Modeler', 'Peneliti Riset Operasi'], kurikulum: ['Analisis Real, Probabilitas', 'Persamaan Diferensial, Statistika Matematis', 'Pemodelan Stokastik, Aktuaria, Skripsi'] },
+      { slug: 'fisika', nama: 'Fisika', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S1', gelar: 'S.Si.', kode: '45201', masa: '8 Semester (144 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0803/2024', deskripsi: 'Instrumentasi elektronika, fisika material energi, dan sistem sensor pemantauan lingkungan.', karier: ['Insinyur Instrumentasi & Kalibrasi', 'Peneliti Material Energi', 'Spesialis Sensor IoT Lingkungan'], kurikulum: ['Mekanika Klasik, Elektromagnetika', 'Fisika Kuantum, Elektronika Instrumentasi', 'Fisika Material Energi, Sensor, Skripsi'] },
+
+      // S2 (17 Program: 15 dari 5 Fakultas + 2 Sekolah Interdisiplin)
+      { slug: 'magister-teknik-sipil', nama: 'Magister Teknik Sipil', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S2', gelar: 'M.T.', kode: '22101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0411/2025', deskripsi: 'Riset lanjutan rekayasa infrastruktur lahan basah, geoteknik gambut, dan manajemen aset.', karier: ['Lead Geotechnical Specialist', 'Konsultan Ahli Infrastruktur Nasional', 'Dosen & Peneliti Teknik Sipil'], kurikulum: ['Metodologi Riset Rekayasa, Mekanika Lanjut', 'Rekayasa Tanah Lunak & Hidraulika', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-teknik-mesin', nama: 'Magister Teknik Mesin', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S2', gelar: 'M.T.', kode: '21101', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0415/2025', deskripsi: 'Konversi energi terbarukan, material komposit industri, dan dinamika sistem termal.', karier: ['Principal Mechanical Engineer', 'R&D Manager Energi & Manufaktur', 'Akademisi Teknik Mesin'], kurikulum: ['Termodinamika Lanjut, Komputasi Fluida', 'Material Maju & Energi Terbarukan', 'Publikasi Jurnal & Tesis'] },
+      { slug: 'magister-teknik-elektro', nama: 'Magister Teknik Elektro', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S2', gelar: 'M.T.', kode: '20101', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0419/2025', deskripsi: 'Sistem tenaga cerdas, elektronika daya efisiensi tinggi, dan sistem kendali otonom.', karier: ['Smart Grid Architect', 'Lead Control Systems Engineer', 'Peneliti Elektronika Daya'], kurikulum: ['Sistem Tenaga Lanjut, Kendali Optimal', 'Jaringan Cerdas & Elektronika Daya', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-teknik-informatika', nama: 'Magister Teknik Informatika', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S2', gelar: 'M.Kom.', kode: '55102', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 1344/2025', deskripsi: 'Komputasi awan skala besar, kecerdasan buatan terapan, dan arsitektur sistem terdistribusi.', karier: ['Chief Technology Officer', 'Principal AI & Cloud Architect', 'Peneliti Informatika Senior'], kurikulum: ['Algoritma Lanjut, Sistem Terdistribusi', 'Machine Learning Terapan & Cloud Native', 'Publikasi Internasional & Tesis'] },
+      { slug: 'magister-sistem-informasi', nama: 'Magister Sistem Informasi', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S2', gelar: 'M.Kom.', kode: '57101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 1348/2025', deskripsi: 'Arsitektur enterprise, transformasi digital organisasi, dan tata kelola data strategis.', karier: ['Chief Information Officer', 'Enterprise Architect', 'Konsultan Transformasi Digital'], kurikulum: ['Arsitektur Enterprise, Tata Kelola TI', 'Analitik Data Bisnis & Strategi Digital', 'Publikasi Jurnal & Tesis'] },
+      { slug: 'magister-keamanan-siber', nama: 'Magister Keamanan Siber', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S2', gelar: 'M.Kom.', kode: '55109', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 1352/2025', deskripsi: 'Kriptografi terapan, forensik digital, dan pertahanan infrastruktur kritis nasional.', karier: ['Chief Information Security Officer', 'Lead Digital Forensics Investigator', 'Security Architect'], kurikulum: ['Kriptografi Modern, Keamanan Jaringan Lanjut', 'Forensik Digital & Manajemen Risiko Siber', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-manajemen', nama: 'Magister Manajemen', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S2', gelar: 'M.M.', kode: '61101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0521/2025', deskripsi: 'Kepemimpinan eksekutif, strategi korporasi berkelanjutan, dan manajemen rantai pasok global.', karier: ['Direktur Operasional & Eksekutif Korporasi', 'Management Consultant', 'Business Unit Head'], kurikulum: ['Ekonomi Manajerial, Kepemimpinan Strategis', 'Keuangan Korporasi & Pemasaran Global', 'Riset Terapan & Tesis'] },
+      { slug: 'magister-manajemen-teknologi', nama: 'Magister Manajemen Teknologi', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S2', gelar: 'M.M.T.', kode: '61108', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0525/2025', deskripsi: 'Komersialisasi inovasi, manajemen proyek teknologi, dan strategi transformasi industri 4.0.', karier: ['VP of Technology & Innovation', 'Program Director Transformasi Industri', 'Tech Venture Strategist'], kurikulum: ['Manajemen Inovasi, Valuasi Teknologi', 'Manajemen Proyek & Portofolio R&D', 'Studi Kasus Industri & Tesis'] },
+      { slug: 'magister-akuntansi', nama: 'Magister Akuntansi', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S2', gelar: 'M.Ak.', kode: '62101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0530/2025', deskripsi: 'Pelaporan keberlanjutan ESG, audit forensik, dan tata kelola keuangan korporasi.', karier: ['Partner Kantor Akuntan Publik', 'Chief Financial Officer', 'Forensic Audit Specialist'], kurikulum: ['Teori Akuntansi Lanjut, Audit Forensik', 'Pelaporan Keberlanjutan & Tata Kelola', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-teknik-pertambangan', nama: 'Magister Teknik Pertambangan', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S2', gelar: 'M.T.', kode: '31101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0610/2025', deskripsi: 'Optimasi tambang berkelanjutan, geomekanika batuan dalam, dan rehabilitasi pascatambang.', karier: ['Kepala Teknik Tambang', 'Principal Geotechnical Consultant', 'Peneliti Reklamasi Tambang'], kurikulum: ['Geomekanika Lanjut, Optimasi Tambang', 'Pengelolaan Lingkungan Pascatambang', 'Publikasi Jurnal & Tesis'] },
+      { slug: 'magister-teknik-perminyakan', nama: 'Magister Teknik Perminyakan', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S2', gelar: 'M.T.', kode: '32101', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0614/2025', deskripsi: 'Enhanced oil recovery, simulasi reservoir terpadu, dan penyimpanan karbon (CCUS).', karier: ['Senior Reservoir Engineer', 'Carbon Capture & Storage Specialist', 'Energy Asset Manager'], kurikulum: ['Simulasi Reservoir Lanjut, EOR', 'Teknologi CCUS & Transisi Energi', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-teknik-geologi-mineral', nama: 'Magister Teknik Geologi & Rekayasa Mineral', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S2', gelar: 'M.T.', kode: '34101', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0619/2025', deskripsi: 'Eksplorasi mineral kritis, pemodelan sumber daya 3D, dan rekayasa metalurgi hijau.', karier: ['Principal Exploration Geologist', 'Mineral Resource Modeler', 'Konsultan Geologi Teknik'], kurikulum: ['Geokimia Eksplorasi, Pemodelan 3D', 'Rekayasa Mineral Kritis & Metalurgi', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-matematika', nama: 'Magister Matematika', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S2', gelar: 'M.Mat.', kode: '44101', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0710/2025', deskripsi: 'Matematika komputasi, pemodelan stokastik keuangan, dan optimasi sistem kompleks.', karier: ['Lead Quantitative Researcher', 'Senior Actuarial Modeler', 'Dosen & Peneliti Matematika'], kurikulum: ['Analisis Fungsional, Pemodelan Stokastik', 'Optimasi Lanjut & Komputasi Ilmiah', 'Publikasi Jurnal & Tesis'] },
+      { slug: 'magister-kimia', nama: 'Magister Kimia', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S2', gelar: 'M.Si.', kode: '47101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0715/2025', deskripsi: 'Kimia bahan alam tropis, katalis hijau, dan sintesis material fungsional.', karier: ['Senior R&D Chemist', 'Peneliti Material & Katalis', 'Kepala Laboratorium Pengujian'], kurikulum: ['Kimia Organik Fisik, Spektroskopi Lanjut', 'Kimia Material Hijau & Lahan Basah', 'Publikasi Internasional & Tesis'] },
+      { slug: 'magister-biologi', nama: 'Magister Biologi', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S2', gelar: 'M.Si.', kode: '46101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 0720/2025', deskripsi: 'Genomika konservasi tropis, bioprospeksi mikroba lahan basah, dan restorasi ekosistem.', karier: ['Senior Conservation Biologist', 'Lead Bioprospecting Researcher', 'Konsultan Biodiversitas'], kurikulum: ['Biologi Molekuler Lanjut, Ekologi Lanskap', 'Bioprospeksi & Restorasi Ekosistem', 'Publikasi Ilmiah & Tesis'] },
+      { slug: 'magister-rekayasa-lingkungan-lahan-basah', nama: 'Magister Rekayasa Lingkungan & Lahan Basah', fak: 'interdisiplin', fakNama: 'Sekolah Interdisiplin', jenjang: 'S2', gelar: 'M.T.', kode: '91101', masa: '4 Semester (42 SKS)', akreditasi: 'Unggul', sk: 'SK 1601/2025', deskripsi: 'Integrasi teknik sipil, ekologi, dan tata kelola air untuk restorasi dan infrastruktur lahan basah.', karier: ['Wetland Infrastructure Specialist', 'Direktur Keberlanjutan Lingkungan', 'Peneliti Kebijakan Iklim & Air'], kurikulum: ['Ekohidrologi Lahan Basah, Rekayasa Gambut', 'Kebijakan Iklim & Tata Ruang Sungai', 'Proyek Lintas Disiplin & Tesis'] },
+      { slug: 'magister-teknologi-berkelanjutan-kota-cerdas', nama: 'Magister Teknologi Berkelanjutan & Kota Cerdas', fak: 'interdisiplin', fakNama: 'Sekolah Interdisiplin', jenjang: 'S2', gelar: 'M.T.', kode: '91102', masa: '4 Semester (42 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 1605/2025', deskripsi: 'Desain kota cerdas tepian sungai berbasis IoT, energi bersih, dan ekonomi sirkular.', karier: ['Smart City Program Director', 'Urban Sustainability Strategist', 'IoT & Clean Energy Lead'], kurikulum: ['Arsitektur Kota Cerdas, IoT Perkotaan', 'Ekonomi Sirkular & Energi Bersih', 'Capstone Lintas Disiplin & Tesis'] },
+
+      // S3 (12 Program: 10 dari 5 Fakultas + 2 Sekolah Interdisiplin)
+      { slug: 'doktor-ilmu-teknik-sipil', nama: 'Doktor Ilmu Teknik Sipil', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S3', gelar: 'Dr.', kode: '22001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0211/2025', deskripsi: 'Riset doktoral inovasi struktur adaptif lahan basah, material konstruksi rendah karbon, dan ketahanan bencana.', karier: ['Principal Investigator Infrastruktur', 'Guru Besar / Akademisi Senior', 'Penasihat Teknis Kementerian'], kurikulum: ['Filsafat Sains Rekayasa, Kajian Mutakhir', 'Ujian Kualifikasi & Riset Mandiri', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-ilmu-teknik-mesin', nama: 'Doktor Ilmu Teknik Mesin', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S3', gelar: 'Dr.', kode: '21001', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0215/2025', deskripsi: 'Pengembangan sistem konversi energi bersih, material maju, dan manufaktur cerdas.', karier: ['Direktur Riset & Inovasi Industri', 'Profesor Teknik Mesin', 'Principal Energy Scientist'], kurikulum: ['Metodologi Riset Lanjut, Seminar Mutakhir', 'Ujian Kualifikasi & Eksperimen Lanjut', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-ilmu-komputer', nama: 'Doktor Ilmu Komputer', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S3', gelar: 'Dr.', kode: '55001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0221/2025', deskripsi: 'Riset fundamental kecerdasan buatan, komputasi kuantum, dan teori sistem terdistribusi.', karier: ['Principal AI Research Scientist', 'Profesor Ilmu Komputer', 'Kepala Laboratorium Riset Nasional'], kurikulum: ['Teori Komputasi Mutakhir, Seminar AI', 'Ujian Kualifikasi & Publikasi Internasional', 'Disertasi Doktoral'] },
+      { slug: 'doktor-teknologi-informasi', nama: 'Doktor Teknologi Informasi', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S3', gelar: 'Dr.', kode: '55002', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0225/2025', deskripsi: 'Inovasi arsitektur sistem informasi nasional, keamanan siber strategis, dan transformasi digital.', karier: ['Chief Scientist & Digital Policy Advisor', 'Akademisi & Peneliti Utama TI', 'Direktur Keamanan Siber'], kurikulum: ['Filsafat Sistem Informasi, Riset Terapan', 'Ujian Kualifikasi & Kajian Strategis', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-ilmu-manajemen', nama: 'Doktor Ilmu Manajemen', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S3', gelar: 'Dr.', kode: '61001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0231/2025', deskripsi: 'Teori organisasi modern, kepemimpinan transformasi industri, dan tata kelola korporasi berkelanjutan.', karier: ['Komisaris & Penasihat Strategis Korporasi', 'Guru Besar Ilmu Manajemen', 'Direktur Riset Bisnis'], kurikulum: ['Filsafat Ilmu Manajemen, Metode Kuantitatif', 'Ujian Kualifikasi & Riset Empiris', 'Publikasi Internasional & Disertasi'] },
+      { slug: 'doktor-ilmu-ekonomi', nama: 'Doktor Ilmu Ekonomi', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S3', gelar: 'Dr.', kode: '60001', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0235/2025', deskripsi: 'Ekonomi pembangunan regional, ekonomi sumber daya alam, dan kebijakan fiskal berkelanjutan.', karier: ['Ekonom Senior & Penasihat Kebijakan', 'Profesor Ilmu Ekonomi', 'Peneliti Utama Lembaga Keuangan'], kurikulum: ['Teori Ekonomi Makro & Mikro Lanjut', 'Ekonometrika Mutakhir & Ujian Kualifikasi', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-rekayasa-pertambangan', nama: 'Doktor Rekayasa Pertambangan', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S3', gelar: 'Dr.', kode: '31001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0241/2025', deskripsi: 'Teknologi pertambangan ramah lingkungan, otomasi tambang cerdas, dan pemulihan ekosistem.', karier: ['Principal Mining Innovation Scientist', 'Akademisi Pertambangan', 'Penasihat Kebijakan Mineral Nasional'], kurikulum: ['Filsafat Rekayasa Tambang, Seminar Riset', 'Ujian Kualifikasi & Riset Lapangan', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-teknik-perminyakan-transisi-energi', nama: 'Doktor Teknik Perminyakan & Transisi Energi', fak: 'fpp', fakNama: 'Fakultas Pertambangan dan Perminyakan', jenjang: 'S3', gelar: 'Dr.', kode: '32001', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0245/2025', deskripsi: 'Dekarbonisasi energi, penyimpanan karbon geologis, dan pemanfaatan panas bumi.', karier: ['Director of Energy Transition Research', 'Profesor Teknik Perminyakan', 'Lead CCUS Scientist'], kurikulum: ['Termodinamika Reservoir & Dekarbonisasi', 'Ujian Kualifikasi & Pemodelan Numerik', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-ilmu-fisika-komputasi', nama: 'Doktor Ilmu Fisika & Komputasi', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S3', gelar: 'Dr.', kode: '45001', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0251/2025', deskripsi: 'Fisika material kuantum, simulasi komputasi kinerja tinggi, dan fotonika terapan.', karier: ['Principal Computational Physicist', 'Profesor Fisika', 'Peneliti Utama Material Maju'], kurikulum: ['Fisika Statistik & Komputasi Kinerja Tinggi', 'Ujian Kualifikasi & Riset Eksperimental', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-ilmu-kimia', nama: 'Doktor Ilmu Kimia', fak: 'fmipa', fakNama: 'FMIPA', jenjang: 'S3', gelar: 'Dr.', kode: '47001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0255/2025', deskripsi: 'Sintesis senyawa bioaktif lahan basah, elektrokimia energi, dan material nanokatalis.', karier: ['Principal Chemical Scientist', 'Profesor Ilmu Kimia', 'Direktur Riset Farmasi & Material'], kurikulum: ['Kimia Sintesis Maju, Seminar Mutakhir', 'Ujian Kualifikasi & Karakterisasi Nano', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-pengelolaan-sda-lahan-basah', nama: 'Doktor Pengelolaan Sumber Daya Alam & Lahan Basah', fak: 'interdisiplin', fakNama: 'Sekolah Interdisiplin', jenjang: 'S3', gelar: 'Dr.', kode: '91001', masa: '6 Semester (48 SKS)', akreditasi: 'Unggul', sk: 'SK 0261/2025', deskripsi: 'Riset transdisipliner konservasi gambut, ketahanan iklim, dan tata kelola sumber daya alam tropis.', karier: ['Principal Environmental Policy Scientist', 'Direktur Lembaga Riset Iklim', 'Akademisi Transdisipliner'], kurikulum: ['Filsafat Sains Transdisipliner, Ekologi Sistem', 'Ujian Kualifikasi & Riset Terpadu', 'Publikasi Jurnal Q1/Q2 & Disertasi'] },
+      { slug: 'doktor-teknologi-pembangunan-berkelanjutan', nama: 'Doktor Teknologi & Pembangunan Berkelanjutan', fak: 'interdisiplin', fakNama: 'Sekolah Interdisiplin', jenjang: 'S3', gelar: 'Dr.', kode: '91002', masa: '6 Semester (48 SKS)', akreditasi: 'Baik Sekali', sk: 'SK 0265/2025', deskripsi: 'Inovasi teknologi rendah karbon, ekonomi sirkular, dan pembangunan wilayah berkelanjutan.', karier: ['Chief Sustainability Scientist', 'Penasihat Pembangunan Berkelanjutan', 'Profesor Studi Pembangunan'], kurikulum: ['Sistem Sosio-Teknis, Kebijakan Inovasi', 'Ujian Kualifikasi & Pemodelan Sistem', 'Publikasi Jurnal Q1/Q2 & Disertasi'] }
+    ];
+
+    const PAGE_SIZE = 6;
+    let activeJenjang = 'all';
+    let currentPage = 1;
+
+    function resetPageAndFilter() {
+      currentPage = 1;
+      applyProdiFilters();
+    }
+
+    function setJenjang(j) {
+      activeJenjang = j;
+      currentPage = 1;
+      ['all', 'S1', 'S2', 'S3'].forEach(id => {
+        const btn = document.getElementById('btn-jenjang-' + id);
+        if (id === j) {
+          btn.className = 'px-4 py-2 rounded font-label text-label-md bg-light-secondary text-light-on-secondary transition-colors';
+        } else {
+          btn.className = 'px-4 py-2 rounded font-label text-label-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-biru-aksen transition-colors';
+        }
+      });
+      applyProdiFilters();
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      applyProdiFilters();
+    }
+
+    function selectProdiDetail(slug, shouldScroll = true) {
+      const p = prodiData.find(item => item.slug === slug) || prodiData[0];
+      document.getElementById('detail-jenjang').textContent = p.jenjang + (p.jenjang === 'S1' ? ' • Sarjana' : p.jenjang === 'S2' ? ' • Magister' : ' • Doktor');
+      document.getElementById('detail-akreditasi').textContent = 'Akreditasi ' + p.akreditasi + ' (BAN-PT)';
+      document.getElementById('detail-fakultas-badge').textContent = p.fakNama;
+      document.getElementById('detail-nama').textContent = p.nama;
+      document.getElementById('detail-kode').textContent = 'Kode Prodi: ' + p.kode + ' • Gelar: ' + p.gelar;
+      document.getElementById('detail-gelar').textContent = p.jenjang + ' (' + p.gelar + ')';
+      document.getElementById('detail-masa').textContent = p.masa;
+      document.getElementById('detail-akred-sk').textContent = p.akreditasi + ' (' + p.sk + ')';
+      document.getElementById('detail-fak-induk').textContent = p.fakNama;
+      document.getElementById('detail-deskripsi').textContent = p.deskripsi;
+      document.getElementById('detail-karier').innerHTML = p.karier.map(k => `<li>${k}</li>`).join('');
+      const labels = ['Tahap Dasar', 'Tahap Inti', 'Konsentrasi & Tugas Akhir'];
+      document.getElementById('detail-kurikulum').innerHTML = p.kurikulum.map((kur, idx) => `
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-secondary">${labels[idx]}</span>
+          <p class="font-body text-body-sm text-light-on-surface">${kur}</p>
+        </div>
+      `).join('');
+      if (shouldScroll) {
+        document.getElementById('detail-prodi-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      const nav = document.getElementById('prodi-pagination');
+      const info = document.getElementById('pagination-info');
+      const controls = document.getElementById('pagination-controls');
+
+      if (totalItems <= PAGE_SIZE) {
+        nav.setAttribute('hidden', '');
+        return;
+      }
+
+      nav.removeAttribute('hidden');
+      const startIdx = (currentPage - 1) * PAGE_SIZE + 1;
+      const endIdx = Math.min(currentPage * PAGE_SIZE, totalItems);
+      info.textContent = `Menampilkan ${startIdx}–${endIdx} dari ${totalItems} program studi`;
+
+      let html = `
+        <button type="button" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md ${currentPage === 1 ? 'text-light-outline cursor-not-allowed' : 'text-light-on-surface hover:border-biru-aksen'} transition-colors">
+          Sebelumnya
+        </button>
+      `;
+
+      for (let i = 1; i <= totalPages; i++) {
+        html += `
+          <button type="button" onclick="goToPage(${i})" aria-current="${i === currentPage ? 'page' : 'false'}" class="w-9 h-9 rounded font-label text-label-md tabular-nums ${i === currentPage ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-biru-aksen'} transition-colors">
+            ${i}
+          </button>
+        `;
+      }
+
+      html += `
+        <button type="button" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md ${currentPage === totalPages ? 'text-light-outline cursor-not-allowed' : 'text-light-on-surface hover:border-biru-aksen'} transition-colors">
+          Berikutnya
+        </button>
+      `;
+
+      controls.innerHTML = html;
+    }
+
+    function applyProdiFilters() {
+      const fak = document.getElementById('filter-fakultas').value;
+      const filtered = prodiData.filter(p => (fak === 'all' || p.fak === fak) && (activeJenjang === 'all' || p.jenjang === activeJenjang));
+      document.getElementById('prodi-count').textContent = filtered.length + ' Program Studi';
+
+      const grid = document.getElementById('prodi-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full p-gutter-xl text-center rounded-md bg-light-surface border border-light-outline-variant"><p class="font-title text-title-md text-light-on-surface">Tidak ada program studi yang sesuai filter.</p></div>';
+        renderPagination(0, 0);
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      grid.innerHTML = pageItems.map(p => `
+        <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">${p.jenjang}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi ${p.akreditasi}</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface">${p.nama}</h3>
+            <p class="font-label text-label-sm text-light-secondary">${p.fakNama}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">${p.deskripsi}</p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Prospek Karier:</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">${p.karier[0]}, ${p.karier[1]}</span>
+            </div>
+          </div>
+          <button type="button" onclick="selectProdiDetail('${p.slug}')" class="inline-flex items-center justify-between w-full pt-gutter-sm border-t border-light-outline-variant font-label text-label-md text-light-secondary hover:text-light-primary transition-colors">
+            <span>Lihat Detail Prodi &amp; Kurikulum</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </article>
+      `).join('');
+
+      renderPagination(filtered.length, totalPages);
+    }
+
+    // Handle ?prodi=<slug> if navigated from Pascasarjana or Fakultas
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialSlug = urlParams.get('prodi');
+    if (initialSlug) {
+      selectProdiDetail(initialSlug, false);
+    }
+
+    applyProdiFilters();
+  </script>
+</body>
+</html>

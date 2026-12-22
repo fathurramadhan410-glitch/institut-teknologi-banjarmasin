@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — ITB Banjarmasin Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Card</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Kartu modular untuk ringkasan fakultas, publikasi riset terbaru, berita kampus, dan fasilitas.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">elevated &amp; outlined</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6">
+      Gunakan outlined untuk kartu daftar konten bersih di atas latar putih atau abu-abu muda.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant shadow-sm"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fakultas Teknik Sipil &amp; Infrastruktur</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4 Program Studi • S1 &amp; D4</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mengembangkan rekayasa infrastruktur lahan basah dan konstruksi berkelanjutan di Kalimantan.</p>
+        </div>
+      </article>
+
+      <!-- COMPONENT: card-outlined -->
+      <article
+        data-component-id="card-outlined"
+        data-component-type="card"
+        data-component-variant="outlined"
+        class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sistem Pemantauan Kualitas Air Sungai Berbasis IoT</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dr. Eng. Ahmad Fauzi, M.T. • 2026</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Integrasi sensor nirkabel untuk pemantauan real-time ekosistem Sungai Barito.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">action</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6">
+      Kartu dengan tombol aksi eksplisit di bagian bawah.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Dr. Ir. Siti Rahmawati, M.Kom.</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lektor Kepala • Kecerdasan Buatan &amp; Sains Data</p>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fokus pada pemodelan prediktif banjir dan sistem informasi geografis wilayah pesisir.</p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-light-outline-variant">
+          <a href="#riset" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Riset &amp; Publikasi</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka detail fakultas atau berita.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#fakultas-detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors duration-state-change ease-state-change"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors duration-state-change">Fakultas Teknologi Informasi &amp; Sains Data</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 Program Studi • Terakreditasi Unggul</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pusat pendidikan rekayasa perangkat lunak, keamanan siber, dan analitik data.</p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-biru-aksen transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Program Pascasarjana (S2 &amp; S3)</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pendaftaran Semester Gasal 2026 Dibuka</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Riset terapan tingkat lanjut untuk akademisi dan pemimpin industri teknologi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

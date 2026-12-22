@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riset dan Publikasi — Institut Teknologi Banjarmasin (ITB Banjarmasin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Utama (Shell Identik) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg min-h-20 py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#0F2942"/>
+            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+          </svg>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight hidden sm:inline">Institut Teknologi Banjarmasin</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md">
+          <a href="../beranda-desktop/BerandaDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Beranda</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Profil</a>
+          <a href="../detail-fakultas-desktop/DetailFakultasDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Fakultas</a>
+          <a href="../prodi-desktop/ProdiDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Prodi</a>
+          <a href="../prodi-desktop/ProdiDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Pascasarjana</a>
+          <a href="#riset" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary border-b-2 border-biru-aksen py-1 whitespace-nowrap">Riset dan Publikasi</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#fasilitas" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Fasilitas</a>
+          <a href="../beranda-desktop/BerandaDesktop.html#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Berita dan Pengumuman</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru-aksen transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="riset" class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-navy-utama text-putih-bersih py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-putih-bersih font-medium">Riset dan Publikasi</span>
+          </nav>
+
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-putih-bersih text-balance">
+              Riset dan Publikasi Dosen ITB Banjarmasin
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-container-high text-pretty">
+              Telusuri hasil penelitian terapan, hibah riset nasional, dan publikasi jurnal bereputasi dari dosen serta peneliti lintas fakultas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pencarian Interaktif & Daftar Publikasi -->
+      <section class="py-section bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+
+          <!-- Form Pencarian Interaktif -->
+          <form onsubmit="event.preventDefault(); searchRiset();" class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+              <label for="riset-keyword" class="font-label text-label-md text-light-on-surface">Kata Kunci (Judul, Abstrak, atau Nama Dosen)</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input
+                  id="riset-keyword"
+                  type="text"
+                  placeholder="Contoh: IoT, Lahan Basah, Ahmad Fauzi..."
+                  class="w-full pl-10 pr-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-biru-aksen focus:ring-biru-aksen"
+                >
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="riset-kategori" class="font-label text-label-md text-light-on-surface">Kategori</label>
+              <select id="riset-kategori" onchange="searchRiset()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-biru-aksen focus:ring-biru-aksen">
+                <option value="all">Semua Kategori</option>
+                <option value="Riset">Riset</option>
+                <option value="Publikasi">Publikasi</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="riset-tahun" class="font-label text-label-md text-light-on-surface">Tahun</label>
+              <select id="riset-tahun" onchange="searchRiset()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-biru-aksen focus:ring-biru-aksen">
+                <option value="all">Semua Tahun</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex">
+              <button
+                type="submit"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary font-label text-label-lg transition-colors"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <span>Cari</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Bar Info Hasil -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Daftar Riset &amp; Publikasi</h2>
+            <span id="riset-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6 Dokumen Ditemukan</span>
+          </div>
+
+          <!-- Grid Hasil -->
+          <div id="riset-results" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Gelap (#0F2942) -->
+    <footer class="bg-navy-utama text-putih-bersih">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+              <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+              <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
+              <span class="font-body text-body-sm text-light-surface-container-high">Institut Teknologi Banjarmasin</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-surface-container-high max-w-sm">
+            Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin, Kalimantan Selatan 70123
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <span>Telepon: (0511) 3304-812</span>
+            <span>Email: info@itb-banjarmasin.ac.id</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Navigasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <li><a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih">Beranda</a></li>
+            <li><a href="../detail-fakultas-desktop/DetailFakultasDesktop.html" class="hover:text-putih-bersih">Daftar Fakultas</a></li>
+            <li><a href="../prodi-desktop/ProdiDesktop.html" class="hover:text-putih-bersih">Program Studi</a></li>
+            <li><a href="#riset" class="hover:text-putih-bersih">Riset &amp; Publikasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Sistem Informasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <li><a href="#siakad" class="hover:text-putih-bersih">SIAKAD ITB Banjarmasin</a></li>
+            <li><a href="#elearning" class="hover:text-putih-bersih">E-Learning Kampus</a></li>
+            <li><a href="#repository" class="hover:text-putih-bersih">Repository Riset</a></li>
+            <li><a href="#pmb" class="hover:text-putih-bersih">Portal Penerimaan Mahasiswa Baru</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const risetData = [
+      {
+        kategori: 'Riset',
+        tahun: '2026',
+        judul: 'Sistem Pemantauan Kualitas Air Sungai Barito Berbasis IoT dan Sensor Nirkabel',
+        dosen: 'Dr. Eng. Ahmad Fauzi, M.T.',
+        fakultas: 'Fakultas Teknik',
+        abstrak: 'Pengembangan jaringan sensor LoRaWAN bertenaga surya untuk memantau pH, kekeruhan, dan oksigen terlarut di wilayah aliran Sungai Barito secara waktu nyata.'
+      },
+      {
+        kategori: 'Publikasi',
+        tahun: '2026',
+        judul: 'Pemodelan Prediktif Banjir Rob Pesisir Kalimantan Selatan dengan Arsitektur Deep Learning',
+        dosen: 'Dr. Ir. Siti Rahmawati, M.Kom.',
+        fakultas: 'Fakultas Teknologi Informasi',
+        abstrak: 'Integrasi model LSTM dan citra satelit pasang surut untuk memprediksi genangan rob hingga 72 jam ke depan dengan akurasi 93,4%.'
+      },
+      {
+        kategori: 'Publikasi',
+        tahun: '2025',
+        judul: 'Sintesis Katalis Biochar Sekam Padi untuk Remediasi Limbah Asam Tambang',
+        dosen: 'Prof. Dr. Dra. Kartini Sari, M.Si.',
+        fakultas: 'FMIPA',
+        abstrak: 'Pemanfaatan limbah biomassa lokal Kalimantan sebagai material adsorben berpori untuk menetralkan logam berat pada kolam reklamasi pascatambang.'
+      },
+      {
+        kategori: 'Riset',
+        tahun: '2025',
+        judul: 'Optimasi Geometri Lereng Tambang Terbuka pada Formasi Batuan Lunak Berbasis Elemen Hingga',
+        dosen: 'Dr. Eng. Hendra Gunawan, M.T.',
+        fakultas: 'Fakultas Pertambangan dan Perminyakan',
+        abstrak: 'Analisis kestabilan lereng dengan simulasi geomekanika 3D untuk menekan risiko longsor pada tambang batubara di Kalimantan Selatan.'
+      },
+      {
+        kategori: 'Publikasi',
+        tahun: '2025',
+        judul: 'Transformasi Digital Rantai Pasok UMKM Industri Sasirangan Melalui Platform Analitik Terpadu',
+        dosen: 'Dr. H. Suryanto, S.E., M.M.',
+        fakultas: 'Fakultas Ekonomi dan Bisnis',
+        abstrak: 'Studi empiris peningkatan efisiensi biaya distribusi dan jangkauan pasar ekspor bagi perajin lokal setelah adopsi sistem inventori digital.'
+      },
+      {
+        kategori: 'Riset',
+        tahun: '2024',
+        judul: 'Deteksi Dini Kebakaran Lahan Gambut Menggunakan Citra Termal UAV dan Computer Vision',
+        dosen: 'Dr. Ir. Ratna Dewi, M.Kom.',
+        fakultas: 'Fakultas Teknologi Informasi',
+        abstrak: 'Algoritma deteksi titik panas bawah permukaan pada lahan gambut menggunakan drone otonom dan pemrosesan citra multispektral.'
+      }
+    ];
+
+    function searchRiset() {
+      const kw = (document.getElementById('riset-keyword').value || '').toLowerCase().trim();
+      const kat = document.getElementById('riset-kategori').value;
+      const thn = document.getElementById('riset-tahun').value;
+
+      const filtered = risetData.filter(item => {
+        const matchKw = !kw || item.judul.toLowerCase().includes(kw) || item.abstrak.toLowerCase().includes(kw) || item.dosen.toLowerCase().includes(kw);
+        const matchKat = kat === 'all' || item.kategori === kat;
+        const matchThn = thn === 'all' || item.tahun === thn;
+        return matchKw && matchKat && matchThn;
+      });
+
+      document.getElementById('riset-count').textContent = filtered.length + ' Dokumen Ditemukan';
+      const container = document.getElementById('riset-results');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-span-full p-gutter-xl text-center rounded-md bg-light-surface border border-light-outline-variant"><p class="font-title text-title-md text-light-on-surface">Tidak ditemukan riset atau publikasi yang sesuai kata kunci.</p></div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const badgeCls = item.kategori === 'Riset'
+          ? 'bg-light-secondary-container text-light-on-secondary-container'
+          : 'bg-light-primary-container text-light-on-primary-container';
+        return `
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full ${badgeCls} font-label text-label-sm">${item.kategori}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.tahun}</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface text-balance">${item.judul}</h3>
+              <p class="font-label text-label-md text-light-secondary">${item.dosen} • ${item.fakultas}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">${item.abstrak}</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <a href="#detail-riset" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:text-light-primary">
+                <span>Baca Detail</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#doi" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
+                <span>Tautan Eksternal</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    searchRiset();
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — ITB Banjarmasin Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Badge</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Lencana penanda kategori Riset, Publikasi, status akreditasi, dan hitungan program studi.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">status &amp; category</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6">
+      Digunakan pada kartu Riset &amp; Publikasi, berita, dan status akreditasi prodi.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Riset</span>
+      </span>
+
+      <!-- COMPONENT: badge-primary -->
+      <span
+        data-component-id="badge-primary"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Publikasi</span>
+      </span>
+
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container text-success border border-light-outline-variant"
+      >
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Akreditasi Unggul</span>
+      </span>
+
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-6 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary tabular-nums"
+      >
+        <span data-design-text-token="label-sm" class="font-mono text-mono-sm">2026</span>
+      </span>
+
+      <!-- COMPONENT: badge-dot -->
+      <span
+        data-component-id="badge-dot"
+        data-component-type="badge"
+        data-component-variant="dot"
+        role="status"
+        aria-label="Pengumuman baru"
+        class="inline-block w-2.5 h-2.5 rounded-full bg-biru-aksen"
+      ></span>
+    </div>
+  </section>
+
+</body>
+</html>

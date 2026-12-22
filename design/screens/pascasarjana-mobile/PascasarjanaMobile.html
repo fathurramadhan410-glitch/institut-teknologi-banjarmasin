@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sekolah Pascasarjana Mobile — Institut Teknologi Banjarmasin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Mobile Navbar (Shell Identik) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#0F2942"/>
+            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Portal Akademik</span>
+          </div>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          onclick="toggleMobileMenu()"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Beranda</a>
+        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-on-surface">Profil</a>
+        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Fakultas</a>
+        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Prodi</a>
+        <a href="#pascasarjana" class="py-2 font-label text-label-lg text-light-secondary">Pascasarjana</a>
+        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Riset dan Publikasi</a>
+        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-on-surface">Fasilitas</a>
+        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-on-surface">Berita dan Pengumuman</a>
+        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Login Admin</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="pascasarjana" class="flex-1 flex flex-col">
+      <!-- Header -->
+      <section class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-putih-bersih text-balance">
+          Sekolah Pascasarjana (S2 &amp; S3)
+        </h1>
+        <p class="font-body text-body-md text-light-surface-container-high text-pretty">
+          Pendidikan riset lanjutan dari 5 fakultas dan Sekolah Interdisiplin ITB Banjarmasin.
+        </p>
+      </section>
+
+      <!-- Sambutan Direktur Sekolah Pascasarjana & Statistik -->
+      <section class="px-gutter-md py-gutter-xl bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-lg">
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-light-secondary">Sambutan Direktur Sekolah Pascasarjana</span>
+          <div class="flex items-center gap-gutter-md">
+            <img src="../../images/direktur_pascasarjana.jpg" alt="Prof. Dr. Ir. H. Ahmad Fauzi, M.Sc., Ph.D." class="w-20 h-20 rounded-full object-cover object-top border-2 border-light-outline-variant shrink-0">
+            <div class="flex flex-col min-w-0 gap-0.5">
+              <h2 class="font-title text-title-md text-light-on-surface text-balance">Prof. Dr. Ir. H. Ahmad Fauzi, M.Sc., Ph.D.</h2>
+              <p class="font-body text-body-sm text-light-secondary font-medium">Direktur Sekolah Pascasarjana</p>
+            </div>
+          </div>
+          <blockquote class="font-body text-body-sm text-light-on-surface text-pretty border-t border-light-outline-variant pt-gutter-sm">
+            “Melalui kolaborasi 5 fakultas dan Sekolah Interdisiplin, kami mendorong riset magister dan doktoral yang menjawab tantangan energi, teknologi digital, dan lahan basah.”
+          </blockquote>
+        </div>
+
+        <!-- Ringkasan Statistik: 17 S2, 12 S3, 29 Total -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+            <p class="font-display text-headline-sm text-light-primary tabular-nums">17</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Magister (S2)</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+            <p class="font-display text-headline-sm text-light-primary tabular-nums">12</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Doktor (S3)</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-primary-container border border-light-outline-variant flex flex-col gap-0.5">
+            <p class="font-display text-headline-sm text-light-primary tabular-nums">29</p>
+            <span class="font-body text-body-sm text-light-on-primary-container">Total Prodi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter 3 Kontrol & Daftar 29 Program -->
+      <section class="px-gutter-md py-gutter-lg bg-light-surface-container-low flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-pasca-fakultas" class="font-label text-label-md text-light-on-surface">Fakultas</label>
+            <select id="m-pasca-fakultas" onchange="onMobileFakultasChange()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              <option value="all">Semua Fakultas</option>
+              <option value="ft">Fakultas Teknik</option>
+              <option value="fti">Fakultas Teknologi Informasi</option>
+              <option value="feb">Fakultas Ekonomi dan Bisnis</option>
+              <option value="fpp">Fakultas Pertambangan dan Perminyakan</option>
+              <option value="fmipa">FMIPA</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="Filter Jenjang">
+            <button type="button" onclick="toggleMobilePascaJenjang('S2')" id="m-pasca-S2" class="py-2.5 px-2 rounded font-label text-label-sm bg-light-surface-container text-light-on-surface border border-light-outline-variant">Magister (S2)</button>
+            <button type="button" onclick="toggleMobilePascaJenjang('S3')" id="m-pasca-S3" class="py-2.5 px-2 rounded font-label text-label-sm bg-light-surface-container text-light-on-surface border border-light-outline-variant">Doktor (S3)</button>
+          </div>
+
+          <button type="button" onclick="toggleMobileInterdisiplin()" id="m-pasca-interdisiplin" class="w-full inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded font-label text-label-sm bg-light-surface-container text-light-primary border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span>Sekolah Interdisiplin</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface">Daftar Program Pascasarjana</h2>
+          <span id="m-pasca-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">29 Prodi</span>
+        </div>
+
+        <div id="m-pasca-groups" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- Footer Mobile -->
+    <footer class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
+        <p class="font-body text-body-sm text-light-surface-container-high">Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin 70123</p>
+        <p class="font-body text-body-sm text-light-surface-container-high">info@itb-banjarmasin.ac.id • (0511) 3304-812</p>
+      </div>
+      <p class="font-body text-body-sm text-light-surface-container-high">© 2026 Institut Teknologi Banjarmasin</p>
+    </footer>
+  </div>
+
+  <script>
+    const mPascaGroups = [
+      {
+        id: 'ft',
+        title: '1. Fakultas Teknik (5 Program)',
+        items: [
+          { slug: 'magister-teknik-sipil', nama: 'Magister Teknik Sipil', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-teknik-mesin', nama: 'Magister Teknik Mesin', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'magister-teknik-elektro', nama: 'Magister Teknik Elektro', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'doktor-ilmu-teknik-sipil', nama: 'Doktor Ilmu Teknik Sipil', jenjang: 'S3', akred: 'Unggul' },
+          { slug: 'doktor-ilmu-teknik-mesin', nama: 'Doktor Ilmu Teknik Mesin', jenjang: 'S3', akred: 'Baik Sekali' }
+        ]
+      },
+      {
+        id: 'fti',
+        title: '2. Fakultas Teknologi Informasi (5 Program)',
+        items: [
+          { slug: 'magister-teknik-informatika', nama: 'Magister Teknik Informatika', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-sistem-informasi', nama: 'Magister Sistem Informasi', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-keamanan-siber', nama: 'Magister Keamanan Siber', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'doktor-ilmu-komputer', nama: 'Doktor Ilmu Komputer', jenjang: 'S3', akred: 'Unggul' },
+          { slug: 'doktor-teknologi-informasi', nama: 'Doktor Teknologi Informasi', jenjang: 'S3', akred: 'Baik Sekali' }
+        ]
+      },
+      {
+        id: 'feb',
+        title: '3. Fakultas Ekonomi dan Bisnis (5 Program)',
+        items: [
+          { slug: 'magister-manajemen', nama: 'Magister Manajemen', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-manajemen-teknologi', nama: 'Magister Manajemen Teknologi', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'magister-akuntansi', nama: 'Magister Akuntansi', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'doktor-ilmu-manajemen', nama: 'Doktor Ilmu Manajemen', jenjang: 'S3', akred: 'Unggul' },
+          { slug: 'doktor-ilmu-ekonomi', nama: 'Doktor Ilmu Ekonomi', jenjang: 'S3', akred: 'Baik Sekali' }
+        ]
+      },
+      {
+        id: 'fpp',
+        title: '4. Fakultas Pertambangan & Perminyakan (5 Program)',
+        items: [
+          { slug: 'magister-teknik-pertambangan', nama: 'Magister Teknik Pertambangan', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-teknik-perminyakan', nama: 'Magister Teknik Perminyakan', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'magister-teknik-geologi-mineral', nama: 'Magister Teknik Geologi & Rekayasa Mineral', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'doktor-rekayasa-pertambangan', nama: 'Doktor Rekayasa Pertambangan', jenjang: 'S3', akred: 'Unggul' },
+          { slug: 'doktor-teknik-perminyakan-transisi-energi', nama: 'Doktor Teknik Perminyakan & Transisi Energi', jenjang: 'S3', akred: 'Baik Sekali' }
+        ]
+      },
+      {
+        id: 'fmipa',
+        title: '5. FMIPA (5 Program)',
+        items: [
+          { slug: 'magister-matematika', nama: 'Magister Matematika', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'magister-kimia', nama: 'Magister Kimia', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-biologi', nama: 'Magister Biologi', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'doktor-ilmu-fisika-komputasi', nama: 'Doktor Ilmu Fisika & Komputasi', jenjang: 'S3', akred: 'Baik Sekali' },
+          { slug: 'doktor-ilmu-kimia', nama: 'Doktor Ilmu Kimia', jenjang: 'S3', akred: 'Unggul' }
+        ]
+      },
+      {
+        id: 'interdisiplin',
+        title: 'Sekolah Interdisiplin — Lintas Jurusan (4 Program)',
+        items: [
+          { slug: 'magister-rekayasa-lingkungan-lahan-basah', nama: 'Magister Rekayasa Lingkungan & Lahan Basah', jenjang: 'S2', akred: 'Unggul' },
+          { slug: 'magister-teknologi-berkelanjutan-kota-cerdas', nama: 'Magister Teknologi Berkelanjutan & Kota Cerdas', jenjang: 'S2', akred: 'Baik Sekali' },
+          { slug: 'doktor-pengelolaan-sda-lahan-basah', nama: 'Doktor Pengelolaan Sumber Daya Alam & Lahan Basah', jenjang: 'S3', akred: 'Unggul' },
+          { slug: 'doktor-teknologi-pembangunan-berkelanjutan', nama: 'Doktor Teknologi & Pembangunan Berkelanjutan', jenjang: 'S3', akred: 'Baik Sekali' }
+        ]
+      }
+    ];
+
+    let mActiveJenjang = null;
+    let mOnlyInterdisiplin = false;
+
+    function onMobileFakultasChange() {
+      mOnlyInterdisiplin = false;
+      updateMobileStyles();
+      renderMobilePasca();
+    }
+
+    function toggleMobilePascaJenjang(j) {
+      mActiveJenjang = mActiveJenjang === j ? null : j;
+      updateMobileStyles();
+      renderMobilePasca();
+    }
+
+    function toggleMobileInterdisiplin() {
+      mOnlyInterdisiplin = !mOnlyInterdisiplin;
+      if (mOnlyInterdisiplin) {
+        document.getElementById('m-pasca-fakultas').value = 'all';
+      }
+      updateMobileStyles();
+      renderMobilePasca();
+    }
+
+    function updateMobileStyles() {
+      ['S2', 'S3'].forEach(j => {
+        const b = document.getElementById('m-pasca-' + j);
+        b.className = mActiveJenjang === j
+          ? 'py-2.5 px-2 rounded font-label text-label-sm bg-light-secondary text-light-on-secondary'
+          : 'py-2.5 px-2 rounded font-label text-label-sm bg-light-surface-container text-light-on-surface border border-light-outline-variant';
+      });
+      const ib = document.getElementById('m-pasca-interdisiplin');
+      ib.className = mOnlyInterdisiplin
+        ? 'w-full inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded font-label text-label-sm bg-light-primary text-light-on-primary'
+        : 'w-full inline-flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded font-label text-label-sm bg-light-surface-container text-light-primary border border-light-outline-variant';
+    }
+
+    function renderMobilePasca() {
+      const fak = document.getElementById('m-pasca-fakultas').value;
+      const groups = mPascaGroups.filter(g => mOnlyInterdisiplin ? g.id === 'interdisiplin' : (fak === 'all' || g.id === fak));
+      let count = 0;
+
+      const html = groups.map(g => {
+        const items = g.items.filter(i => !mActiveJenjang || i.jenjang === mActiveJenjang);
+        if (items.length === 0) return '';
+        count += items.length;
+        return `
+          <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-primary border-b border-light-outline-variant pb-gutter-xs">${g.title}</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              ${items.map(i => `
+                <a href="../prodi-mobile/ProdiMobile.html?prodi=${i.slug}#m-detail-prodi" class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="px-2 py-0.5 rounded-full ${i.jenjang === 'S2' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-primary-container text-light-primary'} font-label text-label-sm">${i.jenjang}</span>
+                      <span class="font-body text-body-sm text-success">Akreditasi ${i.akred}</span>
+                    </div>
+                    <span class="font-title text-title-md text-light-on-surface mt-1">${i.nama}</span>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('m-pasca-count').textContent = count + ' Prodi';
+      document.getElementById('m-pasca-groups').innerHTML = html;
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = drawer.hasAttribute('hidden');
+      if (isHidden) {
+        drawer.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    renderMobilePasca();
+  </script>
+</body>
+</html>

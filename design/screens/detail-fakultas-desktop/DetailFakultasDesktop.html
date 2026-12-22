@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Fakultas — Institut Teknologi Banjarmasin (ITB Banjarmasin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Utama (Shell Identik dengan Beranda) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg min-h-20 py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#0F2942"/>
+            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+          </svg>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight hidden sm:inline">Institut Teknologi Banjarmasin</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md">
+          <a href="../beranda-desktop/BerandaDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Beranda</a>
+          <a href="#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Profil</a>
+          <a href="#fakultas" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary border-b-2 border-biru-aksen py-1 whitespace-nowrap">Fakultas</a>
+          <a href="../prodi-desktop/ProdiDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Prodi</a>
+          <a href="../pascasarjana-desktop/PascasarjanaDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Pascasarjana</a>
+          <a href="../riset-desktop/RisetDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Riset dan Publikasi</a>
+          <a href="#fasilitas" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Fasilitas</a>
+          <a href="#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 whitespace-nowrap transition-colors duration-state-change">Berita dan Pengumuman</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 min-w-0">
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru-aksen transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Header & Switcher 5 Fakultas -->
+      <section class="bg-navy-utama text-putih-bersih py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span>Fakultas</span>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-fakultas" class="text-putih-bersih font-medium">FMIPA</span>
+          </nav>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 id="fak-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-putih-bersih text-balance">
+              Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)
+            </h1>
+            <p id="fak-tagline" data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-container-high max-w-3xl">
+              Pusat keunggulan riset sains dasar, komputasi ilmiah, dan pengembangan ilmu pengetahuan alam terapan di Kalimantan.
+            </p>
+          </div>
+
+          <!-- Switcher 5 Fakultas -->
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs" role="tablist" aria-label="Pilih Fakultas">
+            <button type="button" onclick="selectFakultas('ft')" id="tab-ft" class="px-3.5 py-2 rounded font-label text-label-md bg-putih-bersih/10 text-putih-bersih hover:bg-putih-bersih/20 transition-colors">Fakultas Teknik</button>
+            <button type="button" onclick="selectFakultas('fti')" id="tab-fti" class="px-3.5 py-2 rounded font-label text-label-md bg-putih-bersih/10 text-putih-bersih hover:bg-putih-bersih/20 transition-colors">Fakultas Teknologi Informasi</button>
+            <button type="button" onclick="selectFakultas('feb')" id="tab-feb" class="px-3.5 py-2 rounded font-label text-label-md bg-putih-bersih/10 text-putih-bersih hover:bg-putih-bersih/20 transition-colors">Fakultas Ekonomi dan Bisnis</button>
+            <button type="button" onclick="selectFakultas('fpp')" id="tab-fpp" class="px-3.5 py-2 rounded font-label text-label-md bg-putih-bersih/10 text-putih-bersih hover:bg-putih-bersih/20 transition-colors">Fakultas Pertambangan dan Perminyakan</button>
+            <button type="button" onclick="selectFakultas('fmipa')" id="tab-fmipa" class="px-3.5 py-2 rounded font-label text-label-md bg-light-secondary text-light-on-secondary transition-colors">FMIPA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Ringkas, Sejarah Singkat & Profil Dekan -->
+      <section class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Kolom Kiri: Sejarah & Data Ringkas (8 col) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+            <!-- Data Ringkas Fakultas -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Tahun Berdiri</span>
+                <p id="fak-tahun" class="font-display text-headline-md text-light-primary tabular-nums mt-1">2009</p>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Program Studi</span>
+                <p id="fak-jml-prodi" class="font-display text-headline-md text-light-primary tabular-nums mt-1">5</p>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Jumlah Dosen</span>
+                <p id="fak-jml-dosen" class="font-display text-headline-md text-light-primary tabular-nums mt-1">58</p>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Mahasiswa Aktif</span>
+                <p id="fak-jml-mhs" class="font-display text-headline-md text-light-primary tabular-nums mt-1">1.090</p>
+              </div>
+            </div>
+
+            <!-- Sejarah Singkat Fakultas -->
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Sejarah Singkat Fakultas</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Perjalanan &amp; Fokus Pengembangan</h2>
+              <p id="fak-sejarah" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+                Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA) Institut Teknologi Banjarmasin resmi berdiri pada tahun 2009 untuk memperkuat fondasi riset sains dasar dan komputasi di Kalimantan. Bermula dari tiga jurusan rintisan, FMIPA kini menaungi lima program studi unggulan yang aktif menghasilkan publikasi internasional di bidang kimia bahan alam, biodiversitas lahan basah, pemodelan matematika, fisika material, dan ilmu komputer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Profil Dekan (4 col) -->
+          <aside class="lg:col-span-4 p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-secondary">Sambutan Dekan Fakultas</span>
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">format_quote</span>
+            </div>
+            <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface">
+              <img id="fak-dekan-img" src="../../images/dekan_fmipa.jpg" alt="Prof. Dr. Dra. Kartini Sari, M.Si." class="w-full h-72 object-cover object-top">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 id="fak-dekan-nama" class="font-title text-title-lg text-light-on-surface">Prof. Dr. Dra. Kartini Sari, M.Si.</h3>
+              <p id="fak-dekan-jabatan" class="font-body text-body-md text-light-secondary font-medium">Dekan FMIPA ITB Banjarmasin</p>
+            </div>
+            <blockquote id="fak-dekan-sambutan" class="font-body text-body-md text-light-on-surface text-pretty border-t border-light-outline-variant pt-gutter-sm">
+              “Kami mendorong kolaborasi riset lintas disiplin antara sains murni dan komputasi modern untuk menjawab tantangan lingkungan dan industri.”
+            </blockquote>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Daftar Seluruh Program Studi di Bawah Naungan Fakultas -->
+      <section class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-secondary">Program Studi</span>
+              <h2 id="fak-prodi-heading" class="font-headline text-headline-md text-light-on-surface">Daftar Program Studi di FMIPA</h2>
+            </div>
+            <span id="fak-prodi-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5 Program Studi Tersedia</span>
+          </div>
+
+          <div id="fak-prodi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Diisi otomatis & juga tersedia statis untuk FMIPA -->
+            <a href="#prodi-kimia" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Unggul</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">Kimia</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Fokus kimia material, biokimia lahan basah, dan analisis instrumen industri.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Prodi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#prodi-biologi" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Unggul</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">Biologi</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Eksplorasi bioteknologi tropis, mikrobiologi lingkungan, dan konservasi hayati.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Prodi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#prodi-ilmu-komputer" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Unggul</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">Ilmu Komputer</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Algoritma komputasi, kecerdasan buatan, pembelajaran mesin, dan sistem cerdas.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Prodi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#prodi-matematika" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Baik Sekali</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">Matematika</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Pemodelan matematika terapan, statistika aktuaria, dan riset operasi.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Prodi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#prodi-fisika" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">S1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">Akreditasi Baik Sekali</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">Fisika</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Instrumentasi elektronika, fisika material energi, dan sensor lingkungan.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Prodi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Gelap (#0F2942) -->
+    <footer class="bg-navy-utama text-putih-bersih">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+              <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
+              <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
+              <span class="font-body text-body-sm text-light-surface-container-high">Institut Teknologi Banjarmasin</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-surface-container-high max-w-sm">
+            Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin, Kalimantan Selatan 70123
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-surface-container-high">
+            <span>Telepon: (0511) 3304-812</span>
+            <span>Email: info@itb-banjarmasin.ac.id</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Navigasi Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-surface-container-high">
+            <li><a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-putih-bersih transition-colors">Beranda</a></li>
+            <li><a href="#fakultas" class="hover:text-putih-bersih transition-colors">Fakultas &amp; Prodi</a></li>
+            <li><a href="#pascasarjana" class="hover:text-putih-bersih transition-colors">Pascasarjana</a></li>
+            <li><a href="#riset" class="hover:text-putih-bersih transition-colors">Riset &amp; Publikasi</a></li>
+            <li><a href="#fasilitas" class="hover:text-putih-bersih transition-colors">Fasilitas Kampus</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-putih-bersih">Sistem Informasi</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-surface-container-high">
+            <li><a href="#siakad" class="hover:text-putih-bersih transition-colors">SIAKAD Mahasiswa &amp; Dosen</a></li>
+            <li><a href="#elearning" class="hover:text-putih-bersih transition-colors">E-Learning Terpadu</a></li>
+            <li><a href="#repository" class="hover:text-putih-bersih transition-colors">Repository Riset &amp; Jurnal</a></li>
+            <li><a href="#perpustakaan" class="hover:text-putih-bersih transition-colors">Perpustakaan Digital</a></li>
+            <li><a href="#pmb" class="hover:text-putih-bersih transition-colors">Portal Penerimaan Mahasiswa Baru</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-putih-bersih/15">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-light-surface-container-high">
+          <span>© 2026 Institut Teknologi Banjarmasin. Hak Cipta Dilindungi.</span>
+          <span>Banjarmasin, Kalimantan Selatan</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const fakultasData = {
+      ft: {
+        short: "Fakultas Teknik",
+        title: "Fakultas Teknik",
+        tagline: "Mengembangkan rekayasa infrastruktur lahan basah, teknik mesin, elektro, dan arsitektur berkelanjutan.",
+        tahun: "1998",
+        prodiCount: "4",
+        dosen: "68",
+        mhs: "1.420",
+        sejarah: "Didirikan pada tahun 1998 sebagai fakultas pertama di Institut Teknologi Banjarmasin, Fakultas Teknik berperan besar dalam mencetak insinyur sipil, mesin, elektro, dan arsitektur yang merancang infrastruktur adaptif wilayah sungai dan lahan basah di Kalimantan.",
+        dekanNama: "Prof. Dr. Ir. Bambang Wijaya, M.T.",
+        dekanJabatan: "Dekan Fakultas Teknik",
+        dekanImg: "../../images/dekan_ft.jpg",
+        dekanSambutan: "“Kami memadukan penguasaan teori rekayasa dengan praktik laboratorium dan proyek lapangan bersama mitra konstruksi nasional.”",
+        prodi: [
+          { nama: "Teknik Sipil", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Rekayasa struktur, geoteknik tanah gambut, dan sumber daya air.", href: "#prodi-teknik-sipil" },
+          { nama: "Teknik Mesin", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Konversi energi, sistem mekanikal, dan manufaktur presisi.", href: "#prodi-teknik-mesin" },
+          { nama: "Teknik Elektro", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Sistem tenaga listrik, otomasi industri, dan kendali cerdas.", href: "#prodi-teknik-elektro" },
+          { nama: "Arsitektur", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Perancangan arsitektur tropis dan tata ruang tepian sungai.", href: "#prodi-arsitektur" }
+        ]
+      },
+      fti: {
+        short: "FTI",
+        title: "Fakultas Teknologi Informasi",
+        tagline: "Pusat pendidikan rekayasa perangkat lunak, sistem informasi korporasi, dan keamanan siber.",
+        tahun: "2006",
+        prodiCount: "3",
+        dosen: "45",
+        mhs: "1.150",
+        sejarah: "Berdiri pada tahun 2006 untuk menjawab percepatan transformasi digital di kawasan Kalimantan, Fakultas Teknologi Informasi berfokus pada pengembangan perangkat lunak skala industri, arsitektur data, dan keamanan jaringan.",
+        dekanNama: "Dr. Ir. Ratna Dewi, M.Kom.",
+        dekanJabatan: "Dekan Fakultas Teknologi Informasi",
+        dekanImg: "../../images/dekan_fti.jpg",
+        dekanSambutan: "“Kurikulum kami dirancang adaptif terhadap kebutuhan industri cloud, keamanan siber, dan pengembangan produk digital.”",
+        prodi: [
+          { nama: "Teknik Informatika", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Arsitektur sistem terdistribusi, jaringan komputer, dan keamanan siber.", href: "#prodi-ti" },
+          { nama: "Sistem Informasi", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Tata kelola TI, enterprise resource planning, dan analitik bisnis.", href: "#prodi-si" },
+          { nama: "Rekayasa Perangkat Lunak", jenjang: "D4", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Pengembangan aplikasi web, mobile, dan praktik DevOps terapan.", href: "#prodi-trpl" }
+        ]
+      },
+      feb: {
+        short: "FEB",
+        title: "Fakultas Ekonomi dan Bisnis",
+        tagline: "Menghubungkan manajemen bisnis modern, akuntansi digital, dan kewirausahaan berbasis teknologi.",
+        tahun: "2001",
+        prodiCount: "3",
+        dosen: "52",
+        mhs: "1.380",
+        sejarah: "Didirikan pada tahun 2001, Fakultas Ekonomi dan Bisnis ITB Banjarmasin mengintegrasikan ilmu manajemen dan akuntansi dengan literasi teknologi finansial serta tata kelola rantai pasok modern.",
+        dekanNama: "Dr. H. Suryanto, S.E., M.M.",
+        dekanJabatan: "Dekan Fakultas Ekonomi dan Bisnis",
+        dekanImg: "../../images/dekan_feb.jpg",
+        dekanSambutan: "“Lulusan kami dibekali ketajaman analisis finansial sekaligus kemampuan memanfaatkan teknologi digital untuk pertumbuhan bisnis.”",
+        prodi: [
+          { nama: "Manajemen", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Manajemen strategis, pemasaran, dan operasi rantai pasok.", href: "#prodi-manajemen" },
+          { nama: "Akuntansi", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Akuntansi keuangan, audit sistem informasi, dan perpajakan.", href: "#prodi-akuntansi" },
+          { nama: "Bisnis Digital", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "E-commerce, ekonomi platform, dan inovasi startup teknologi.", href: "#prodi-bisnis-digital" }
+        ]
+      },
+      fpp: {
+        short: "FPP",
+        title: "Fakultas Pertambangan dan Perminyakan",
+        tagline: "Mengembangkan teknologi eksplorasi sumber daya mineral, energi, dan reklamasi pascatambang.",
+        tahun: "2004",
+        prodiCount: "3",
+        dosen: "42",
+        mhs: "980",
+        sejarah: "Dibentuk pada tahun 2004 di jantung kawasan pertambangan Kalimantan, Fakultas Pertambangan dan Perminyakan berkomitmen melahirkan tenaga ahli yang mengutamakan keselamatan kerja, efisiensi energi, dan pemulihan lingkungan.",
+        dekanNama: "Dr. Eng. Hendra Gunawan, M.T.",
+        dekanJabatan: "Dekan Fakultas Pertambangan dan Perminyakan",
+        dekanImg: "../../images/dekan_fpp.jpg",
+        dekanSambutan: "“Kami menekankan praktik pertambangan yang bertanggung jawab secara ekologis dan didukung teknologi geofisika mutakhir.”",
+        prodi: [
+          { nama: "Teknik Pertambangan", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Perencanaan tambang terbuka, geomekanika, dan reklamasi lahan.", href: "#prodi-pertambangan" },
+          { nama: "Teknik Perminyakan", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Teknik reservoir, pengeboran, dan pengelolaan energi migas.", href: "#prodi-perminyakan" },
+          { nama: "Teknik Geofisika", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Pemetaan bawah permukaan dan eksplorasi sumber daya alam.", href: "#prodi-geofisika" }
+        ]
+      },
+      fmipa: {
+        short: "FMIPA",
+        title: "Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)",
+        tagline: "Pusat keunggulan riset sains dasar, komputasi ilmiah, dan pengembangan ilmu pengetahuan alam terapan di Kalimantan.",
+        tahun: "2009",
+        prodiCount: "5",
+        dosen: "58",
+        mhs: "1.090",
+        sejarah: "Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA) Institut Teknologi Banjarmasin resmi berdiri pada tahun 2009 untuk memperkuat fondasi riset sains dasar dan komputasi di Kalimantan. Bermula dari tiga jurusan rintisan, FMIPA kini menaungi lima program studi unggulan yang aktif menghasilkan publikasi internasional di bidang kimia bahan alam, biodiversitas lahan basah, pemodelan matematika, fisika material, dan ilmu komputer.",
+        dekanNama: "Prof. Dr. Dra. Kartini Sari, M.Si.",
+        dekanJabatan: "Dekan FMIPA ITB Banjarmasin",
+        dekanImg: "../../images/dekan_fmipa.jpg",
+        dekanSambutan: "“Kami mendorong kolaborasi riset lintas disiplin antara sains murni dan komputasi modern untuk menjawab tantangan lingkungan dan industri.”",
+        prodi: [
+          { nama: "Kimia", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Fokus kimia material, biokimia lahan basah, dan analisis instrumen industri.", href: "#prodi-kimia" },
+          { nama: "Biologi", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Eksplorasi bioteknologi tropis, mikrobiologi lingkungan, dan konservasi hayati.", href: "#prodi-biologi" },
+          { nama: "Ilmu Komputer", jenjang: "S1", akreditasi: "Akreditasi Unggul", deskripsi: "Algoritma komputasi, kecerdasan buatan, pembelajaran mesin, dan sistem cerdas.", href: "#prodi-ilmu-komputer" },
+          { nama: "Matematika", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Pemodelan matematika terapan, statistika aktuaria, dan riset operasi.", href: "#prodi-matematika" },
+          { nama: "Fisika", jenjang: "S1", akreditasi: "Akreditasi Baik Sekali", deskripsi: "Instrumentasi elektronika, fisika material energi, dan sensor lingkungan.", href: "#prodi-fisika" }
+        ]
+      }
+    };
+
+    function selectFakultas(key) {
+      const data = fakultasData[key] || fakultasData.fmipa;
+      document.getElementById('breadcrumb-fakultas').textContent = data.short;
+      document.getElementById('fak-title').textContent = data.title;
+      document.getElementById('fak-tagline').textContent = data.tagline;
+      document.getElementById('fak-tahun').textContent = data.tahun;
+      document.getElementById('fak-jml-prodi').textContent = data.prodiCount;
+      document.getElementById('fak-jml-dosen').textContent = data.dosen;
+      document.getElementById('fak-jml-mhs').textContent = data.mhs;
+      document.getElementById('fak-sejarah').textContent = data.sejarah;
+      document.getElementById('fak-dekan-img').src = data.dekanImg;
+      document.getElementById('fak-dekan-img').alt = data.dekanNama;
+      document.getElementById('fak-dekan-nama').textContent = data.dekanNama;
+      document.getElementById('fak-dekan-jabatan').textContent = data.dekanJabatan;
+      document.getElementById('fak-dekan-sambutan').textContent = data.dekanSambutan;
+      document.getElementById('fak-prodi-heading').textContent = 'Daftar Program Studi di ' + data.short;
+      document.getElementById('fak-prodi-count').textContent = data.prodiCount + ' Program Studi Tersedia';
+
+      ['ft', 'fti', 'feb', 'fpp', 'fmipa'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (k === key) {
+          btn.className = 'px-3.5 py-2 rounded font-label text-label-md bg-light-secondary text-light-on-secondary transition-colors';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded font-label text-label-md bg-putih-bersih/10 text-putih-bersih hover:bg-putih-bersih/20 transition-colors';
+        }
+      });
+
+      const grid = document.getElementById('fak-prodi-grid');
+      grid.innerHTML = data.prodi.map(p => `
+        <a href="${p.href}" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary font-label text-label-sm">${p.jenjang}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-success border border-light-outline-variant font-label text-label-sm">${p.akreditasi}</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary transition-colors">${p.nama}</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">${p.deskripsi}</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-secondary">
+            <span>Lihat Detail Prodi</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
