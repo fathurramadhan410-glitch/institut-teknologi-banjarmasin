@@ -1,0 +1,9 @@
+/node_modules
+/vendor
+/tests
+/docs
+/design
+/docker
+*.md
+.git
+.github

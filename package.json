@@ -5,8 +5,8 @@
         "node": "22.x"
     },
     "scripts": {
-        "build": "vite build",
-        "vercel-build": "vite build",
+        "build": "vite build && rm -rf node_modules",
+        "vercel-build": "vite build && rm -rf node_modules",
         "dev": "vite"
     },
     "devDependencies": {
