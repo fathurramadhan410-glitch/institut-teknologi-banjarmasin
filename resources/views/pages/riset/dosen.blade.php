@@ -66,9 +66,13 @@
                                 </div>
 
                                 <div class="flex flex-col gap-1.5 text-body-sm font-body text-light-on-surface-variant">
-                                    <span class="inline-flex items-center gap-2">
+                                    <span class="inline-flex items-center gap-2 min-w-0">
+                                        <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">school</span>
+                                        <span class="break-words">{{ $dosen['fakultas'] ?? '-' }}</span>
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 min-w-0">
                                         <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">biotech</span>
-                                        <span>{{ $dosen['bidang_keahlian'] }}</span>
+                                        <span class="break-words">{{ $dosen['bidang_keahlian'] ?? '-' }}</span>
                                     </span>
                                     <span class="inline-flex items-center gap-2 min-w-0">
                                         <span class="material-symbols-outlined text-title-md text-light-outline shrink-0" aria-hidden="true">mail</span>

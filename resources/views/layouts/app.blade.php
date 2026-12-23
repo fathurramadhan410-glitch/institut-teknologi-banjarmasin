@@ -111,12 +111,17 @@
                 </div>
                 <div class="md:col-span-4 flex flex-col gap-gutter-sm">
                     <h2 class="font-title text-title-md text-putih-bersih">Sistem Informasi &amp; Layanan</h2>
+                    @php($siteLinks = app(\App\Support\PortalRepository::class)->siteLinks())
                     <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-surface-container-high">
-                        <li><a href="{{ route('riset.index') }}" class="hover:text-putih-bersih transition-colors">Repository Riset &amp; Jurnal</a></li>
-                        <li><a href="{{ route('dosen.index') }}" class="hover:text-putih-bersih transition-colors">Direktori Peneliti &amp; NIDN</a></li>
-                        <li><a href="{{ route('prodi.index') }}" class="hover:text-putih-bersih transition-colors">Katalog Program Studi (D4?S3)</a></li>
-                        <li><a href="{{ route('pascasarjana.index') }}" class="hover:text-putih-bersih transition-colors">Sekolah Pascasarjana &amp; Interdisipliner</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-putih-bersih transition-colors">Login Portal</a></li>
+                        @forelse ($siteLinks as $link)
+                            <li><a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="hover:text-putih-bersih transition-colors break-words">{{ $link->label }}</a></li>
+                        @empty
+                            <li><a href="{{ route('riset.index') }}" class="hover:text-putih-bersih transition-colors">Repository Riset &amp; Jurnal</a></li>
+                            <li><a href="{{ route('dosen.index') }}" class="hover:text-putih-bersih transition-colors">Direktori Peneliti &amp; NIDN</a></li>
+                            <li><a href="{{ route('prodi.index') }}" class="hover:text-putih-bersih transition-colors">Katalog Program Studi (D4&ndash;S3)</a></li>
+                            <li><a href="{{ route('pascasarjana.index') }}" class="hover:text-putih-bersih transition-colors">Sekolah Pascasarjana &amp; Interdisipliner</a></li>
+                            <li><a href="{{ route('login') }}" class="hover:text-putih-bersih transition-colors">Login Portal</a></li>
+                        @endforelse
                     </ul>
                 </div>
             </div>

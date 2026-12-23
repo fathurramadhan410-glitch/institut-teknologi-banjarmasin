@@ -41,7 +41,11 @@
                         </div>
                         <div class="flex flex-col gap-1">
                             <dt class="font-label text-label-sm text-light-secondary uppercase tracking-wide">Fakultas / Unit</dt>
-                            <dd class="font-body text-body-md text-light-on-surface">{{ $publication['fakultas'] }}</dd>
+                            <dd class="font-body text-body-md text-light-on-surface">{{ $publication['fakultas'] ?? ($researcher['fakultas'] ?? '-') }}</dd>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <dt class="font-label text-label-sm text-light-secondary uppercase tracking-wide">Bidang Keahlian</dt>
+                            <dd class="font-body text-body-md text-light-on-surface">{{ $publication['bidang_keahlian'] ?? ($researcher['bidang_keahlian'] ?? '-') }}</dd>
                         </div>
                         <div class="flex flex-col gap-1">
                             <dt class="font-label text-label-sm text-light-secondary uppercase tracking-wide">Tahun</dt>
@@ -109,7 +113,11 @@
                         </div>
                         <div class="flex justify-between gap-gutter-sm font-body text-body-sm">
                             <dt class="text-light-on-surface-variant">Fakultas</dt>
-                            <dd class="text-light-on-surface text-right">{{ $publication['fakultas'] }}</dd>
+                            <dd class="text-light-on-surface text-right">{{ $publication['fakultas'] ?? ($researcher['fakultas'] ?? '-') }}</dd>
+                        </div>
+                        <div class="flex justify-between gap-gutter-sm font-body text-body-sm">
+                            <dt class="text-light-on-surface-variant">Bidang Keahlian</dt>
+                            <dd class="text-light-on-surface text-right">{{ $publication['bidang_keahlian'] ?? ($researcher['bidang_keahlian'] ?? '-') }}</dd>
                         </div>
                     </dl>
                     @if ($researcher)

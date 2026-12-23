@@ -1,0 +1,15 @@
+<x-admin.layouts.app title="Berita & Pengumuman">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6"><div><p class="font-label text-label-sm uppercase tracking-[0.18em] text-light-secondary mb-2">Konten</p><h1 class="font-headline text-headline-md text-[#0F2942]">Berita & Pengumuman</h1></div><a href="{{ route('admin.posts.create') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F2942] text-white font-label">Tambah</a></div>
+  <form method="GET" class="bg-white rounded-xl border border-light-outline-variant/20 p-4 mb-4 grid grid-cols-1 md:grid-cols-[1fr_220px_auto] gap-3 items-end">
+    <div><label class="block font-label text-label-md mb-1.5">Cari</label><input name="q" value="{{ $q }}" class="w-full rounded-lg border border-light-outline-variant px-4 py-3" placeholder="Judul/ringkasan"></div>
+    <div><label class="block font-label text-label-md mb-1.5">Tipe</label><select name="tipe" class="w-full rounded-lg border border-light-outline-variant px-4 py-3"><option value="">Semua</option><option value="berita" @selected($tipe==='berita')>Berita</option><option value="pengumuman" @selected($tipe==='pengumuman')>Pengumuman</option></select></div>
+    <button class="px-5 py-3 rounded-lg bg-[#0F2942] text-white font-label">Filter</button>
+  </form>
+  <div class="bg-white rounded-xl border border-light-outline-variant/20 overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left"><thead class="bg-light-surface-container-low border-b"><tr><th class="px-4 py-3 font-label text-label-md">Judul</th><th class="px-4 py-3 font-label text-label-md">Tipe</th><th class="px-4 py-3 font-label text-label-md">Publikasi</th><th class="px-4 py-3 font-label text-label-md text-right">Aksi</th></tr></thead><tbody class="divide-y">
+  @forelse($posts as $item)
+    <tr><td class="px-4 py-3"><div class="font-label text-[#0F2942]">{{ $item->judul }}</div><div class="text-sm text-light-on-surface-variant">{{ $item->slug }}</div></td><td class="px-4 py-3">{{ ucfirst($item->tipe) }}</td><td class="px-4 py-3">{{ optional($item->published_at)->format('d M Y') ?? '-' }}</td><td class="px-4 py-3"><div class="flex justify-end gap-2"><a href="{{ route('admin.posts.edit',$item) }}" class="px-3 py-2 rounded-lg border border-light-outline-variant font-label">Edit</a><form method="POST" action="{{ route('admin.posts.destroy',$item) }}" onsubmit="return confirm('Hapus data ini?')">@csrf @method('DELETE')<button class="px-3 py-2 rounded-lg border border-red-200 text-red-700 font-label">Hapus</button></form></div></td></tr>
+  @empty
+    <tr><td colspan="4" class="px-4 py-8 text-center text-light-on-surface-variant">Belum ada data.</td></tr>
+  @endforelse
+  </tbody></table></div>@if($posts->hasPages())<div class="p-4 border-t">{{ $posts->links() }}</div>@endif</div>
+</x-admin.layouts.app>
