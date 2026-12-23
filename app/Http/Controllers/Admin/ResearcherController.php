@@ -19,14 +19,36 @@ class ResearcherController extends Controller
 
     private function storeFoto(ResearcherRequest $request, ?Researcher $researcher = null): string
     {
-        $path = $request->file('foto_file')->store('researchers', 'public');
+        $path = $request->file('foto_file')->storePublicly('researchers');
 
-        $previous = $researcher?->foto;
-        if ($previous && Str::startsWith($previous, 'storage/researchers/')) {
-            Storage::disk('public')->delete(Str::after($previous, 'storage/'));
+        $this->deleteFotoIfStored($researcher?->foto);
+
+        return Storage::url($path);
+    }
+
+    private function deleteFotoIfStored(?string $foto): void
+    {
+        if (!$foto) {
+            return;
         }
 
-        return 'storage/' . $path;
+        $defaultDisk = config('filesystems.default');
+        $path = null;
+
+        if (Str::contains($foto, '/researchers/')) {
+            $path = 'researchers/' . Str::before(Str::after($foto, '/researchers/'), '?');
+        } elseif (Str::startsWith($foto, 'researchers/')) {
+            $path = $foto;
+        } else {
+            $baseUrl = rtrim((string) config("filesystems.disks.{$defaultDisk}.url"), '/');
+            if ($baseUrl !== '' && Str::startsWith($foto, $baseUrl . '/')) {
+                $path = ltrim(Str::after($foto, $baseUrl . '/'), '/');
+            }
+        }
+
+        if ($path) {
+            Storage::disk($defaultDisk)->delete($path);
+        }
     }
 
     public function index(Request $request): View
@@ -83,6 +105,7 @@ class ResearcherController extends Controller
 
     public function destroy(Researcher $researcher): RedirectResponse
     {
+        $this->deleteFotoIfStored($researcher->foto);
         $researcher->delete();
         return redirect()->route('admin.researchers.index')->with('status', 'Data dosen/peneliti berhasil dihapus.');
     }

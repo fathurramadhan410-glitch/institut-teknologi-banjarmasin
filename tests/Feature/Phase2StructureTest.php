@@ -230,9 +230,10 @@ class Phase2StructureTest extends TestCase
         $this->assertSame(6, substr_count($adminResponse->getContent(), 'tabular-nums">1<'));
     }
 
-    public function test_editor_dapat_unggah_dan_mengganti_foto_profil_peneliti(): void
+   public function test_editor_dapat_unggah_dan_mengganti_foto_profil_peneliti(): void
     {
-        Storage::fake('public');
+        $disk = config('filesystems.default');
+        Storage::fake($disk);
         $editor = $this->makeUser('editor');
 
         $this->actingAs($editor)->post('/admin/peneliti', [
@@ -242,9 +243,9 @@ class Phase2StructureTest extends TestCase
         ])->assertRedirect(route('admin.researchers.index'));
 
         $researcher = \App\Models\Researcher::query()->where('nidn', '9988776655')->firstOrFail();
-        $firstPath = Str::after($researcher->foto, 'storage/');
-        $this->assertStringStartsWith('storage/researchers/', $researcher->foto);
-        Storage::disk('public')->assertExists($firstPath);
+        $firstPath = 'researchers/' . Str::after($researcher->foto, '/researchers/');
+        $this->assertStringContainsString('/researchers/', $researcher->foto);
+        Storage::disk($disk)->assertExists($firstPath);
 
         $this->actingAs($editor)->put('/admin/peneliti/' . $researcher->id, [
             'nama' => 'Dosen Berfoto',
@@ -253,11 +254,11 @@ class Phase2StructureTest extends TestCase
         ])->assertRedirect(route('admin.researchers.index'));
 
         $researcher->refresh();
-        $secondPath = Str::after($researcher->foto, 'storage/');
+        $secondPath = 'researchers/' . Str::after($researcher->foto, '/researchers/');
         $this->assertNotSame($firstPath, $secondPath);
-        $this->assertTrue(Str::startsWith($researcher->foto, 'storage/researchers/'));
-        Storage::disk('public')->assertExists($secondPath);
-        Storage::disk('public')->assertMissing($firstPath);
+        $this->assertStringContainsString('/researchers/', $researcher->foto);
+        Storage::disk($disk)->assertExists($secondPath);
+        Storage::disk($disk)->assertMissing($firstPath);
     }
 
     public function test_database_seeder_mengisi_semua_tabel_utama_dan_paginasi_berjalan(): void
