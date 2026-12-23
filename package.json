@@ -2,10 +2,11 @@
     "$schema": "https://schemastore.org",
     "private": true,
     "engines": {
-        "node": "26.x"
+        "node": "22.x"
     },
     "scripts": {
         "build": "vite build",
+        "vercel-build": "vite build",
         "dev": "vite"
     },
     "devDependencies": {
