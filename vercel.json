@@ -1,15 +1,20 @@
 {
-  "$schema": "https://vercel.sh",
+  "version": 2,
+  "framework": null,
+  "outputDirectory": "public",
   "functions": {
-    "api/**/*": {
-      "runtime": "container",
-      "entrypoint": "Dockerfile"
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0"
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/api"
+      "src": "/build/(.*)",
+      "dest": "/build/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
     }
   ]
 }
