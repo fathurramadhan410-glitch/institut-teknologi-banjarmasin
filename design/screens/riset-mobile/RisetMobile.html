@@ -18,18 +18,19 @@
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Mobile Navbar (Shell Identik) -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Mobile Navbar (#0F2942) -->
+    <header class="sticky top-0 z-40 bg-navy-utama border-b border-putih-bersih/15">
       <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm min-w-0">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="8" fill="#0F2942"/>
-            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
-            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+            <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+            <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+            <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
           </svg>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Portal Akademik</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight truncate">ITB BANJARMASIN</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container-high leading-tight truncate">Institut Teknologi Banjarmasin</span>
           </div>
         </a>
 
@@ -42,25 +43,24 @@
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           onclick="toggleMobileMenu()"
-          class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-putih-bersih/25 bg-navy-utama text-putih-bersih hover:bg-putih-bersih/10 shrink-0"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
         </button>
       </div>
 
-      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Beranda</a>
-        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-on-surface">Profil</a>
-        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Fakultas</a>
-        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Prodi</a>
-        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Pascasarjana</a>
-        <a href="#riset" class="py-2 font-label text-label-lg text-light-secondary">Riset dan Publikasi</a>
-        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-on-surface">Fasilitas</a>
-        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-on-surface">Berita dan Pengumuman</a>
-        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
-          <span>Login Admin</span>
-        </button>
+      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-navy-utama border-t border-putih-bersih/15 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Beranda</a>
+        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Profil</a>
+        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fakultas</a>
+        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Prodi</a>
+        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Pascasarjana</a>
+        <a href="#riset" class="py-2 font-label text-label-lg text-putih-bersih border-l-2 border-putih-bersih pl-2">Riset dan Publikasi</a>
+        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fasilitas</a>
+        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Berita dan Pengumuman</a>
+        <a href="#login" class="mt-gutter-xs w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full border border-white/60 text-white font-label text-label-lg hover:bg-white/10 transition-colors">
+          Login
+        </a>
       </nav>
     </header>
 
@@ -71,7 +71,7 @@
           Riset &amp; Publikasi Dosen
         </h1>
         <p class="font-body text-body-md text-light-surface-container-high text-pretty">
-          Cari penelitian dan publikasi ilmiah dosen ITB Banjarmasin berdasarkan kata kunci, kategori, atau tahun.
+          Cari penelitian dan publikasi ilmiah dosen ITB Banjarmasin. Ketuk salah satu karya untuk melihat halaman detail.
         </p>
       </section>
 
@@ -111,12 +111,56 @@
 
         <div id="m-riset-list" class="flex flex-col gap-gutter-md"></div>
       </section>
+
+      <!-- Halaman Detail Riset / Publikasi Mobile -->
+      <section id="m-detail-riset-section" class="px-gutter-md py-gutter-xl bg-light-surface border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Detail Riset &amp; Publikasi</span>
+          <span id="m-detail-tahun" class="font-mono text-mono-sm text-light-primary font-semibold tabular-nums">2026</span>
+        </div>
+
+        <h2 id="m-detail-judul" class="font-headline text-headline-sm text-light-on-surface text-balance">
+          Sistem Pemantauan Kualitas Air Sungai Barito Berbasis IoT
+        </h2>
+
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
+          <img id="m-detail-foto" src="../../images/dekan_ft.jpg" alt="Foto Peneliti" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0 gap-0.5">
+            <h3 id="m-detail-dosen" class="font-title text-title-md text-light-on-surface text-balance">Dr. Eng. Ahmad Fauzi, M.T.</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">NIDN: <strong id="m-detail-nidn" class="font-mono text-light-primary tabular-nums">1115048201</strong></p>
+            <p id="m-detail-fakultas" class="font-body text-body-sm text-light-secondary">Fakultas Teknik</p>
+          </div>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface">Abstrak Penelitian</span>
+          <p id="m-detail-abstrak" class="font-body text-body-sm text-light-on-surface-variant text-pretty leading-relaxed">
+            Pengembangan jaringan sensor LoRaWAN bertenaga surya untuk memantau parameter pH, kekeruhan, salinitas, dan oksigen terlarut di wilayah aliran Sungai Barito secara waktu nyata.
+          </p>
+        </div>
+
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <span id="m-detail-chart-title" class="font-title text-title-sm text-light-on-surface">Indikator Kinerja &amp; Validasi</span>
+          <div id="m-detail-chart-container" class="p-gutter-sm rounded bg-light-surface border border-light-outline-variant"></div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer Mobile -->
-    <footer class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <!-- Footer Mobile (#0B1C2E) -->
+    <footer class="bg-navy-gelap text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+          <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+          <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+          <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight">ITB BANJARMASIN</span>
+          <span class="font-body text-body-sm text-light-surface-container-high leading-tight">Institut Teknologi Banjarmasin</span>
+        </div>
+      </div>
       <div class="flex flex-col gap-gutter-xs">
-        <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
         <p class="font-body text-body-sm text-light-surface-container-high">Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin 70123</p>
         <p class="font-body text-body-sm text-light-surface-container-high">info@itb-banjarmasin.ac.id • (0511) 3304-812</p>
       </div>
@@ -126,32 +170,143 @@
 
   <script>
     const mRisetData = [
-      { kategori: 'Riset', tahun: '2026', judul: 'Sistem Pemantauan Kualitas Air Sungai Barito Berbasis IoT', dosen: 'Dr. Eng. Ahmad Fauzi, M.T.', abstrak: 'Jaringan sensor LoRaWAN bertenaga surya untuk memantau kualitas air sungai secara waktu nyata.' },
-      { kategori: 'Publikasi', tahun: '2026', judul: 'Pemodelan Prediktif Banjir Rob Pesisir Kalimantan dengan Deep Learning', dosen: 'Dr. Ir. Siti Rahmawati, M.Kom.', abstrak: 'Integrasi model LSTM dan citra satelit pasang surut untuk prediksi genangan rob hingga 72 jam.' },
-      { kategori: 'Publikasi', tahun: '2025', judul: 'Sintesis Katalis Biochar Sekam Padi untuk Remediasi Limbah Tambang', dosen: 'Prof. Dr. Dra. Kartini Sari, M.Si.', abstrak: 'Material adsorben biomassa lokal untuk menetralkan logam berat pada kolam reklamasi pascatambang.' },
-      { kategori: 'Riset', tahun: '2025', judul: 'Optimasi Geometri Lereng Tambang Terbuka Berbasis Elemen Hingga', dosen: 'Dr. Eng. Hendra Gunawan, M.T.', abstrak: 'Simulasi geomekanika 3D untuk menekan risiko longsor pada tambang batubara Kalimantan Selatan.' }
+      {
+        id: 0,
+        kategori: 'Riset',
+        tahun: '2026',
+        judul: 'Sistem Pemantauan Kualitas Air Sungai Barito Berbasis IoT',
+        dosen: 'Dr. Eng. Ahmad Fauzi, M.T.',
+        nidn: '1115048201',
+        fakultas: 'Fakultas Teknik',
+        foto: '../../images/dekan_ft.jpg',
+        abstrak: 'Jaringan sensor LoRaWAN bertenaga surya untuk memantau kualitas air sungai secara waktu nyata.',
+        abstrakLengkap: 'Pengembangan jaringan sensor LoRaWAN bertenaga surya untuk memantau parameter pH, kekeruhan, salinitas, dan oksigen terlarut di wilayah aliran Sungai Barito secara waktu nyata untuk peringatan dini pencemaran.',
+        chartTitle: 'Indikator Kinerja & Validasi',
+        bars: [
+          { label: 'Akurasi Sensor', val: 96 },
+          { label: 'Uptime Jaringan', val: 94 },
+          { label: 'Efisiensi Daya', val: 88 }
+        ]
+      },
+      {
+        id: 1,
+        kategori: 'Publikasi',
+        tahun: '2026',
+        judul: 'Pemodelan Prediktif Banjir Rob Pesisir Kalimantan dengan Deep Learning',
+        dosen: 'Dr. Ir. Siti Rahmawati, M.Kom.',
+        nidn: '1122088502',
+        fakultas: 'Fakultas Teknologi Informasi',
+        foto: '../../images/dekan_fti.jpg',
+        abstrak: 'Integrasi model LSTM dan citra satelit pasang surut untuk prediksi genangan rob hingga 72 jam.',
+        abstrakLengkap: 'Integrasi arsitektur LSTM dengan data pasang surut dan citra radar Sentinel-1 untuk memprediksi tinggi serta sebaran genangan banjir rob di pesisir Banjarmasin hingga 72 jam ke depan dengan akurasi 93,4%.',
+        chartTitle: 'Perbandingan Akurasi Model',
+        bars: [
+          { label: 'LSTM + Radar', val: 93 },
+          { label: 'GRU Baseline', val: 86 },
+          { label: 'Random Forest', val: 79 }
+        ]
+      },
+      {
+        id: 2,
+        kategori: 'Publikasi',
+        tahun: '2025',
+        judul: 'Sintesis Katalis Biochar Sekam Padi untuk Remediasi Limbah Tambang',
+        dosen: 'Prof. Dr. Dra. Kartini Sari, M.Si.',
+        nidn: '0014077103',
+        fakultas: 'FMIPA',
+        foto: '../../images/dekan_fmipa.jpg',
+        abstrak: 'Material adsorben biomassa lokal untuk menetralkan logam berat pada kolam reklamasi pascatambang.',
+        abstrakLengkap: 'Limbah sekam padi Kalimantan Selatan dikonversi menjadi biochar teraktivasi basa pada suhu 600°C yang mampu menurunkan kadar ion Fe dan Mn pada air asam tambang hingga di bawah baku mutu.',
+        chartTitle: 'Efisiensi Penurunan Logam Berat',
+        bars: [
+          { label: 'Reduksi Fe', val: 95 },
+          { label: 'Reduksi Mn', val: 91 },
+          { label: 'Stabilitas pH', val: 89 }
+        ]
+      },
+      {
+        id: 3,
+        kategori: 'Riset',
+        tahun: '2025',
+        judul: 'Optimasi Geometri Lereng Tambang Terbuka Berbasis Elemen Hingga',
+        dosen: 'Dr. Eng. Hendra Gunawan, M.T.',
+        nidn: '1108118004',
+        fakultas: 'Fak. Pertambangan & Perminyakan',
+        foto: '../../images/dekan_fpp.jpg',
+        abstrak: 'Simulasi geomekanika 3D untuk menekan risiko longsor pada tambang batubara Kalimantan Selatan.',
+        abstrakLengkap: 'Pemodelan tegangan-regangan formasi batulempung jenuh air pada tambang terbuka menggunakan metode elemen hingga 3D guna meningkatkan faktor keamanan lereng menjadi 1,46.',
+        chartTitle: 'Skor Kestabilan Lereng',
+        bars: [
+          { label: 'Desain Baru', val: 88 },
+          { label: 'Drainase Aktif', val: 82 },
+          { label: 'Desain Awal', val: 65 }
+        ]
+      }
     ];
+
+    let mActiveRisetId = 0;
+
+    function selectMobileRiset(id, shouldScroll = true) {
+      const item = mRisetData.find(r => r.id === id) || mRisetData[0];
+      mActiveRisetId = item.id;
+      document.getElementById('m-detail-tahun').textContent = item.tahun;
+      document.getElementById('m-detail-judul').textContent = item.judul;
+      document.getElementById('m-detail-foto').src = item.foto;
+      document.getElementById('m-detail-foto').alt = item.dosen;
+      document.getElementById('m-detail-dosen').textContent = item.dosen;
+      document.getElementById('m-detail-nidn').textContent = item.nidn;
+      document.getElementById('m-detail-fakultas').textContent = item.fakultas;
+      document.getElementById('m-detail-abstrak').textContent = item.abstrakLengkap;
+      document.getElementById('m-detail-chart-title').textContent = item.chartTitle;
+
+      const svgBars = item.bars.map((b, i) => {
+        const y = i * 36 + 10;
+        const barW = Math.round((b.val / 100) * 145);
+        const fill = i === 0 ? '#0F2942' : '#0B5C8A';
+        return `
+          <text x="0" y="${y + 12}" fill="#0F172A" font-size="11" font-family="Instrument Sans, sans-serif" font-weight="500">${b.label}</text>
+          <rect x="105" y="${y}" width="145" height="16" rx="4" fill="#EDF1F5"/>
+          <rect x="105" y="${y}" width="${barW}" height="16" rx="4" fill="${fill}"/>
+          <text x="258" y="${y + 12}" fill="#0F2942" font-size="11" font-family="Spline Sans Mono, monospace" font-weight="600">${b.val}%</text>
+        `;
+      }).join('');
+
+      document.getElementById('m-detail-chart-container').innerHTML = `
+        <svg viewBox="0 0 295 122" class="w-full h-auto" role="img" aria-label="Grafik ${item.chartTitle}">
+          ${svgBars}
+        </svg>
+      `;
+
+      searchMobileRiset();
+      if (shouldScroll) {
+        document.getElementById('m-detail-riset-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     function searchMobileRiset() {
       const kw = (document.getElementById('m-riset-kw').value || '').toLowerCase().trim();
       const kat = document.getElementById('m-riset-kat').value;
       const thn = document.getElementById('m-riset-thn').value;
       const list = mRisetData.filter(i =>
-        (!kw || i.judul.toLowerCase().includes(kw) || i.abstrak.toLowerCase().includes(kw) || i.dosen.toLowerCase().includes(kw)) &&
+        (!kw || i.judul.toLowerCase().includes(kw) || i.abstrak.toLowerCase().includes(kw) || i.dosen.toLowerCase().includes(kw) || i.nidn.includes(kw)) &&
         (kat === 'all' || i.kategori === kat) &&
         (thn === 'all' || i.tahun === thn)
       );
-      document.getElementById('m-riset-list').innerHTML = list.map(i => `
-        <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${i.kategori}</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${i.tahun}</span>
-          </div>
-          <h3 class="font-title text-title-md text-light-on-surface">${i.judul}</h3>
-          <p class="font-label text-label-sm text-light-secondary">${i.dosen}</p>
-          <p class="font-body text-body-sm text-light-on-surface-variant">${i.abstrak}</p>
-        </article>
-      `).join('');
+      document.getElementById('m-riset-list').innerHTML = list.map(i => {
+        const activeBorder = i.id === mActiveRisetId ? 'border-biru-aksen ring-1 ring-biru-aksen' : 'border-light-outline-variant';
+        return `
+          <article onclick="selectMobileRiset(${i.id}, true)" class="cursor-pointer p-gutter-md rounded-md bg-light-surface border ${activeBorder} flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${i.kategori}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${i.tahun}</span>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface">${i.judul}</h3>
+            <p class="font-label text-label-sm text-light-secondary">${i.dosen} • NIDN ${i.nidn}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${i.abstrak}</p>
+            <span class="pt-1 font-label text-label-sm text-light-secondary">Ketuk untuk Detail →</span>
+          </article>
+        `;
+      }).join('');
     }
 
     function toggleMobileMenu() {
@@ -167,7 +322,7 @@
       }
     }
 
-    searchMobileRiset();
+    selectMobileRiset(0, false);
   </script>
 </body>
 </html>

@@ -9,14 +9,15 @@ Sistem desain ini dirancang untuk **Portal Institut Teknologi Banjarmasin (ITB B
 
 ## Colors
 
-Palet warna berakar pada identitas **Biru Navy Tua (`#0F2942`)** yang merepresentasikan wibawa akademik dan keteguhan institusi, dipadukan dengan **Biru Elektrik (`#0284C7`)** untuk aksen interaktif, ikon, dan penanda fokus. Latar belakang **Putih Bersih (`#FFFFFF`)** dan **Abu-abu Sangat Muda (`#F8FAFC`)** menjaga ruang bernapas visual, sementara **Teks Gelap (`#0F172A`)** memastikan kontras baca yang optimal. Untuk tombol interaktif dengan teks putih, peran `secondary` menggunakan `#006398` agar memenuhi rasio kontras WCAG AA (≥ 4.5:1).
+Palet warna berakar pada identitas **Navy Akademik (`#0F2942`)** untuk wibawa institusi dan header utama, dipadukan dengan **Navy Gelap (`#0B1C2E`)** pada footer, serta satu aksen **Biru Baja (`#0B5C8A`)** yang digunakan secara hemat untuk tombol utama, tautan penting, dan penanda fokus (memenuhi rasio kontras WCAG AA ≥ 4.5:1 dengan teks putih). Latar belakang **Putih Bersih (`#FFFFFF`)** dan **Abu-abu Sangat Halus (`#F4F6F8`)** menjaga ruang bernapas visual yang tenang, sementara **Teks Gelap (`#0F172A`)** memastikan keterbacaan optimal.
 
 ```yaml
 colors:
   navy-utama: "#0F2942"
-  biru-aksen: "#0284C7"
+  navy-gelap: "#0B1C2E"
+  biru-aksen: "#0B5C8A"
   putih-bersih: "#FFFFFF"
-  abu-muda: "#F8FAFC"
+  abu-muda: "#F4F6F8"
   teks-gelap: "#0F172A"
   success: "#15803D"
   warning: "#B45309"
@@ -25,7 +26,7 @@ colors:
     on-primary: "#FFFFFF"
     primary-container: "#E9F1FF"
     on-primary-container: "#0F2942"
-    secondary: "#006398"
+    secondary: "#0B5C8A"
     on-secondary: "#FFFFFF"
     secondary-container: "#E7F2FF"
     on-secondary-container: "#003351"
@@ -39,8 +40,8 @@ colors:
     on-background: "#0F172A"
     surface: "#FFFFFF"
     surface-container-lowest: "#FFFFFF"
-    surface-container-low: "#F8FAFC"
-    surface-container: "#F1F5F9"
+    surface-container-low: "#F4F6F8"
+    surface-container: "#EDF1F5"
     surface-container-high: "#E2E8F0"
     on-surface: "#0F172A"
     on-surface-variant: "#475569"

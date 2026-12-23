@@ -18,18 +18,19 @@
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Mobile Navbar -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Mobile Navbar (#0F2942) -->
+    <header class="sticky top-0 z-40 bg-navy-utama border-b border-putih-bersih/15">
       <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
-        <a href="#beranda" class="flex items-center gap-gutter-sm">
+        <a href="#beranda" class="flex items-center gap-gutter-sm min-w-0">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="8" fill="#0F2942"/>
-            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
-            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+            <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+            <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+            <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
           </svg>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Portal Akademik</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight truncate">ITB BANJARMASIN</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container-high leading-tight truncate">Institut Teknologi Banjarmasin</span>
           </div>
         </a>
 
@@ -43,179 +44,242 @@
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           onclick="toggleMobileMenu()"
-          class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-putih-bersih/25 bg-navy-utama text-putih-bersih hover:bg-putih-bersih/10 shrink-0"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
         </button>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="#beranda" class="py-2 font-label text-label-lg text-light-secondary">Beranda</a>
-        <a href="#profil" class="py-2 font-label text-label-lg text-light-on-surface">Profil</a>
-        <a href="#fakultas" class="py-2 font-label text-label-lg text-light-on-surface">Fakultas</a>
-        <a href="#prodi" class="py-2 font-label text-label-lg text-light-on-surface">Prodi</a>
-        <a href="#pascasarjana" class="py-2 font-label text-label-lg text-light-on-surface">Pascasarjana</a>
-        <a href="#riset" class="py-2 font-label text-label-lg text-light-on-surface">Riset dan Publikasi</a>
-        <a href="#fasilitas" class="py-2 font-label text-label-lg text-light-on-surface">Fasilitas</a>
-        <a href="#berita" class="py-2 font-label text-label-lg text-light-on-surface">Berita dan Pengumuman</a>
-        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
-          <span>Login Admin</span>
-        </button>
+      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-navy-utama border-t border-putih-bersih/15 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#beranda" class="py-2 font-label text-label-lg text-putih-bersih border-l-2 border-putih-bersih pl-2">Beranda</a>
+        <a href="#profil" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Profil</a>
+        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fakultas</a>
+        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Prodi</a>
+        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Pascasarjana</a>
+        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Riset dan Publikasi</a>
+        <a href="#fasilitas" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fasilitas</a>
+        <a href="#berita" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Berita dan Pengumuman</a>
+        <a href="#login" class="mt-gutter-xs w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full border border-white/60 text-white font-label text-label-lg hover:bg-white/10 transition-colors">
+          Login
+        </a>
       </nav>
     </header>
 
     <main id="beranda" class="flex-1 flex flex-col">
 
-      <!-- Hero Mobile -->
-      <section class="relative bg-navy-utama overflow-hidden">
-        <img src="../../images/hero_kampus_1.jpg" alt="Gedung utama kampus Institut Teknologi Banjarmasin" class="absolute inset-0 w-full h-full object-cover">
-        <div class="absolute inset-0 bg-navy-utama/80"></div>
+      <!-- Hero Mobile Terang & Gedung Kelihatan Jelas -->
+      <section class="relative bg-putih-bersih overflow-hidden border-b border-light-outline-variant">
+        <img src="../../images/hero_kampus_1.jpg" alt="Gedung utama kampus modern Institut Teknologi Banjarmasin" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/65"></div>
 
-        <div class="relative z-10 px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
-          <span class="self-start inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-putih-bersih/15 text-putih-bersih font-label text-label-sm">
-            PMB 2026/2027 Dibuka
-          </span>
+        <div class="relative z-10 px-gutter-md pt-gutter-xl pb-12 flex flex-col gap-gutter-md">
+          <p class="inline-flex items-center gap-1.5 font-label text-label-sm tracking-wider uppercase text-navy-utama">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">account_balance</span>
+            <span>ITB BANJARMASIN — INSTITUT TEKNOLOGI BANJARMASIN</span>
+          </p>
 
-          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-putih-bersih text-balance">
-            Inovasi Teknologi dari Jantung Kalimantan
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-navy-utama text-balance">
+            Mencetak Inovator Teknologi Berdaya Saing Global dari Kalimantan
           </h1>
 
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container-high text-pretty">
-            Institut Teknologi Banjarmasin memadukan pendidikan rekayasa, sains data, dan riset terapan lahan basah.
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-outline-variant text-pretty">
+            Institut Teknologi Banjarmasin mengintegrasikan pendidikan tinggi rekayasa, sains data, dan riset terapan lahan basah untuk menjawab tantangan industri masa depan.
           </p>
 
           <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
-            <a href="#prodi" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
-              <span>Jelajahi Program Studi</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <a href="../prodi-mobile/ProdiMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-biru-aksen text-white font-label text-label-lg">
+              <span>Jelajahi Program Studi →</span>
             </a>
-            <a href="#riset" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-putih-bersih text-navy-utama font-label text-label-lg">
+            <a href="../riset-mobile/RisetMobile.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-white border border-slate-300 text-navy-utama font-label text-label-lg">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
               <span>Cari Riset Dosen</span>
             </a>
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
-            <div class="p-gutter-md rounded bg-navy-utama/80 border border-putih-bersih/15">
-              <p class="font-display text-headline-sm text-putih-bersih tabular-nums">5 Fakultas</p>
-              <p class="font-body text-body-sm text-light-surface-container-high">18 Program Studi</p>
+            <div class="p-gutter-md rounded-xl bg-white/75 backdrop-blur-md border border-white/80 shadow-sm flex flex-col gap-0.5">
+              <span class="material-symbols-outlined text-title-md text-navy-utama" aria-hidden="true">account_balance</span>
+              <p class="font-display text-headline-sm text-navy-utama tabular-nums">5</p>
+              <p class="font-body text-body-sm text-dark-outline-variant">Fakultas Unggulan</p>
             </div>
-            <div class="p-gutter-md rounded bg-navy-utama/80 border border-putih-bersih/15">
-              <p class="font-display text-headline-sm text-putih-bersih tabular-nums">420+ Riset</p>
-              <p class="font-body text-body-sm text-light-surface-container-high">Publikasi Terindeks</p>
+            <div class="p-gutter-md rounded-xl bg-light-secondary-container/80 backdrop-blur-md border border-white/80 shadow-sm flex flex-col gap-0.5">
+              <span class="material-symbols-outlined text-title-md text-navy-utama" aria-hidden="true">menu_book</span>
+              <p class="font-display text-headline-sm text-navy-utama tabular-nums">18</p>
+              <p class="font-body text-body-sm text-dark-outline-variant">Program Studi D4–S3</p>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-secondary-container/80 backdrop-blur-md border border-white/80 shadow-sm flex flex-col gap-0.5">
+              <span class="material-symbols-outlined text-title-md text-navy-utama" aria-hidden="true">article</span>
+              <p class="font-display text-headline-sm text-navy-utama tabular-nums">420+</p>
+              <p class="font-body text-body-sm text-dark-outline-variant">Publikasi Terindeks</p>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-white/75 backdrop-blur-md border border-white/80 shadow-sm flex flex-col gap-0.5">
+              <span class="material-symbols-outlined text-title-md text-navy-utama" aria-hidden="true">trending_up</span>
+              <p class="font-display text-headline-sm text-navy-utama tabular-nums">94%</p>
+              <p class="font-body text-body-sm text-dark-outline-variant">Serapan Lulusan</p>
             </div>
           </div>
+        </div>
+
+        <!-- Indikator Slider Mobile -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-gutter-sm">
+          <span class="w-8 h-2 rounded-full bg-navy-utama"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-navy-utama/35"></span>
         </div>
       </section>
 
-      <!-- Sambutan Rektor Mobile -->
-      <section id="profil" class="px-gutter-md py-gutter-xl bg-light-surface flex flex-col gap-gutter-md">
-        <span class="font-label text-label-md text-light-secondary">Sambutan Rektor</span>
-        <div class="flex items-center gap-gutter-md">
-          <img src="../../images/rektor_portrait.jpg" alt="Rektor ITB Banjarmasin" class="w-20 h-24 rounded object-cover object-top border border-light-outline-variant shrink-0">
-          <div class="flex flex-col">
-            <h2 class="font-title text-title-md text-light-on-surface text-balance">Prof. Dr. Ir. H. Muhammad Ridwan, M.T.</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant">Rektor ITB Banjarmasin</p>
+      <!-- Profil & Pimpinan Universitas (4 Kartu Penuh) -->
+      <section id="profil" class="px-gutter-md py-gutter-xl bg-light-surface flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-secondary">Profil &amp; Tata Kelola</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Pimpinan Universitas</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Jajaran pimpinan Institut Teknologi Banjarmasin yang mengarahkan transformasi akademik, tata kelola sumber daya, dan hilirisasi riset teknologi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- 1. Rektor -->
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center gap-gutter-md p-gutter-md">
+            <img src="../../images/rektor_portrait.jpg" alt="Prof. Dr. Ir. H. Muhammad Ridwan, M.T." class="w-20 h-24 rounded object-cover object-top border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Rektor</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">Prof. Dr. Ir. H. Muhammad Ridwan, M.T.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Pimpinan Tertinggi Institut Teknologi Banjarmasin</p>
+            </div>
+          </article>
+
+          <!-- 2. Wakil Rektor I -->
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center gap-gutter-md p-gutter-md">
+            <img src="../../images/wr1_portrait.jpg" alt="Prof. Dr. Dra. Siti Aminah, M.Si." class="w-20 h-24 rounded object-cover object-top border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Wakil Rektor I</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">Prof. Dr. Dra. Siti Aminah, M.Si.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Bidang Akademik &amp; Kemahasiswaan</p>
+            </div>
+          </article>
+
+          <!-- 3. Wakil Rektor II -->
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center gap-gutter-md p-gutter-md">
+            <img src="../../images/wr2_portrait.jpg" alt="Dr. H. Rahmat Hidayat, S.E., M.M." class="w-20 h-24 rounded object-cover object-top border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Wakil Rektor II</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">Dr. H. Rahmat Hidayat, S.E., M.M.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Bidang Keuangan &amp; Sumber Daya</p>
+            </div>
+          </article>
+
+          <!-- 4. Wakil Rektor III -->
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center gap-gutter-md p-gutter-md">
+            <img src="../../images/wr3_portrait.jpg" alt="Dr. Eng. Budi Santoso, M.T." class="w-20 h-24 rounded object-cover object-top border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Wakil Rektor III</span>
+              <h3 class="font-title text-title-md text-light-on-surface text-balance">Dr. Eng. Budi Santoso, M.T.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Bidang Riset, Inovasi &amp; Kerja Sama</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Keterangan Direktur Pascasarjana merangkap Sekolah Interdisipliner -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
+          <img src="../../images/direktur_pascasarjana.jpg" alt="Prof. Dr. Ir. H. Ahmad Fauzi, M.Sc., Ph.D." class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant shrink-0">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span class="font-label text-label-sm text-light-secondary">Direktur Sekolah Pascasarjana</span>
+            <h3 class="font-title text-title-md text-light-on-surface">Prof. Dr. Ir. H. Ahmad Fauzi, M.Sc., Ph.D.</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Merangkap jabatan sebagai pimpinan/Direktur <strong>Sekolah Interdisipliner</strong> ITB Banjarmasin.</p>
           </div>
         </div>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          “Kami berkomitmen melahirkan insinyur dan peneliti yang menghadirkan solusi rekayasa nyata bagi industri hijau dan masyarakat Kalimantan.”
-        </p>
       </section>
 
       <!-- Fakultas & Pascasarjana Mobile -->
       <section id="fakultas" class="px-gutter-md py-gutter-xl bg-light-surface-container-low border-y border-light-outline-variant flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
           <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">5 Fakultas &amp; S2/S3</h2>
-          <a href="#prodi" class="font-label text-label-md text-light-secondary">Semua</a>
+          <a href="../prodi-mobile/ProdiMobile.html" class="font-label text-label-md text-light-secondary">Semua Prodi</a>
         </div>
 
         <div class="flex flex-col gap-gutter-md">
           <!-- 1. Fakultas Teknik -->
-          <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <div class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
-              </div>
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="../../images/fak_teknik_lab.jpg" alt="Laboratorium Rekayasa Struktur dan Material Fakultas Teknik" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Fakultas Teknik</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Mengembangkan pendidikan rekayasa infrastruktur lahan basah, energi, dan manufaktur berstandar industri di Kalimantan.</p>
+              <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=ft" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Fakultas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Mengembangkan pendidikan rekayasa infrastruktur lahan basah, energi, dan manufaktur berstandar industri di Kalimantan.</p>
-            <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=ft" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
-              <span>Lihat Detail Fakultas</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
           </article>
 
           <!-- 2. Fakultas Teknologi Informasi -->
-          <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <div class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
-              </div>
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="../../images/fak_fti_lab.jpg" alt="Laboratorium Komputasi Cerdas dan Jaringan Fakultas Teknologi Informasi" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Fakultas Teknologi Informasi</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Mencetak talenta unggul di bidang rekayasa perangkat lunak, sistem informasi, dan keamanan siber untuk transformasi digital.</p>
+              <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fti" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Fakultas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Mencetak talenta unggul di bidang rekayasa perangkat lunak, sistem informasi, dan keamanan siber untuk transformasi digital.</p>
-            <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fti" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
-              <span>Lihat Detail Fakultas</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
           </article>
 
           <!-- 3. Fakultas Ekonomi dan Bisnis -->
-          <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <div class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
-              </div>
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="../../images/fak_feb_lab.jpg" alt="Laboratorium Analitik Bisnis dan Keuangan Digital FEB" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Fakultas Ekonomi dan Bisnis</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Memadukan manajemen bisnis teknologi, akuntansi digital, dan kewirausahaan berkelanjutan bagi pemimpin industri.</p>
+              <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=feb" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Fakultas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Memadukan manajemen bisnis teknologi, akuntansi digital, dan kewirausahaan berkelanjutan bagi pemimpin industri.</p>
-            <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=feb" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
-              <span>Lihat Detail Fakultas</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
           </article>
 
           <!-- 4. Fakultas Pertambangan dan Perminyakan -->
-          <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <div class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">terrain</span>
-              </div>
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="../../images/fak_fpp_lab.jpg" alt="Laboratorium Geomekanika dan Karakterisasi Mineral FPP" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface">Fakultas Pertambangan dan Perminyakan</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Berfokus pada pengelolaan sumber daya mineral, energi berkelanjutan, dan teknologi reklamasi pascatambang modern.</p>
+              <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fpp" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Fakultas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Berfokus pada pengelolaan sumber daya mineral, energi berkelanjutan, dan teknologi reklamasi pascatambang modern.</p>
-            <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fpp" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
-              <span>Lihat Detail Fakultas</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
           </article>
 
           <!-- 5. FMIPA -->
-          <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <div class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
-              </div>
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="../../images/fak_fmipa_lab.jpg" alt="Laboratorium Sains Terapan dan Instrumentasi FMIPA" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
               <h3 class="font-title text-title-md text-light-on-surface text-balance">Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Pusat riset sains dasar, komputasi ilmiah, dan inovasi ilmu pengetahuan alam terapan untuk mendukung rekayasa teknologi.</p>
+              <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fmipa" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Lihat Detail Fakultas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Pusat riset sains dasar, komputasi ilmiah, dan inovasi ilmu pengetahuan alam terapan untuk mendukung rekayasa teknologi.</p>
-            <a href="../detail-fakultas-mobile/DetailFakultasMobile.html?fakultas=fmipa" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
-              <span>Lihat Detail Fakultas</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
           </article>
 
-          <!-- Pascasarjana -->
-          <a href="#pascasarjana" class="p-gutter-md rounded-md bg-navy-utama text-putih-bersih flex items-center justify-between gap-gutter-sm">
-            <div class="flex flex-col">
-              <h3 class="font-title text-title-md text-putih-bersih">Program Pascasarjana (S2 &amp; S3)</h3>
-              <span class="font-body text-body-sm text-light-surface-container-high">Penerimaan Gasal 2026 Dibuka</span>
+          <!-- Sekolah Pascasarjana & Sekolah Interdisipliner (Gedung Visual, bukan blok biru polos) -->
+          <article class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img src="../../images/pascasarjana_gedung.jpg" alt="Gedung Sekolah Pascasarjana dan Sekolah Interdisipliner ITB Banjarmasin" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-utama/85 via-navy-utama/30 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Program S2 &amp; S3</span>
             </div>
-            <span class="material-symbols-outlined text-title-md text-putih-bersih shrink-0" aria-hidden="true">arrow_forward</span>
-          </a>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Sekolah Pascasarjana &amp; Sekolah Interdisipliner</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Program Magister (S2) dan Doktor (S3) berbasis riset unggulan lintas disiplin. Penerimaan Gasal 2026 dibuka.</p>
+              <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="inline-flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant font-label text-label-md text-light-secondary">
+                <span>Kunjungi Sekolah Pascasarjana</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -223,26 +287,26 @@
       <section id="riset" class="px-gutter-md py-gutter-xl bg-light-surface flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
           <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Riset Terbaru</h2>
-          <a href="#direktori" class="font-label text-label-md text-light-secondary">Cari Dosen</a>
+          <a href="../riset-mobile/RisetMobile.html" class="font-label text-label-md text-light-secondary">Cari Dosen</a>
         </div>
 
-        <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../riset-mobile/RisetMobile.html" class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Riset</span>
             <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026</span>
           </div>
           <h3 class="font-title text-title-md text-light-on-surface">Sistem Pemantauan Kualitas Air Sungai Barito Berbasis IoT</h3>
           <p class="font-body text-body-sm text-light-on-surface-variant">Dr. Eng. Ahmad Fauzi, M.T.</p>
-        </article>
+        </a>
 
-        <article class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../riset-mobile/RisetMobile.html" class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Publikasi</span>
             <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026</span>
           </div>
           <h3 class="font-title text-title-md text-light-on-surface">Pemodelan Prediktif Banjir Rob Pesisir Kalimantan dengan Deep Learning</h3>
           <p class="font-body text-body-sm text-light-on-surface-variant">Dr. Ir. Siti Rahmawati, M.Kom.</p>
-        </article>
+        </a>
       </section>
 
       <!-- Berita & Pengumuman Mobile -->
@@ -292,18 +356,29 @@
 
     </main>
 
-    <!-- Footer Mobile -->
-    <footer class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <!-- Footer Mobile (#0B1C2E) -->
+    <footer class="bg-navy-gelap text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+          <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+          <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+          <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight">ITB BANJARMASIN</span>
+          <span class="font-body text-body-sm text-light-surface-container-high leading-tight">Institut Teknologi Banjarmasin</span>
+        </div>
+      </div>
       <div class="flex flex-col gap-gutter-xs">
-        <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
         <p class="font-body text-body-sm text-light-surface-container-high">Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin 70123</p>
         <p class="font-body text-body-sm text-light-surface-container-high">info@itb-banjarmasin.ac.id • (0511) 3304-812</p>
       </div>
       <div class="flex flex-wrap gap-gutter-md font-body text-body-sm text-light-surface-container-high pt-gutter-sm border-t border-putih-bersih/15">
-        <a href="#siakad">SIAKAD</a>
-        <a href="#elearning">E-Learning</a>
-        <a href="#repository">Repository</a>
-        <a href="#pmb">Portal PMB</a>
+        <a href="../prodi-mobile/ProdiMobile.html">Prodi</a>
+        <a href="../pascasarjana-mobile/PascasarjanaMobile.html">Pascasarjana</a>
+        <a href="../riset-mobile/RisetMobile.html">Riset</a>
+        <a href="#fasilitas">Fasilitas</a>
       </div>
       <p class="font-body text-body-sm text-light-surface-container-high">© 2026 Institut Teknologi Banjarmasin</p>
     </footer>

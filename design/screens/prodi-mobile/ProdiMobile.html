@@ -18,18 +18,19 @@
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Mobile Navbar (Shell Identik) -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Mobile Navbar (#0F2942) -->
+    <header class="sticky top-0 z-40 bg-navy-utama border-b border-putih-bersih/15">
       <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm min-w-0">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="8" fill="#0F2942"/>
-            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
-            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+            <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+            <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+            <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
           </svg>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Portal Akademik</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight truncate">ITB BANJARMASIN</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container-high leading-tight truncate">Institut Teknologi Banjarmasin</span>
           </div>
         </a>
 
@@ -42,25 +43,24 @@
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           onclick="toggleMobileMenu()"
-          class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-putih-bersih/25 bg-navy-utama text-putih-bersih hover:bg-putih-bersih/10 shrink-0"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
         </button>
       </div>
 
-      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Beranda</a>
-        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-on-surface">Profil</a>
-        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Fakultas</a>
-        <a href="#prodi" class="py-2 font-label text-label-lg text-light-secondary">Prodi</a>
-        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Pascasarjana</a>
-        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Riset dan Publikasi</a>
-        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-on-surface">Fasilitas</a>
-        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-on-surface">Berita dan Pengumuman</a>
-        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
-          <span>Login Admin</span>
-        </button>
+      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-navy-utama border-t border-putih-bersih/15 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Beranda</a>
+        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Profil</a>
+        <a href="../detail-fakultas-mobile/DetailFakultasMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fakultas</a>
+        <a href="#prodi" class="py-2 font-label text-label-lg text-putih-bersih border-l-2 border-putih-bersih pl-2">Prodi</a>
+        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Pascasarjana</a>
+        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Riset dan Publikasi</a>
+        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fasilitas</a>
+        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Berita dan Pengumuman</a>
+        <a href="#login" class="mt-gutter-xs w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full border border-white/60 text-white font-label text-label-lg hover:bg-white/10 transition-colors">
+          Login
+        </a>
       </nav>
     </header>
 
@@ -99,29 +99,29 @@
 
       <!-- Filter Mobile -->
       <section class="px-gutter-md py-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="m-filter-fakultas" class="font-label text-label-md text-light-on-surface">Filter Fakultas</label>
-          <select id="m-filter-fakultas" onchange="resetMobilePageAndFilter()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
-            <option value="all">Semua Fakultas</option>
-            <option value="ft">Fakultas Teknik</option>
-            <option value="fti">Fakultas Teknologi Informasi</option>
-            <option value="feb">Fakultas Ekonomi dan Bisnis</option>
-            <option value="fpp">Fakultas Pertambangan dan Perminyakan</option>
-            <option value="fmipa">FMIPA</option>
-            <option value="interdisiplin">Sekolah Interdisiplin</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-md text-light-on-surface">Filter Jenjang</span>
-            <span id="m-prodi-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">47 Prodi</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-filter-fakultas" class="font-label text-label-md text-light-on-surface">Filter Fakultas</label>
+            <select id="m-filter-fakultas" onchange="resetMobilePageAndFilter()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              <option value="all">Semua Fakultas</option>
+              <option value="ft">Fakultas Teknik</option>
+              <option value="fti">Fakultas Teknologi Informasi</option>
+              <option value="feb">Fakultas Ekonomi dan Bisnis</option>
+              <option value="fpp">Fakultas Pertambangan dan Perminyakan</option>
+              <option value="fmipa">FMIPA</option>
+              <option value="interdisiplin">Sekolah Interdisiplin</option>
+            </select>
           </div>
-          <div class="grid grid-cols-4 gap-gutter-xs">
-            <button type="button" onclick="setMobileJenjang('all')" id="m-btn-all" class="py-2 rounded font-label text-label-sm bg-light-secondary text-light-on-secondary">Semua</button>
-            <button type="button" onclick="setMobileJenjang('S1')" id="m-btn-S1" class="py-2 rounded font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface">S1</button>
-            <button type="button" onclick="setMobileJenjang('S2')" id="m-btn-S2" class="py-2 rounded font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface">S2</button>
-            <button type="button" onclick="setMobileJenjang('S3')" id="m-btn-S3" class="py-2 rounded font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface">S3</button>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-filter-jenjang" class="font-label text-label-md text-light-on-surface">Filter Jenjang</label>
+            <select id="m-filter-jenjang" onchange="resetMobilePageAndFilter()" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface">
+              <option value="all">Semua Jenjang (D4, S1, S2, S3)</option>
+              <option value="D4">D4 (Sarjana Terapan)</option>
+              <option value="S1">S1 (Sarjana)</option>
+              <option value="S2">S2 (Magister)</option>
+              <option value="S3">S3 (Doktor)</option>
+            </select>
           </div>
         </div>
 
@@ -157,10 +157,21 @@
       </section>
     </main>
 
-    <!-- Footer Mobile -->
-    <footer class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <!-- Footer Mobile (#0B1C2E) -->
+    <footer class="bg-navy-gelap text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+          <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+          <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+          <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight">ITB BANJARMASIN</span>
+          <span class="font-body text-body-sm text-light-surface-container-high leading-tight">Institut Teknologi Banjarmasin</span>
+        </div>
+      </div>
       <div class="flex flex-col gap-gutter-xs">
-        <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
         <p class="font-body text-body-sm text-light-surface-container-high">Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin 70123</p>
         <p class="font-body text-body-sm text-light-surface-container-high">info@itb-banjarmasin.ac.id • (0511) 3304-812</p>
       </div>
@@ -177,7 +188,7 @@
       { slug: 'arsitektur', nama: 'Arsitektur', fak: 'ft', fakNama: 'Fakultas Teknik', jenjang: 'S1', gelar: 'S.Ars.', akred: 'Baik Sekali', karier: 'Arsitek Profesional, Urban Designer, Konsultan Bangunan Hijau.', kur: '144 SKS (8 Semester): Studio Dasar, Arsitektur Tropis Lahan Basah, BIM & Tugas Akhir.' },
       { slug: 'teknik-informatika', nama: 'Teknik Informatika', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Kom.', akred: 'Unggul', karier: 'Full-Stack Software Engineer, Cybersecurity Analyst, DevOps Engineer.', kur: '144 SKS (8 Semester): Arsitektur Komputer, Rekayasa Perangkat Lunak, Keamanan Siber & Skripsi.' },
       { slug: 'sistem-informasi', nama: 'Sistem Informasi', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Kom.', akred: 'Unggul', karier: 'System & Business Analyst, ERP Consultant, Product Manager.', kur: '144 SKS (8 Semester): Basis Data, ERP Enterprise, Tata Kelola TI & Skripsi.' },
-      { slug: 'rekayasa-perangkat-lunak', nama: 'Rekayasa Perangkat Lunak', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'S1', gelar: 'S.Tr.Kom.', akred: 'Baik Sekali', karier: 'Mobile & Web Developer, QA Automation Engineer, Platform Engineer.', kur: '144 SKS (8 Semester): Web & Mobile, Microservices, Magang Industri & Tugas Akhir.' },
+      { slug: 'rekayasa-perangkat-lunak', nama: 'Rekayasa Perangkat Lunak', fak: 'fti', fakNama: 'Fakultas Teknologi Informasi', jenjang: 'D4', gelar: 'S.Tr.Kom.', akred: 'Baik Sekali', karier: 'Mobile & Web Developer, QA Automation Engineer, Platform Engineer.', kur: '144 SKS (8 Semester): Web & Mobile, Microservices, Magang Industri & Tugas Akhir.' },
       { slug: 'manajemen', nama: 'Manajemen', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.M.', akred: 'Unggul', karier: 'Operations Manager, Supply Chain Analyst, Business Strategist.', kur: '144 SKS (8 Semester): Ekonomi Mikro, Pemasaran Digital, Manajemen Strategis & Skripsi.' },
       { slug: 'akuntansi', nama: 'Akuntansi', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.Ak.', akred: 'Unggul', karier: 'Akuntan Publik, Auditor Internal, Financial Controller.', kur: '144 SKS (8 Semester): Akuntansi Keuangan, Audit TI, Perpajakan & Skripsi.' },
       { slug: 'bisnis-digital', nama: 'Bisnis Digital', fak: 'feb', fakNama: 'Fakultas Ekonomi dan Bisnis', jenjang: 'S1', gelar: 'S.Bns.', akred: 'Baik Sekali', karier: 'Digital Growth Strategist, E-Commerce Lead, Startup Analyst.', kur: '144 SKS (8 Semester): Ekonomi Digital, Fintech & Platform, Inkubasi Startup & Skripsi.' },
@@ -225,23 +236,10 @@
     ];
 
     const M_PAGE_SIZE = 6;
-    let mJenjang = 'all';
     let mCurrentPage = 1;
 
     function resetMobilePageAndFilter() {
       mCurrentPage = 1;
-      applyMobileFilters();
-    }
-
-    function setMobileJenjang(j) {
-      mJenjang = j;
-      mCurrentPage = 1;
-      ['all', 'S1', 'S2', 'S3'].forEach(id => {
-        const b = document.getElementById('m-btn-' + id);
-        b.className = id === j
-          ? 'py-2 rounded font-label text-label-sm bg-light-secondary text-light-on-secondary'
-          : 'py-2 rounded font-label text-label-sm bg-light-surface border border-light-outline-variant text-light-on-surface';
-      });
       applyMobileFilters();
     }
 
@@ -274,9 +272,7 @@
       }
 
       nav.removeAttribute('hidden');
-      const startIdx = (mCurrentPage - 1) * M_PAGE_SIZE + 1;
-      const endIdx = Math.min(mCurrentPage * M_PAGE_SIZE, totalItems);
-      info.textContent = `Halaman ${mCurrentPage} dari ${totalPages} (${startIdx}–${endIdx} dari ${totalItems})`;
+      info.textContent = `Halaman ${mCurrentPage} dari ${totalPages}`;
 
       let html = `
         <button type="button" onclick="goToMobilePage(${mCurrentPage - 1})" ${mCurrentPage === 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface font-label text-label-sm ${mCurrentPage === 1 ? 'text-light-outline' : 'text-light-on-surface'}">
@@ -303,8 +299,8 @@
 
     function applyMobileFilters() {
       const fak = document.getElementById('m-filter-fakultas').value;
+      const mJenjang = document.getElementById('m-filter-jenjang').value;
       const list = mProdi.filter(p => (fak === 'all' || p.fak === fak) && (mJenjang === 'all' || p.jenjang === mJenjang));
-      document.getElementById('m-prodi-count').textContent = list.length + ' Prodi';
 
       if (list.length === 0) {
         document.getElementById('m-prodi-list').innerHTML = '<div class="p-gutter-lg text-center rounded-md bg-light-surface border border-light-outline-variant"><p class="font-title text-title-md text-light-on-surface">Tidak ada program studi yang sesuai.</p></div>';

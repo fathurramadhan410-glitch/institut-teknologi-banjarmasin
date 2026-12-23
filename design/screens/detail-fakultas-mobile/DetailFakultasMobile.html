@@ -18,18 +18,19 @@
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Mobile Navbar (Identik dengan BerandaMobile) -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Mobile Navbar (#0F2942) -->
+    <header class="sticky top-0 z-40 bg-navy-utama border-b border-putih-bersih/15">
       <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-gutter-sm min-w-0">
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="8" fill="#0F2942"/>
-            <path d="M12 11H28V15H22V29H18V15H12V11Z" fill="#FFFFFF"/>
-            <circle cx="28" cy="26" r="3" fill="#0284C7"/>
+            <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+            <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+            <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+            <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
           </svg>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">ITB Banjarmasin</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Portal Akademik</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight truncate">ITB BANJARMASIN</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container-high leading-tight truncate">Institut Teknologi Banjarmasin</span>
           </div>
         </a>
 
@@ -42,25 +43,24 @@
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           onclick="toggleMobileMenu()"
-          class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+          class="inline-flex items-center justify-center w-10 h-10 rounded border border-putih-bersih/25 bg-navy-utama text-putih-bersih hover:bg-putih-bersih/10 shrink-0"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
         </button>
       </div>
 
-      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Beranda</a>
-        <a href="#profil" class="py-2 font-label text-label-lg text-light-on-surface">Profil</a>
-        <a href="#fakultas" class="py-2 font-label text-label-lg text-light-secondary">Fakultas</a>
-        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Prodi</a>
-        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Pascasarjana</a>
-        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-on-surface">Riset dan Publikasi</a>
-        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-on-surface">Fasilitas</a>
-        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-on-surface">Berita dan Pengumuman</a>
-        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
-          <span>Login Admin</span>
-        </button>
+      <nav id="mobile-drawer" hidden aria-label="Menu Mobile" class="bg-navy-utama border-t border-putih-bersih/15 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../beranda-mobile/BerandaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Beranda</a>
+        <a href="../beranda-mobile/BerandaMobile.html#profil" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Profil</a>
+        <a href="#fakultas" class="py-2 font-label text-label-lg text-putih-bersih border-l-2 border-putih-bersih pl-2">Fakultas</a>
+        <a href="../prodi-mobile/ProdiMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Prodi</a>
+        <a href="../pascasarjana-mobile/PascasarjanaMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Pascasarjana</a>
+        <a href="../riset-mobile/RisetMobile.html" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Riset dan Publikasi</a>
+        <a href="../beranda-mobile/BerandaMobile.html#fasilitas" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Fasilitas</a>
+        <a href="../beranda-mobile/BerandaMobile.html#berita" class="py-2 font-label text-label-lg text-light-surface-container-high hover:text-putih-bersih">Berita dan Pengumuman</a>
+        <a href="#login" class="mt-gutter-xs w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full border border-white/60 text-white font-label text-label-lg hover:bg-white/10 transition-colors">
+          Login
+        </a>
       </nav>
     </header>
 
@@ -196,10 +196,21 @@
       </section>
     </main>
 
-    <!-- Footer Mobile -->
-    <footer class="bg-navy-utama text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <!-- Footer Mobile (#0B1C2E) -->
+    <footer class="bg-navy-gelap text-putih-bersih px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="#0F2942" stroke="#EAB308" stroke-width="2"/>
+          <path d="M20 6.5L31.5 11.2V19.8C31.5 26.5 26.5 31.5 20 33.8C13.5 31.5 8.5 26.5 8.5 19.8V11.2L20 6.5Z" fill="#FFFFFF" fill-opacity="0.1"/>
+          <path d="M13 13.5H27V16.5H21.7V27.5H18.3V16.5H13V13.5Z" fill="#FFFFFF"/>
+          <path d="M14.5 29.5H25.5" stroke="#EAB308" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-bold tracking-wider uppercase text-title-sm text-putih-bersih leading-tight">ITB BANJARMASIN</span>
+          <span class="font-body text-body-sm text-light-surface-container-high leading-tight">Institut Teknologi Banjarmasin</span>
+        </div>
+      </div>
       <div class="flex flex-col gap-gutter-xs">
-        <span class="font-title text-title-lg text-putih-bersih">ITB Banjarmasin</span>
         <p class="font-body text-body-sm text-light-surface-container-high">Jl. Brigjen H. Hasan Basri No. 45, Kayu Tangi, Banjarmasin 70123</p>
         <p class="font-body text-body-sm text-light-surface-container-high">info@itb-banjarmasin.ac.id • (0511) 3304-812</p>
       </div>
