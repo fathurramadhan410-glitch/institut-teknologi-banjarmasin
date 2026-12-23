@@ -54,10 +54,28 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
                     @foreach ($researchers as $dosen)
+                        @php
+                            $rawFoto = ltrim((string) ($dosen['foto'] ?? ''), '/');
+                            if (empty($rawFoto)) {
+                                $fotoUrl = asset('images/rektor_portrait.jpg');
+                            } elseif (str_starts_with($rawFoto, 'http')) {
+                                $fotoUrl = $rawFoto;
+                            } elseif (str_starts_with($rawFoto, 'images/')) {
+                                $fotoUrl = asset($rawFoto);
+                            } else {
+                                $cleanPath = str_starts_with($rawFoto, 'storage/') ? substr($rawFoto, 8) : $rawFoto;
+                                $fotoUrl = \Illuminate\Support\Facades\Storage::disk('s3')->url($cleanPath);
+                            }
+                        @endphp
                         <x-card variant="action">
                             <div class="flex flex-col gap-gutter-md">
                                 <div class="flex items-center gap-gutter-md">
-                                    <img src="{{ asset($dosen['foto']) }}" alt="{{ $dosen['nama'] }}" class="w-20 h-20 rounded-lg object-cover object-top border border-light-outline-variant shrink-0 bg-light-surface-container-low">
+                                    <img
+                                        src="{{ $fotoUrl }}"
+                                        alt="{{ $dosen['nama'] }}"
+                                        onerror="this.onerror=null;this.src='{{ asset('images/rektor_portrait.jpg') }}';"
+                                        class="w-20 h-20 rounded-lg object-cover object-top border border-light-outline-variant shrink-0 bg-light-surface-container-low"
+                                    >
                                     <div class="flex flex-col gap-1 min-w-0">
                                         <span class="font-mono text-mono-sm text-light-secondary tabular-nums">NIDN {{ $dosen['nidn'] }}</span>
                                         <h3 class="font-title text-title-md text-light-on-surface leading-snug">{{ $dosen['nama'] }}</h3>
