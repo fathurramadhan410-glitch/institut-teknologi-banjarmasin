@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vercel.sh",
+  "functions": {
+    "api/**/*": {
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ]
+}
