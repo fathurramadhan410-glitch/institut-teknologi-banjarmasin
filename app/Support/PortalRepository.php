@@ -114,6 +114,7 @@ class PortalRepository
                             'tagline' => $meta['tagline'] ?? $r->deskripsi,
                             'sejarah' => $r->deskripsi ?: ($meta['sejarah'] ?? ''),
                             'gambar' => $r->gambar ?: ($meta['gambar'] ?? 'images/dekan_ft.jpg'),
+                            'cover_path' => $r->cover_path,
                             'visual' => $r->cover_path ?: null,
                             'icon' => $meta['icon'] ?? 'school',
                             'jumlah_prodi' => $prodiCount,

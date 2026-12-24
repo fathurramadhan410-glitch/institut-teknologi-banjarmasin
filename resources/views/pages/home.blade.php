@@ -180,8 +180,10 @@
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-lg lg:gap-gutter-xl">
             <x-section-header eyebrow="Struktur Akademik" title="5 Fakultas & Sekolah Pascasarjana" description="Pilihan disiplin ilmu teknik, komputasi, dan rekayasa terapan yang terakreditasi nasional dan bermitra dengan industri." :link-href="route('fakultas.index')" link-label="Lihat Semua Fakultas" />
 
+            @php($pascasarjana = $faculties->first(fn ($f) => preg_match('/pascasarjana|interdisiplin/i', (string) ($f['nama'] ?? ''))))
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
                 @foreach ($faculties as $faculty)
+                    @if (preg_match('/pascasarjana|interdisiplin/i', (string) ($faculty['nama'] ?? ''))) @continue @endif
                     <article class="h-full flex flex-col justify-between rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors duration-150">
                         <div>
                             @include('partials._faculty-visual', ['faculty' => $faculty, 'sizeClass' => 'w-full h-44'])
@@ -203,13 +205,13 @@
                 <article class="h-full flex flex-col justify-between rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors duration-150">
                     <div>
                         <div class="relative">
-                            <img src="{{ asset('images/pascasarjana_gedung.jpg') }}" alt="Gedung Sekolah Pascasarjana Institut Teknologi Banjarmasin" class="w-full h-44 object-cover">
+                            <img src="{{ \App\Support\PortalMedia::url($pascasarjana['cover_path'] ?? $pascasarjana['visual'] ?? 'images/pascasarjana_gedung.jpg') }}" alt="Gedung Sekolah Pascasarjana Institut Teknologi Banjarmasin" class="w-full h-44 object-cover">
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-utama text-putih-bersih font-label text-label-sm">Program S2 &amp; S3</span>
                         </div>
                         <div class="p-gutter-lg flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-sm text-light-secondary">Magister, Doktor &amp; Interdisipliner</span>
-                            <h3 class="font-title text-title-lg text-light-on-surface">Sekolah Pascasarjana</h3>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Riset tingkat lanjut bidang Teknik, Teknologi Informasi, Sains Terapan, Manajemen Industri, serta Sekolah Interdisipliner.</p>
+                            <h3 class="font-title text-title-lg text-light-on-surface">{{ $pascasarjana['nama'] ?? 'Sekolah Pascasarjana' }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ $pascasarjana['ringkasan'] ?? 'Riset tingkat lanjut bidang Teknik, Teknologi Informasi, Sains Terapan, Manajemen Industri, serta Sekolah Interdisipliner.' }}</p>
                         </div>
                     </div>
                     <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant">

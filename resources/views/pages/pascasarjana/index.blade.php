@@ -116,6 +116,7 @@
                         >
                             <option value="all">Semua Fakultas</option>
                             @foreach ($faculties as $faculty)
+                                @if (preg_match('/pascasarjana|interdisiplin/i', (string) ($faculty['nama'] ?? ''))) @continue @endif
                                 <option value="{{ $faculty['slug'] }}">{{ $faculty['nama'] }}</option>
                             @endforeach
                         </select>

@@ -10,8 +10,10 @@
 
     <section class="py-gutter-xl lg:py-section bg-light-surface-container-low">
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+            @php($pascasarjana = $faculties->first(fn ($f) => preg_match('/pascasarjana|interdisiplin/i', (string) ($f['nama'] ?? ''))))
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
                 @foreach ($faculties as $faculty)
+                    @if (preg_match('/pascasarjana|interdisiplin/i', (string) ($faculty['nama'] ?? ''))) @continue @endif
                     <article class="h-full rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors flex flex-col justify-between">
                         <div>
                             <div class="relative">
@@ -43,7 +45,7 @@
                 <a href="{{ route('pascasarjana.index') }}" class="group h-full flex flex-col justify-between rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors">
                     <div>
                         <div class="relative h-56 bg-light-surface-container-low border-b border-light-outline-variant">
-                            <img src="{{ asset('images/pascasarjana_gedung.jpg') }}" alt="Gedung Sekolah Pascasarjana Institut Teknologi Banjarmasin" class="w-full h-full object-cover">
+                            <img src="{{ \App\Support\PortalMedia::url($pascasarjana['cover_path'] ?? $pascasarjana['visual'] ?? 'images/pascasarjana_gedung.jpg') }}" alt="Gedung Sekolah Pascasarjana Institut Teknologi Banjarmasin" class="w-full h-full object-cover">
                             <div class="absolute top-3 left-3">
                                 <span class="px-2.5 py-1 rounded bg-navy-utama text-putih-bersih font-label text-label-sm">S2 &amp; S3</span>
                             </div>
@@ -53,9 +55,9 @@
                                 <div class="w-9 h-9 rounded-lg bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
                                 </div>
-                                <h2 class="font-title text-title-lg text-light-on-surface">Sekolah Pascasarjana &amp; Interdisiplin</h2>
+                                <h2 class="font-title text-title-lg text-light-on-surface">{{ $pascasarjana['nama'] ?? 'Sekolah Pascasarjana & Interdisiplin' }}</h2>
                             </div>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Program Magister (S2) dan Doktor (S3) dari lima fakultas serta program lintas disiplin unggulan di bidang lahan basah dan kota cerdas.</p>
+                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ $pascasarjana['ringkasan'] ?? 'Program Magister (S2) dan Doktor (S3) dari lima fakultas serta program lintas disiplin unggulan di bidang lahan basah dan kota cerdas.' }}</p>
                         </div>
                     </div>
                     <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between font-label text-label-md text-light-secondary group-hover:text-light-primary">

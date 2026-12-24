@@ -22,7 +22,7 @@ class PublicPortalController extends Controller
         $facilities = $this->portal->facilities()->take(3);
 
         $stats = [
-            ['value' => (string) $faculties->count(), 'label' => 'Fakultas Unggulan'],
+            ['value' => (string) $faculties->filter(fn ($f) => !preg_match('/pascasarjana|interdisiplin/i', (string) ($f['nama'] ?? '')))->count(), 'label' => 'Fakultas Unggulan'],
             ['value' => (string) $allPrograms->count(), 'label' => 'Program Studi D4–S3'],
             ['value' => '420+', 'label' => 'Publikasi Terindeks'],
             ['value' => '94%', 'label' => 'Serapan Lulusan'],
@@ -57,10 +57,14 @@ class PublicPortalController extends Controller
         ]);
     }
 
-    public function fakultasShow(string $slug): View
+    public function fakultasShow(string $slug): View|\Illuminate\Http\RedirectResponse
     {
         $faculty = $this->portal->findFaculty($slug);
         abort_if($faculty === null, 404);
+
+        if (preg_match('/pascasarjana|interdisiplin/i', (string) ($faculty['nama'] ?? ''))) {
+            return redirect()->route('pascasarjana.index');
+        }
 
         $programs = $this->portal->studyPrograms(facultySlug: $slug);
 
@@ -131,7 +135,7 @@ class PublicPortalController extends Controller
         $pasca = $this->portal->studyPrograms(onlyPascasarjana: true);
         $faculties = $this->portal->faculties();
 
-        $groups = $faculties->map(function ($f) use ($pasca) {
+        $groups = $faculties->filter(fn ($f) => !preg_match('/pascasarjana|interdisiplin/i', (string) ($f['nama'] ?? '')))->map(function ($f) use ($pasca) {
             $items = $pasca->where('faculty_slug', $f['slug'])->values();
             return [
                 'id' => $f['slug'],
