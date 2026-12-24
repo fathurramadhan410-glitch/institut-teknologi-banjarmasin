@@ -1,58 +1,55 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Institut Teknologi Banjarmasin — Portal Web UAS Project 3
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web resmi **Institut Teknologi Banjarmasin** (UAS "Praktik Web / Ujian Berbasis Project" — Project 3).
 
-## About Laravel
+## Identitas
+- **Nama:** Fathur Ramadhan
+- **NIM:** `C050425007`
+- **Kelas:** `SIKC 3B` — D4 Sistem Informasi Kota Cerdas, Politeknik Negeri Banjarmasin
+- **Modul:** Project 3 — Institut Teknologi (Publikasi & Riset Dosen dengan Pencarian)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Modul Khusus
+Tabel/model `researchers` dan `publications` beserta relasinya (`Researcher hasMany Publication`, `Publication belongsTo Researcher`), halaman publik `/riset`, `/riset/{slug}`, `/dosen`, serta CRUD admin `/admin/peneliti` dan `/admin/riset` dengan pencarian end-to-end (`q`, `kategori`, `tahun`, `dosen`), paginasi, slug unik, dan validasi `FormRequest`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sesuai `docs/PRD.md:60-61`, **unggahan gambar hanya pada `researchers`** (field `foto_file`, folder `researchers/`); `publications` tidak memiliki kolom gambar.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+RBAC dua role: `admin` (seluruh modul, termasuk `/admin/users`) dan `editor` (hanya `publications`, `researchers`, `posts`; modul lain menghasilkan HTTP 403).
 
-## Learning Laravel
+## Tautan
+- **GitHub:** https://github.com/fathurramadhan410-glitch/institut-teknologi-banjarmasin
+- **Vercel (live):** https://institut-teknologi-banjarmasin.vercel.app/
+- **Google Stitch:** `https://stitch.google.com/projects/10324070252558422646`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Menjalankan Secara Lokal
+1. Persyaratan: PHP 8.3+, Composer, Node 22+, database MySQL lokal (atau PostgreSQL Supabase untuk produksi).
+2. `composer install` lalu `npm install`.
+3. Salin `.env.example` menjadi `.env`, isi kredensial database dan storage sesuai lingkungan (lihat daftar variabel di bawah).
+4. `php artisan key:generate`
+5. `php artisan migrate` lalu `php artisan db:seed`
+6. `npm run build` (atau `npm run dev` untuk pengembangan), lalu `php artisan serve`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Menjalankan Test
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
+`phpunit.xml` memakai SQLite `:memory:` sehingga test tidak menyentuh database produksi.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Variabel Lingkungan Utama
+| Variabel | Keterangan |
+|---|---|
+| `APP_KEY`, `APP_URL` | Kunci aplikasi & URL publik |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Database (produksi: `pgsql`, port `6543`) |
+| `DB_SSLMODE` | `require` untuk Supabase PostgreSQL |
+| `FILESYSTEM_DISK`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`, `AWS_USE_PATH_STYLE_ENDPOINT` | S3 / Supabase Storage |
+| `SEED_ADMIN_PASSWORD`, `SEED_EDITOR_PASSWORD` | Password akun hasil seeder (opsional; diisi via env, tidak ditulis di kode) |
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Deploy Manual ke Supabase & Vercel
+1. Isi variabel lingkungan di panel Vercel (tanpa commit `.env`).
+2. Jalankan migrasi dan seeder berikut pada database Supabase produksi:
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   php artisan db:seed --class=SekolahPascasarjanaFacultySeeder
+   ```
+   `SekolahPascasarjanaFacultySeeder` bersifat idempoten (`updateOrCreate` pada slug `sekolah-pascasarjana-dan-interdisiplin`) dan menjaga konsistensi 6 unit akademik (5 fakultas + 1 sekolah pascasarjana).
+3. Pastikan `FILESYSTEM_DISK=s3` aktif agar unggahan tersimpan persisten di Supabase Storage.

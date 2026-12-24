@@ -11,6 +11,9 @@
     >
         <div class="flex flex-wrap gap-gutter-xs sm:gap-gutter-sm" role="tablist" aria-label="Pilih Fakultas">
             @foreach ($allFaculties as $item)
+                @if (($item['slug'] ?? '') === 'sekolah-pascasarjana-dan-interdisiplin' || preg_match('/pascasarjana|interdisiplin/i', (string) ($item['nama'] ?? '')))
+                    @continue
+                @endif
                 <a
                     href="{{ route('fakultas.show', $item['slug']) }}"
                     @if ($item['slug'] === $faculty['slug']) aria-current="page" @endif

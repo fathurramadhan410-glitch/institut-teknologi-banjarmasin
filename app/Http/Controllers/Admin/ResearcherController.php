@@ -10,48 +10,12 @@ use App\Support\GeneratesUniqueSlug;
 use App\Support\UploadsPortalMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ResearcherController extends Controller
 {
     use GeneratesUniqueSlug;
     use UploadsPortalMedia;
-
-    private function storeFoto(ResearcherRequest $request, ?Researcher $researcher = null): string
-    {
-        $path = $request->file('foto_file')->storePublicly('researchers');
-
-        $this->deleteFotoIfStored($researcher?->foto);
-
-        return Storage::url($path);
-    }
-
-    private function deleteFotoIfStored(?string $foto): void
-    {
-        if (!$foto) {
-            return;
-        }
-
-        $defaultDisk = config('filesystems.default');
-        $path = null;
-
-        if (Str::contains($foto, '/researchers/')) {
-            $path = 'researchers/' . Str::before(Str::after($foto, '/researchers/'), '?');
-        } elseif (Str::startsWith($foto, 'researchers/')) {
-            $path = $foto;
-        } else {
-            $baseUrl = rtrim((string) config("filesystems.disks.{$defaultDisk}.url"), '/');
-            if ($baseUrl !== '' && Str::startsWith($foto, $baseUrl . '/')) {
-                $path = ltrim(Str::after($foto, $baseUrl . '/'), '/');
-            }
-        }
-
-        if ($path) {
-            Storage::disk($defaultDisk)->delete($path);
-        }
-    }
 
     public function index(Request $request): View
     {
@@ -76,13 +40,10 @@ class ResearcherController extends Controller
     public function store(ResearcherRequest $request): RedirectResponse
     {
         $data = $request->validated();
-        unset($data['foto_file']);
-        if ($request->hasFile('foto_file')) {
-            try {
-                $data['foto'] = $this->storeFoto($request);
-            } catch (\Throwable $e) {
-                return $this->portalUploadFailure($request, $e, 'foto');
-            }
+        try {
+            $data = $this->syncPortalImage($data, $request, 'foto_file', 'foto', 'researchers');
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e, 'foto');
         }
         $data['slug'] = $this->makeUniqueSlug(Researcher::class, $data['slug'] ?? $data['nama']);
         Researcher::query()->create($data);
@@ -100,13 +61,10 @@ class ResearcherController extends Controller
     public function update(ResearcherRequest $request, Researcher $researcher): RedirectResponse
     {
         $data = $request->validated();
-        unset($data['foto_file']);
-        if ($request->hasFile('foto_file')) {
-            try {
-                $data['foto'] = $this->storeFoto($request, $researcher);
-            } catch (\Throwable $e) {
-                return $this->portalUploadFailure($request, $e, 'foto');
-            }
+        try {
+            $data = $this->syncPortalImage($data, $request, 'foto_file', 'foto', 'researchers', $researcher->foto);
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e, 'foto');
         }
         $data['slug'] = $this->makeUniqueSlug(Researcher::class, $data['slug'] ?? $data['nama'], $researcher->id);
         $researcher->update($data);
@@ -115,7 +73,7 @@ class ResearcherController extends Controller
 
     public function destroy(Researcher $researcher): RedirectResponse
     {
-        $this->deleteFotoIfStored($researcher->foto);
+        $this->deletePortalImage($researcher->foto, 'researchers');
         $researcher->delete();
         return redirect()->route('admin.researchers.index')->with('status', 'Data dosen/peneliti berhasil dihapus.');
     }

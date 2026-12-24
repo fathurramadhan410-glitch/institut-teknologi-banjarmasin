@@ -25,7 +25,7 @@ class UserController extends Controller
                 });
             })
             ->when(in_array($role, ['admin', 'editor'], true), fn ($query) => $query->where('role', $role))
-            ->orderByRaw("CASE WHEN role = 'admin' THEN 0 ELSE 1 END")
+            ->orderBy('role')
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();

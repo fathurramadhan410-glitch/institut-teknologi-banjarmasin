@@ -59,8 +59,8 @@ Relasi: `Researcher hasMany Publication`, `Publication belongsTo Researcher`.
 ## Akun Dummy Seeder
 | Role | Nama | Email | Password |
 |---|---|---|---|
-| admin | Administrator ITB Banjarmasin | `admin@itb-banjarmasin.ac.id` | `Admin123!` |
-| editor | Editor Portal ITB Banjarmasin | `editor@itb-banjarmasin.ac.id` | `Editor123!` |
+| admin | Administrator ITB Banjarmasin | `admin@itb-banjarmasin.ac.id` | `<disetel-via-env>` |
+| editor | Editor Portal ITB Banjarmasin | `editor@itb-banjarmasin.ac.id` | `<disetel-via-env>` |
 
 ## File yang Dibuat/Diubah
 **Dibuat:**
@@ -122,6 +122,74 @@ Bagian ini merangkum pekerjaan lanjutan untuk menutup gap hasil audit (tanpa men
 3. **CRUD admin + validasi + paginasi**: CRUD admin lengkap untuk `researchers` dan seluruh tabel baru; `FormRequest` untuk validasi server-side `store/update`; daftar admin/publik memakai `paginate(10)->withQueryString()` dan tautan paginasi Blade.
 4. **Integrasi publik**: `PortalRepository`/halaman publik mengambil data dinamis dari database (dengan fallback aman bila tabel/data kosong) sehingga menu publik menampilkan data DB.
 5. **Otorisasi role**:
-   - `role:admin,editor`: modul konten (`publications`, `researchers`, `posts`, `facilities`, `hero_slides`, `testimonials`).
-   - `role:admin` saja: modul sistem/master struktur (`users`, `site_links`, `pages`, `faculties`, `study_programs`) -> editor mendapat HTTP 403.
+   - `role:admin,editor`: modul konten (`publications`, `researchers`, `posts`).
+   - `role:admin` saja: modul sistem/master struktur (`facilities`, `hero-slides`, `testimonials`, `users`, `site-links`, `pages`, `fakultas`, `prodi`) -> editor mendapat HTTP 403.
 6. **Pengujian**: tambah feature test untuk CRUD entitas baru (`posts`, `researchers`, dll.), penanganan slug unik saat judul sama, dan verifikasi HTTP 403 saat editor mengakses modul admin-only baru. `phpunit.xml` tetap SQLite in-memory (`:memory:`).
+
+## Revisi Perbaikan Audit
+
+Kerjakan seluruh perbaikan backend, keamanan, validasi, seeder, dan dokumentasi UAS Project 3 (Institut Teknologi — Fathur Ramadhan, NIM C050425007) pada repositori Laravel 13 ini (`institut-teknologi-banjarmasin`, basis commit `4686da9`).
+
+Tambahkan salinan teks prompt ini ke bagian paling bawah file `docs/prompt-backend.md` di bawah subjudul baru `## Revisi Perbaikan Audit` sebagai bukti dokumentasi prompt UAS — JANGAN menimpa atau menghapus isi lama di file tersebut, dan jangan menyertakan password atau API key apa pun.
+
+=== ATURAN KERAS: ZERO UI / COLOR CHANGE ===
+1. DILARANG mengubah desain visual, warna, font, spacing, struktur HTML/layout, maupun class Tailwind CSS di file mana pun (`resources/css/*`, `resources/js/*`, `design/*`, `public/images/*`, `resources/views/partials/_faculty-visual.blade.php`, `resources/views/admin/faculties/_form.blade.php`, `resources/views/pages/riset/show.blade.php`, `resources/views/admin/researchers/_form.blade.php`).
+2. Sentuhan pada file `.blade.php` HANYA diizinkan untuk poin logika/teks No. 3b, 3c, dan 6 di bawah ini — tanpa menyentuh class CSS atau markup layout.
+3. DILARANG membaca, mengedit, atau menampilkan isi file `.env`.
+4. DILARANG mengubah `config/filesystems.php`, `config/database.php`, `vercel.json`, `Dockerfile`, `docker/nginx.conf`, `app/Support/PortalFallbackData.php`, maupun file migrasi lama (`database/migrations/2026_12_23_*` dan `2026_12_24_*`).
+5. DILARANG menjalankan perintah destruktif database (`migrate:fresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`), DILARANG menyentuh database Supabase produksi secara otomatis, dan DILARANG menjalankan `git commit` atau `git push`.
+6. Jangan mengubah atau menghapus `docs/audit-kesesuaian-uas.md` dan `docs/feedback-opencode-uas.md` (biarkan saya tangani manual nanti). Pastikan `session-ses_d5ed.md` tetap dalam status terhapus (`D`).
+7. Jangan membuat file prompt baru di `docs/` (gabungkan ke bagian bawah `docs/prompt-backend.md` saja) dan jangan melakukan refactor di luar daftar tugas di bawah ini.
+
+=== DAFTAR PERBAIKAN WAJIB ===
+1. [Tinggi — Bug `/riset/{slug}`] `app/Support/PortalRepository.php:326-335` dan `:405-414`
+   - Selaraskan kembali pemetaan `kpi` dan `metrics` agar cocok dengan struktur `PortalFallbackData.php:252-258` dan ekspektasi `resources/views/pages/riset/show.blade.php:75-94` (angka persentase masuk ke field progress bar, label/string masuk ke field teks — jangan ubah `riset/show.blade.php`).
+   - Pastikan publikasi baru dari Admin (tanpa entri di `PortalFallbackData`) tidak pernah menampilkan teks rusak seperti `Hibah%`, `Aktif%`, atau `style="width: Hibah%"`.
+   - Rapikan `findPublication()` agar melakukan query langsung `where('slug', $slug)` daripada memuat `publications(perPage: 200)` (hanya jika tetap kompatibel dengan mekanisme fallback dan semua test yang ada).
+
+2. [Tinggi — Keamanan Produksi] `api/index.php:3-5`
+   - Matikan `display_errors` (`'0'`), `display_startup_errors` (`'0'`), dan sesuaikan `error_reporting` agar detail error/stack trace tidak bocor ke publik pada produksi Vercel.
+
+3. [Tinggi — Konsistensi 6 Unit Akademik]
+   - (a) `database/seeders/DatabaseSeeder.php:33-44`: panggil `SekolahPascasarjanaFacultySeeder::class` (idempoten, tepat 5 fakultas + 1 `sekolah-pascasarjana-dan-interdisiplin` tanpa duplikasi).
+   - (b) `resources/views/pages/prodi/index.blade.php:73-76`: saring `pascasarjana|interdisiplin` pada logika daftar opsi dropdown fakultas agar tidak muncul dua opsi mirip (jangan ubah HTML/class dropdown).
+   - (c) `resources/views/pages/fakultas/show.blade.php:13-21`: saring unit ke-6 (`sekolah-pascasarjana-dan-interdisiplin`) dari switcher tab fakultas reguler (jangan ubah CSS/styling tab).
+
+4. [Tinggi — Keamanan Password Seeder] `database/seeders/DatabaseSeeder.php:18,28`
+   - Pindahkan password demo literal agar membaca `env('SEED_ADMIN_PASSWORD', ...)` dan `env('SEED_EDITOR_PASSWORD', ...)` (periksa semua referensi di `tests/` terlebih dahulu supaya tidak ada Feature Test yang gagal; jangan tampilkan nilai password di output laporan).
+
+5. [Sedang — Konsistensi Upload Backend] `app/Http/Controllers/Admin/ResearcherController.php:22-54`
+   - Gunakan helper trait `UploadsPortalMedia` (folder tujuan tetap `researchers/` agar file yang sudah ada di Supabase S3 tidak terganggu) lengkap dengan `try/catch` saat menghapus file lama, seragam dengan 7 modul lainnya.
+   - Jangan ubah tampilan/markup `resources/views/admin/researchers/_form.blade.php`. Pastikan tetap kompatibel dengan `PortalMediaUploadTest` dan `AuthAndAdminPublicationTest`.
+
+6. [Sedang — Validasi Keamanan & Mojibake]
+   - `app/Http/Requests/Admin/SiteLinkRequest.php`: tambahkan validasi format URL yang aman (hanya skema `http://` atau `https://`) pada field `url` agar menolak skema berbahaya seperti `javascript:`.
+   - `resources/views/layouts/app.blade.php:6-7` (`<meta description>` dan `<title>`) serta `resources/views/pages/home.blade.php:42`: perbaiki karakter rusak `?` menjadi tanda pisah `—` (em dash UTF-8) saja, tanpa mengubah teks atau styling lain.
+
+7. [Sedang — Konfigurasi Lingkungan & Build Lokal]
+   - `.env.example:23,37,59-63`: lengkapi dengan placeholder bersih (tanpa nilai rahasia) agar mendokumentasikan kebutuhan produksi Supabase PostgreSQL & S3 (`DB_CONNECTION=pgsql`, `DB_PORT=6543`, `DB_SSLMODE=require`, `FILESYSTEM_DISK=s3`, `AWS_ENDPOINT=`, `AWS_URL=`, serta `SEED_ADMIN_PASSWORD=` dan `SEED_EDITOR_PASSWORD=`).
+   - `package.json:8-9`: hapus `&& rm -rf node_modules` dari script `build` lokal agar aman dijalankan di Windows/PowerShell (jangan hapus `vercel-build` bila masih dipakai Vercel).
+
+8. [Kepatuhan `AGENTS.md` — Minor Aman] `app/Http/Controllers/Admin/UserController.php:28`
+   - Ganti `orderByRaw("CASE WHEN role = 'admin' THEN 0 ELSE 1 END")` dengan `orderBy('role')` (secara alfabetis `admin` tetap di atas `editor`) agar patuh penuh pada larangan raw SQL di `AGENTS.md:14` tanpa mengubah hasil urutan tampilan.
+
+9. [Dokumentasi Repo]
+   - `docs/prompt-backend.md:62-63` dan `:125`: sensor/ganti teks password literal menjadi placeholder (mis. `<disetel-via-env>`), selaraskan catatan RBAC agar cocok dengan `routes/web.php` (`facilities`, `hero-slides`, dan `testimonials` khusus `role:admin`), lalu **tambahkan** teks prompt ini di bagian paling bawah file di bawah subjudul `## Revisi Perbaikan Audit` tanpa menghapus isi lama.
+   - `README.md:1-58`: ganti template bawaan Laravel dengan dokumentasi ringkas proyek:
+     * Identitas: Fathur Ramadhan, NIM `C050425007`, Kelas `SIKC 3B`, D4 Sistem Informasi Kota Cerdas, Politeknik Negeri Banjarmasin, Project 3 — Institut Teknologi.
+     * Modul khusus: `researchers` & `publications` dengan pencarian end-to-end (jelaskan singkat bahwa upload gambar hanya pada `researchers` sesuai `docs/PRD.md:60-61`).
+     * Tautan: GitHub `https://github.com/fathurramadhan410-glitch/institut-teknologi-banjarmasin`, Vercel `https://institut-teknologi-banjarmasin.vercel.app/`, dan satu baris placeholder untuk tautan proyek Google Stitch (tanpa API key).
+     * Panduan singkat menjalankan lokal, menjalankan test, dan daftar variabel lingkungan + perintah manual deploy (`php artisan migrate`, `php artisan db:seed --class=SekolahPascasarjanaFacultySeeder`). Tanpa mencantumkan password atau API key.
+
+=== VERIFIKASI ===
+1. Tambahkan/sesuaikan assertion di `tests/Feature/` (tanpa melemahkan atau menghapus assertion lama) untuk membuktikan:
+   - `/riset/{slug}` untuk publikasi baru dari DB (bukan di `PortalFallbackData`) tidak menukar `kpi`/`metrics` (tidak muncul `Hibah%` maupun `width: Hibah%`).
+   - `SiteLinkRequest` menolak skema berbahaya seperti `javascript:alert(1)`.
+   - `DatabaseSeeder` menghasilkan tepat 6 unit akademik (5 fakultas + 1 `sekolah-pascasarjana-dan-interdisiplin`) tanpa duplikasi.
+   - Dropdown `/prodi` tidak memunculkan opsi ganda Pascasarjana/Interdisiplin.
+2. Jalankan `php artisan test` dan simpan seluruh output terbarunya ke `docs/hasil-test-tugas9.txt` (mengganti log lama 12 test).
+3. Tampilkan di akhir:
+   - Ringkasan 1 baris per file yang diubah.
+   - Output `git status --short` dan `git diff --stat` (untuk memastikan tidak ada file CSS/warna/layout yang ikut berubah maupun file prompt baru yang dibuat).
+   - Ringkasan hasil `php artisan test` (jumlah passed & assertions terbaru).
+   - Pengingat perintah manual yang masih perlu saya jalankan ke Supabase produksi (bila ada).

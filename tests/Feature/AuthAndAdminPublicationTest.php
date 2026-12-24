@@ -145,4 +145,28 @@ class AuthAndAdminPublicationTest extends TestCase
             ->assertSee('Prof. Dr. Ir. Bambang Wijaya, M.T.')
             ->assertSee('Simulasi numerik pola arus Sungai Barito');
     }
+
+    public function test_detail_publikasi_baru_dari_db_tidak_menukar_kpi_dan_metrics(): void
+    {
+        $researcher = $this->seedResearchersAndPublications();
+
+        Publication::query()->create([
+            'researcher_id' => $researcher->id,
+            'kategori' => 'riset',
+            'tahun' => 2026,
+            'judul' => 'Publikasi Baru Tanpa Entri Fallback',
+            'slug' => 'publikasi-baru-tanpa-entri-fallback',
+            'abstrak' => 'Abstrak publikasi baru untuk memverifikasi pemetaan indikator.',
+            'tautan_eksternal' => 'https://example.com/publikasi-baru',
+        ]);
+
+        $this->get('/riset/publikasi-baru-tanpa-entri-fallback')
+            ->assertStatus(200)
+            ->assertSee('Publikasi Baru Tanpa Entri Fallback')
+            ->assertSee('Skor Dampak')
+            ->assertSee('Akurasi/Keberhasilan')
+            ->assertDontSee('Hibah%')
+            ->assertDontSee('Aktif%')
+            ->assertDontSee('width: Hibah%', false);
+    }
 }

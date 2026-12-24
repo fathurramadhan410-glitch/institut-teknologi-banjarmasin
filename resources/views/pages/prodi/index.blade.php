@@ -71,6 +71,9 @@
                     >
                         <option value="all" @selected($selectedFakultas === 'all')>Semua Fakultas</option>
                         @foreach ($faculties as $faculty)
+                            @if (preg_match('/pascasarjana|interdisiplin/i', (string) ($faculty['nama'] ?? '')))
+                                @continue
+                            @endif
                             <option value="{{ $faculty['slug'] }}" @selected($selectedFakultas === $faculty['slug'])>{{ $faculty['nama'] }}</option>
                         @endforeach
                         <option value="interdisiplin" @selected($selectedFakultas === 'interdisiplin')>Sekolah Interdisiplin</option>

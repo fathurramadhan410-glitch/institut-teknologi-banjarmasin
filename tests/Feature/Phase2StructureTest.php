@@ -393,4 +393,42 @@ class Phase2StructureTest extends TestCase
             }
         }
     }
+
+    public function test_site_link_request_menolak_skema_url_berbahaya(): void
+    {
+        $admin = $this->makeUser('admin');
+
+        $this->actingAs($admin)->post('/admin/site-links', [
+            'label' => 'Tautan Berbahaya',
+            'url' => 'javascript:alert(1)',
+        ])->assertSessionHasErrors(['url']);
+
+        $this->assertDatabaseMissing('site_links', ['label' => 'Tautan Berbahaya']);
+    }
+
+    public function test_database_seeder_menghasilkan_enam_unit_akademik_tanpa_duplikasi(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $faculties = Faculty::query()->orderBy('id')->pluck('slug')->all();
+
+        $this->assertCount(6, $faculties);
+        $this->assertEqualsCanonicalizing([
+            'ft', 'fti', 'feb', 'fpp', 'fmipa', 'sekolah-pascasarjana-dan-interdisiplin',
+        ], $faculties);
+    }
+
+    public function test_dropdown_prodi_dan_switcher_fakultas_tidak_munculkan_opsi_ganda(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $this->get('/prodi')
+            ->assertStatus(200)
+            ->assertSee('value="interdisiplin"', false)
+            ->assertDontSee('>Sekolah Pascasarjana dan Interdisiplin<', false);
+
+        $this->get('/fakultas/ft')
+            ->assertStatus(200)
+            ->assertDontSee('>Sekolah Pascasarjana dan Interdisiplin<', false);
+    }
 }

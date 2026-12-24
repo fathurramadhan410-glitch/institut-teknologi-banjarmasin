@@ -305,36 +305,7 @@ class PortalRepository
                     }
 
                     $paginator = $query->paginate($perPage)->withQueryString();
-                    $mapped = collect($paginator->items())->map(function ($p) {
-                        $meta = collect(PortalFallbackData::publications())->firstWhere('slug', $p->slug) ?? [];
-                        return [
-                            'slug' => $p->slug,
-                            'kategori' => $p->kategori,
-                            'tahun' => (int) $p->tahun,
-                            'judul' => $p->judul,
-                            'researcher_slug' => $p->researcher?->slug,
-                            'dosen' => $p->researcher?->nama,
-                            'nidn' => $p->researcher?->nidn,
-                            'jabatan_dosen' => $p->researcher?->jabatan ?: 'Dosen & Peneliti',
-                            'fakultas' => $p->researcher?->faculty?->nama ?? '-',
-                            'bidang_keahlian' => $p->researcher?->bidang_keahlian ?? '-',
-                            'abstrak' => $p->abstrak,
-                            'tautan_eksternal' => $p->tautan_eksternal,
-                            'foto_dosen' => $p->researcher?->foto ?: ($meta['foto_dosen'] ?? 'images/rektor_portrait.jpg'),
-                            'jurnal' => $meta['jurnal'] ?? ($p->kategori === 'riset' ? 'Hibah Riset Terapan ITB Banjarmasin' : 'Jurnal Ilmiah Terindeks'),
-                            'metode' => $meta['metode'] ?? 'Studi literatur, pemodelan, dan validasi lapangan.',
-                            'kpi' => $meta['kpi'] ?? [
-                                ['label' => 'Akurasi/Keberhasilan', 'value' => 92],
-                                ['label' => 'Validasi Lapangan', 'value' => 88],
-                                ['label' => 'Kesiapan Implementasi', 'value' => 84],
-                            ],
-                            'metrics' => $meta['metrics'] ?? [
-                                ['label' => 'Sitasi Terkait', 'value' => '24'],
-                                ['label' => 'Mitra/Skema', 'value' => $p->kategori === 'riset' ? 'Hibah' : 'Jurnal'],
-                                ['label' => 'Status', 'value' => 'Aktif'],
-                            ],
-                        ];
-                    });
+                    $mapped = collect($paginator->items())->map(fn ($p) => $this->mapPublicationRow($p));
 
                     return new LengthAwarePaginator(
                         $mapped,
@@ -383,12 +354,54 @@ class PortalRepository
         return $this->paginateCollection($items->values(), $perPage, $page, $path);
     }
 
+    private function mapPublicationRow(Publication $p): array
+    {
+        $meta = collect(PortalFallbackData::publications())->firstWhere('slug', $p->slug) ?? [];
+
+        return [
+            'slug' => $p->slug,
+            'kategori' => $p->kategori,
+            'tahun' => (int) $p->tahun,
+            'judul' => $p->judul,
+            'researcher_slug' => $p->researcher?->slug,
+            'dosen' => $p->researcher?->nama,
+            'nidn' => $p->researcher?->nidn,
+            'jabatan_dosen' => $p->researcher?->jabatan ?: 'Dosen & Peneliti',
+            'fakultas' => $p->researcher?->faculty?->nama ?? '-',
+            'bidang_keahlian' => $p->researcher?->bidang_keahlian ?? '-',
+            'abstrak' => $p->abstrak,
+            'tautan_eksternal' => $p->tautan_eksternal,
+            'foto_dosen' => $p->researcher?->foto ?: ($meta['foto_dosen'] ?? 'images/rektor_portrait.jpg'),
+            'jurnal' => $meta['jurnal'] ?? ($p->kategori === 'riset' ? 'Hibah Riset Terapan ITB Banjarmasin' : 'Jurnal Ilmiah Terindeks'),
+            'metode' => $meta['metode'] ?? 'Studi literatur, pemodelan, dan validasi lapangan.',
+            'kpi' => $meta['kpi'] ?? [
+                ['label' => 'Skor Dampak', 'value' => '3.00'],
+                ['label' => 'Sitasi (YTD)', 'value' => '0'],
+                ['label' => 'Akses Terbuka', 'value' => 'Ya'],
+            ],
+            'metrics' => $meta['metrics'] ?? [
+                ['label' => 'Akurasi/Keberhasilan', 'value' => 92],
+                ['label' => 'Validasi Lapangan', 'value' => 88],
+                ['label' => 'Kesiapan Implementasi', 'value' => 84],
+            ],
+        ];
+    }
+
     public function findPublication(string $slug): ?array
     {
-        $all = $this->publications(perPage: 200, path: '/riset');
-        $found = collect($all->items())->firstWhere('slug', $slug);
-        if ($found) {
-            return $found;
+        if ($this->hasTable('publications') && $this->hasTable('researchers')) {
+            try {
+                $row = Publication::query()
+                    ->with('researcher.faculty')
+                    ->where('slug', $slug)
+                    ->first();
+
+                if ($row) {
+                    return $this->mapPublicationRow($row);
+                }
+            } catch (Throwable) {
+                // fallback below
+            }
         }
 
         $fallback = collect(PortalFallbackData::publications())->firstWhere('slug', $slug);
@@ -403,14 +416,14 @@ class PortalRepository
         $fallback['jurnal'] = $fallback['jurnal'] ?? ($fallback['kategori'] === 'riset' ? 'Hibah Riset Terapan ITB Banjarmasin' : 'Jurnal Ilmiah Terindeks');
         $fallback['metode'] = $fallback['metode'] ?? 'Studi literatur, pemodelan, dan validasi lapangan.';
         $fallback['kpi'] = $fallback['kpi'] ?? [
+            ['label' => 'Skor Dampak', 'value' => '3.00'],
+            ['label' => 'Sitasi (YTD)', 'value' => '0'],
+            ['label' => 'Akses Terbuka', 'value' => 'Ya'],
+        ];
+        $fallback['metrics'] = $fallback['metrics'] ?? [
             ['label' => 'Akurasi/Keberhasilan', 'value' => 92],
             ['label' => 'Validasi Lapangan', 'value' => 88],
             ['label' => 'Kesiapan Implementasi', 'value' => 84],
-        ];
-        $fallback['metrics'] = $fallback['metrics'] ?? [
-            ['label' => 'Sitasi Terkait', 'value' => '24'],
-            ['label' => 'Mitra/Skema', 'value' => $fallback['kategori'] === 'riset' ? 'Hibah' : 'Jurnal'],
-            ['label' => 'Status', 'value' => 'Aktif'],
         ];
         return $fallback;
     }

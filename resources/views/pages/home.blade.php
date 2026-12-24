@@ -39,7 +39,7 @@
                 <div class="lg:col-span-7 flex flex-col gap-gutter-md">
                     <p class="inline-flex items-center gap-2 font-label text-label-md tracking-wider uppercase text-navy-utama">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
-                        <span>ITB BANJARMASIN ? INSTITUT TEKNOLOGI BANJARMASIN</span>
+                        <span>ITB BANJARMASIN — INSTITUT TEKNOLOGI BANJARMASIN</span>
                     </p>
 
                     <h1 class="font-display text-display-lg-mobile md:text-display-lg text-navy-utama text-balance" x-text="slides[active].judul">

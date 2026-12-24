@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrator ITB Banjarmasin',
                 'role' => 'admin',
-                'password' => Hash::make('Admin123!'),
+                'password' => Hash::make(env('SEED_ADMIN_PASSWORD', 'Admin123!')),
                 'email_verified_at' => now(),
             ]
         );
@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Editor Portal ITB Banjarmasin',
                 'role' => 'editor',
-                'password' => Hash::make('Editor123!'),
+                'password' => Hash::make(env('SEED_EDITOR_PASSWORD', 'Editor123!')),
                 'email_verified_at' => now(),
             ]
         );
@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
             ResearcherSeeder::class,
             PublicationSeeder::class,
             PostSeeder::class,
+            SekolahPascasarjanaFacultySeeder::class,
         ]);
     }
 }

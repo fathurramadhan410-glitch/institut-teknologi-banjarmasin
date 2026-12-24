@@ -15,7 +15,7 @@ class SiteLinkRequest extends FormRequest
     {
         return [
             'label' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'string', 'max:255'],
+            'url' => ['required', 'string', 'url', 'regex:/^https?:\/\//i', 'max:255'],
             'kelompok' => ['nullable', 'string', 'max:100'],
             'urutan' => ['nullable', 'integer', 'min:0'],
         ];
