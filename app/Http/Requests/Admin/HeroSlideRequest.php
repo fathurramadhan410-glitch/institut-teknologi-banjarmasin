@@ -17,7 +17,7 @@ class HeroSlideRequest extends FormRequest
         return [
             'judul' => ['required', 'string', 'max:255'],
             'subjudul' => ['nullable', 'string', 'max:255'],
-            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'tautan' => ['nullable', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],

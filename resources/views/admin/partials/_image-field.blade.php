@@ -11,7 +11,7 @@
       <span class="font-body text-body-sm text-light-on-surface-variant">Gambar saat ini. Kosongkan jika tidak ingin mengganti.</span>
     </div>
   @endif
-  <input name="{{ $field }}" type="file" accept="image/*" class="w-full rounded-lg border border-light-outline-variant px-4 py-3 file:mr-3 file:rounded-md file:border-0 file:bg-[#0F2942] file:px-3 file:py-1.5 file:text-white file:font-label">
-  <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">JPG, PNG, atau WebP maks. 2 MB. Kosongkan jika tidak mengganti gambar.</p>
-  @error($field)<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+  <input name="{{ $field }}" type="file" accept="image/jpeg,image/png,image/webp" @if ($errors->has($field)) aria-invalid="true" @endif class="w-full rounded-lg border px-4 py-3 file:mr-3 file:rounded-md file:border-0 file:bg-[#0F2942] file:px-3 file:py-1.5 file:text-white file:font-label {{ $errors->has($field) ? 'border-red-500' : 'border-light-outline-variant' }}">
+  <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">JPG, PNG, atau WebP maks. 10 MB. Kosongkan jika tidak mengganti gambar.</p>
+  @error($field)<p class="mt-1 text-sm text-red-700" role="alert">{{ $message }}</p>@enderror
 </div>

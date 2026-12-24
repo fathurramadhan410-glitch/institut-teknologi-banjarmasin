@@ -143,9 +143,16 @@
             <main class="flex-1 min-w-0 bg-slate-50 p-4 sm:p-6 lg:p-8">
                 <div class="max-w-7xl mx-auto min-w-0">
                     @if (session('status'))
-                        <div class="mb-gutter-md rounded-lg border border-green-200 bg-green-50 px-4 py-3 font-body text-body-sm text-green-800 flex items-start gap-2">
+                        <div class="mb-gutter-md rounded-lg border border-green-200 bg-green-50 px-4 py-3 font-body text-body-sm text-green-800 flex items-start gap-2" role="status">
                             <span class="material-symbols-outlined text-title-md mt-0.5" aria-hidden="true">check_circle</span>
                             <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="mb-gutter-md rounded-lg border border-red-200 bg-red-50 px-4 py-3 font-body text-body-sm text-light-error flex items-start gap-2" role="alert">
+                            <span class="material-symbols-outlined text-title-md mt-0.5" aria-hidden="true">error</span>
+                            <span>{{ session('error') }}</span>
                         </div>
                     @endif
 

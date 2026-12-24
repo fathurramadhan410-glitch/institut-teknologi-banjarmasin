@@ -4,6 +4,7 @@ namespace App\Support;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 trait UploadsPortalMedia
 {
@@ -30,19 +31,55 @@ trait UploadsPortalMedia
         string $folder,
         ?string $currentValue = null
     ): string {
-        $path = $request->file($field)->storePublicly($folder);
+        $disk = config('filesystems.default');
+
+        try {
+            $path = $request->file($field)->storePublicly($folder);
+
+            if ($path === false || $path === '') {
+                throw new \RuntimeException("Gagal menyimpan berkas ke disk '{$disk}' pada folder '{$folder}'.");
+            }
+
+            $url = Storage::disk($disk)->url($path);
+
+            if (!$url) {
+                throw new \RuntimeException("Gagal memperoleh URL publik untuk '{$path}' pada disk '{$disk}'.");
+            }
+        } catch (Throwable $e) {
+            report($e);
+            error_log('[portal-media] Gagal upload ' . $folder . ': ' . $e->getMessage());
+            throw $e;
+        }
 
         $this->deletePortalImage($currentValue, $folder);
 
-        return Storage::url($path);
+        return $url;
     }
 
     protected function deletePortalImage(?string $value, string $folder): void
     {
         $path = PortalMedia::diskPath($value, $folder);
 
-        if ($path !== null) {
-            Storage::disk(config('filesystems.default'))->delete($path);
+        if ($path === null) {
+            return;
         }
+
+        try {
+            Storage::disk(config('filesystems.default'))->delete($path);
+        } catch (Throwable $e) {
+            report($e);
+            error_log('[portal-media] Gagal hapus gambar lama ' . $path . ': ' . $e->getMessage());
+        }
+    }
+
+    protected function portalUploadFailure(Request $request, Throwable $e, string $label = 'gambar'): \Illuminate\Http\RedirectResponse
+    {
+        report($e);
+        error_log('[portal-media] Gagal menyimpan ' . $label . ': ' . $e->getMessage());
+
+        return redirect()->back()->withInput()->with(
+            'error',
+            'Gagal mengunggah ' . $label . ' ke penyimpanan. Periksa koneksi storage lalu coba lagi.'
+        );
     }
 }

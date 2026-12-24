@@ -23,7 +23,7 @@ class StudyProgramRequest extends FormRequest
             'jenjang' => ['required', Rule::in(['D4', 'S1', 'S2', 'S3'])],
             'akreditasi' => ['nullable', 'string', 'max:50'],
             'deskripsi' => ['nullable', 'string'],
-            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'prospek_karier' => ['nullable', 'string'],
             'is_pascasarjana' => ['nullable', 'boolean'],
         ];

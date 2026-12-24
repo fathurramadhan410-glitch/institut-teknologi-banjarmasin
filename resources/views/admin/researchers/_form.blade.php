@@ -17,7 +17,7 @@
       </div>
     @endif
     <input name="foto_file" type="file" accept="image/jpeg,image/png,image/webp" class="w-full rounded-lg border border-light-outline-variant px-4 py-3 file:mr-3 file:rounded-md file:border-0 file:bg-[#0F2942] file:px-3 file:py-1.5 file:text-white file:font-label">
-    <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">JPG, PNG, atau WebP maks. 2 MB. Kosongkan jika tidak mengganti foto.</p>
+    <p class="mt-1 font-body text-body-sm text-light-on-surface-variant">JPG, PNG, atau WebP maks. 10 MB. Kosongkan jika tidak mengganti foto.</p>
     @error('foto_file')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
     @error('foto')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
     <div class="mt-3">

@@ -114,11 +114,15 @@ class PortalMediaUploadTest extends TestCase
                 ->post(route($module['route'] . '.store'), $module['data'] + [
                     $module['field'] => UploadedFile::fake()->image('gambar-uji.jpg'),
                 ])
-                ->assertRedirect(route($module['route'] . '.index'));
+                ->assertRedirect(route($module['route'] . '.index'))
+                ->assertSessionHas('status')
+                ->assertSessionMissing('error');
 
             $row = ($module['model'])::query()->latest('id')->firstOrFail();
             $url = (string) $row->{$module['column']};
             $this->assertStringContainsString('/' . $module['folder'] . '/', $url);
+            $this->assertNotSame('gambar-uji.jpg', basename($this->diskPath($url, $module['folder'])));
+            $this->assertMatchesRegularExpression('/^[A-Za-z0-9_-]{32,}\.(jpg|jpeg|png|webp)$/i', basename($this->diskPath($url, $module['folder'])));
 
             $path = $this->diskPath($url, $module['folder']);
             Storage::disk($disk)->assertExists($path);
@@ -142,7 +146,7 @@ class PortalMediaUploadTest extends TestCase
             'tipe' => 'berita',
             'isi' => 'Isi berita uji Upload.',
             'gambar_file' => UploadedFile::fake()->image('pertama.jpg'),
-        ])->assertRedirect(route('admin.posts.index'));
+        ])->assertRedirect(route('admin.posts.index'))->assertSessionHas('status');
 
         $post = Post::query()->firstOrFail();
         $original = $post->gambar;
@@ -151,7 +155,7 @@ class PortalMediaUploadTest extends TestCase
             'judul' => 'Berita Tetap Gambar (Update)',
             'tipe' => 'berita',
             'isi' => 'Isi berita uji update tanpa gambar baru.',
-        ])->assertRedirect(route('admin.posts.index'));
+        ])->assertRedirect(route('admin.posts.index'))->assertSessionHas('status');
 
         $post->refresh();
         $this->assertSame($original, $post->gambar);
@@ -223,5 +227,89 @@ class PortalMediaUploadTest extends TestCase
         ])->assertSessionHasErrors(['gambar_file']);
 
         $this->assertDatabaseMissing('posts', ['judul' => 'Berita File Invalid']);
+    }
+
+    public function test_gagal_upload_s3_menampilkan_flash_error_bukan_redirect_diam(): void
+    {
+        $disk = config('filesystems.default');
+        Storage::fake($disk);
+        $originalManager = Storage::getFacadeRoot();
+        Storage::shouldReceive('disk')->withArgs(fn ($name) => $name === null || $name === $disk)
+            ->andThrow(new \RuntimeException('S3 menolak tulis'));
+        $admin = $this->makeUser('admin');
+
+        try {
+            $this->actingAs($admin)
+                ->from(route('admin.posts.edit', 1))
+                ->post(route('admin.posts.store'), [
+                    'judul' => 'Berita Gagal Upload',
+                    'tipe' => 'berita',
+                    'isi' => 'Isi berita gagal upload.',
+                    'gambar_file' => UploadedFile::fake()->image('gagal.jpg'),
+                ])
+                ->assertRedirect(route('admin.posts.edit', 1))
+                ->assertSessionHas('error', 'Gagal mengunggah gambar ke penyimpanan. Periksa koneksi storage lalu coba lagi.')
+                ->assertSessionMissing('status');
+
+            $this->assertDatabaseMissing('posts', ['judul' => 'Berita Gagal Upload']);
+        } finally {
+            Storage::swap($originalManager);
+        }
+    }
+
+    public function test_berita_dan_pengumuman_menampilkan_gambar_masing_masing_tidak_kembar(): void
+    {
+        $disk = config('filesystems.default');
+        Storage::fake($disk);
+        $admin = $this->makeUser('admin');
+
+        $this->actingAs($admin)->post(route('admin.posts.store'), [
+            'judul' => 'Berita Gambar Satu',
+            'tipe' => 'berita',
+            'isi' => 'Isi berita satu.',
+            'gambar_file' => UploadedFile::fake()->image('berita-satu.jpg'),
+        ])->assertSessionHas('status');
+
+        $this->actingAs($admin)->post(route('admin.posts.store'), [
+            'judul' => 'Pengumuman Gambar Dua',
+            'tipe' => 'pengumuman',
+            'isi' => 'Isi pengumuman dua.',
+            'gambar_file' => UploadedFile::fake()->image('pengumuman-dua.png'),
+        ])->assertSessionHas('status');
+
+        $berita = Post::query()->where('tipe', 'berita')->firstOrFail();
+        $pengumuman = Post::query()->where('tipe', 'pengumuman')->firstOrFail();
+
+        $this->assertNotSame($berita->gambar, $pengumuman->gambar);
+
+        $response = $this->get(route('berita.index'));
+        $response->assertStatus(200)
+            ->assertSee('src="' . e(\App\Support\PortalMedia::url($berita->gambar)) . '"', false)
+            ->assertSee('src="' . e(\App\Support\PortalMedia::url($pengumuman->gambar)) . '"', false)
+            ->assertDontSee('src="' . e(asset('images/berita_kampus.jpg')) . '"', false);
+
+        $beritaShow = $this->get(route('berita.show', $berita->slug));
+        $beritaShow->assertSee('src="' . e(\App\Support\PortalMedia::url($berita->gambar)) . '"', false);
+
+        $pengumumanShow = $this->get(route('berita.show', $pengumuman->slug));
+        $pengumumanShow->assertSee('src="' . e(\App\Support\PortalMedia::url($pengumuman->gambar)) . '"', false)
+            ->assertDontSee('src="' . e(\App\Support\PortalMedia::url($berita->gambar)) . '"', false);
+    }
+
+    public function test_upload_gambar_lebih_besar_dari_2mb_diterima(): void
+    {
+        $disk = config('filesystems.default');
+        Storage::fake($disk);
+        $admin = $this->makeUser('admin');
+
+        $this->actingAs($admin)->post(route('admin.posts.store'), [
+            'judul' => 'Berita Gambar 3MB',
+            'tipe' => 'berita',
+            'isi' => 'Isi berita gambar besar.',
+            'gambar_file' => UploadedFile::fake()->create('besar.jpg', 3000, 'image/jpeg'),
+        ])->assertRedirect(route('admin.posts.index'))->assertSessionHas('status');
+
+        $post = Post::query()->firstOrFail();
+        Storage::disk($disk)->assertExists($this->diskPath($post->gambar, 'berita'));
     }
 }

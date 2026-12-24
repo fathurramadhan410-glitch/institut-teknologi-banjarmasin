@@ -21,7 +21,7 @@ class FacultyRequest extends FormRequest
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', Rule::unique('faculties', 'slug')->ignore($id)],
             'dekan' => ['nullable', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
-            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }

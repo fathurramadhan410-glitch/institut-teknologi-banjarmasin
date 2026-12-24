@@ -22,13 +22,17 @@ class PageController extends Controller
     }
     public function create(): View { return view('admin.pages.create', ['page' => new Page()]); }
     public function store(PageRequest $request): RedirectResponse {
-        $data=$request->validated(); $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','halaman'); $data['slug']=$this->makeUniqueSlug(Page::class,$data['slug'] ?? $data['key']);
+        $data=$request->validated();
+        try { $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','halaman'); } catch (\Throwable $e) { return $this->portalUploadFailure($request,$e); }
+        $data['slug']=$this->makeUniqueSlug(Page::class,$data['slug'] ?? $data['key']);
         Page::query()->create($data);
         return redirect()->route('admin.pages.index')->with('status','Halaman berhasil ditambahkan.');
     }
     public function edit(Page $page): View { return view('admin.pages.edit', compact('page')); }
     public function update(PageRequest $request, Page $page): RedirectResponse {
-        $data=$request->validated(); $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','halaman',$page->gambar); $data['slug']=$this->makeUniqueSlug(Page::class,$data['slug'] ?? $data['key'],$page->id);
+        $data=$request->validated();
+        try { $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','halaman',$page->gambar); } catch (\Throwable $e) { return $this->portalUploadFailure($request,$e); }
+        $data['slug']=$this->makeUniqueSlug(Page::class,$data['slug'] ?? $data['key'],$page->id);
         $page->update($data);
         return redirect()->route('admin.pages.index')->with('status','Halaman berhasil diperbarui.');
     }

@@ -29,7 +29,11 @@ class FacilityController extends Controller
     public function create(): View { return view('admin.facilities.create', ['facility' => new Facility()]); }
     public function store(FacilityRequest $request): RedirectResponse {
         $data = $request->validated();
-        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'fasilitas');
+        try {
+            $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'fasilitas');
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e);
+        }
         $data['slug'] = $this->makeUniqueSlug(Facility::class, $data['slug'] ?? $data['nama']);
         Facility::query()->create($data);
         return redirect()->route('admin.facilities.index')->with('status', 'Fasilitas berhasil ditambahkan.');
@@ -37,7 +41,11 @@ class FacilityController extends Controller
     public function edit(Facility $facility): View { return view('admin.facilities.edit', compact('facility')); }
     public function update(FacilityRequest $request, Facility $facility): RedirectResponse {
         $data = $request->validated();
-        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'fasilitas', $facility->gambar);
+        try {
+            $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'fasilitas', $facility->gambar);
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e);
+        }
         $data['slug'] = $this->makeUniqueSlug(Facility::class, $data['slug'] ?? $data['nama'], $facility->id);
         $facility->update($data);
         return redirect()->route('admin.facilities.index')->with('status', 'Fasilitas berhasil diperbarui.');

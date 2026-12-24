@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\ResearcherRequest;
 use App\Models\Faculty;
 use App\Models\Researcher;
 use App\Support\GeneratesUniqueSlug;
+use App\Support\UploadsPortalMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,6 +17,7 @@ use Illuminate\View\View;
 class ResearcherController extends Controller
 {
     use GeneratesUniqueSlug;
+    use UploadsPortalMedia;
 
     private function storeFoto(ResearcherRequest $request, ?Researcher $researcher = null): string
     {
@@ -76,7 +78,11 @@ class ResearcherController extends Controller
         $data = $request->validated();
         unset($data['foto_file']);
         if ($request->hasFile('foto_file')) {
-            $data['foto'] = $this->storeFoto($request);
+            try {
+                $data['foto'] = $this->storeFoto($request);
+            } catch (\Throwable $e) {
+                return $this->portalUploadFailure($request, $e, 'foto');
+            }
         }
         $data['slug'] = $this->makeUniqueSlug(Researcher::class, $data['slug'] ?? $data['nama']);
         Researcher::query()->create($data);
@@ -96,7 +102,11 @@ class ResearcherController extends Controller
         $data = $request->validated();
         unset($data['foto_file']);
         if ($request->hasFile('foto_file')) {
-            $data['foto'] = $this->storeFoto($request, $researcher);
+            try {
+                $data['foto'] = $this->storeFoto($request, $researcher);
+            } catch (\Throwable $e) {
+                return $this->portalUploadFailure($request, $e, 'foto');
+            }
         }
         $data['slug'] = $this->makeUniqueSlug(Researcher::class, $data['slug'] ?? $data['nama'], $researcher->id);
         $researcher->update($data);

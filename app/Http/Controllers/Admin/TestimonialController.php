@@ -24,13 +24,21 @@ class TestimonialController extends Controller
     }
     public function create(): View { return view('admin.testimonials.create', ['testimonial' => new Testimonial()]); }
     public function store(TestimonialRequest $request): RedirectResponse {
-        $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni');
+        try {
+            $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni');
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e, 'foto');
+        }
         Testimonial::query()->create($data);
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimoni berhasil ditambahkan.');
     }
     public function edit(Testimonial $testimonial): View { return view('admin.testimonials.edit', compact('testimonial')); }
     public function update(TestimonialRequest $request, Testimonial $testimonial): RedirectResponse {
-        $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni', $testimonial->foto);
+        try {
+            $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni', $testimonial->foto);
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e, 'foto');
+        }
         $testimonial->update($data);
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimoni berhasil diperbarui.');
     }

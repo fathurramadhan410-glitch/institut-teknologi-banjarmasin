@@ -39,7 +39,11 @@ class PostController extends Controller
     public function store(PostRequest $request): RedirectResponse
     {
         $data = $request->validated();
-        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita');
+        try {
+            $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita');
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e);
+        }
         $data['slug'] = $this->makeUniqueSlug(Post::class, $data['slug'] ?? $data['judul']);
         $data['user_id'] = $request->user()->id;
         Post::query()->create($data);
@@ -54,7 +58,11 @@ class PostController extends Controller
     public function update(PostRequest $request, Post $post): RedirectResponse
     {
         $data = $request->validated();
-        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita', $post->gambar);
+        try {
+            $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita', $post->gambar);
+        } catch (\Throwable $e) {
+            return $this->portalUploadFailure($request, $e);
+        }
         $data['slug'] = $this->makeUniqueSlug(Post::class, $data['slug'] ?? $data['judul'], $post->id);
         $post->update($data);
         return redirect()->route('admin.posts.index')->with('status', 'Berita/pengumuman berhasil diperbarui.');

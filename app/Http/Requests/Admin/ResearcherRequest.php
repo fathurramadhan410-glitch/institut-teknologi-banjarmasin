@@ -26,7 +26,7 @@ class ResearcherRequest extends FormRequest
             'bidang_keahlian' => ['nullable', 'string', 'max:255'],
             'faculty_id' => ['nullable', 'exists:faculties,id'],
             'foto' => ['nullable', 'string', 'max:255'],
-            'foto_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'foto_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }

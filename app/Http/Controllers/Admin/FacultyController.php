@@ -22,13 +22,17 @@ class FacultyController extends Controller
     }
     public function create(): View { return view('admin.faculties.create', ['faculty' => new Faculty()]); }
     public function store(FacultyRequest $request): RedirectResponse {
-        $data=$request->validated(); $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','fakultas'); $data['slug']=$this->makeUniqueSlug(Faculty::class,$data['slug'] ?? $data['nama']);
+        $data=$request->validated();
+        try { $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','fakultas'); } catch (\Throwable $e) { return $this->portalUploadFailure($request,$e); }
+        $data['slug']=$this->makeUniqueSlug(Faculty::class,$data['slug'] ?? $data['nama']);
         Faculty::query()->create($data);
         return redirect()->route('admin.faculties.index')->with('status','Fakultas berhasil ditambahkan.');
     }
     public function edit(Faculty $faculty): View { return view('admin.faculties.edit', compact('faculty')); }
     public function update(FacultyRequest $request, Faculty $faculty): RedirectResponse {
-        $data=$request->validated(); $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','fakultas',$faculty->gambar); $data['slug']=$this->makeUniqueSlug(Faculty::class,$data['slug'] ?? $data['nama'],$faculty->id);
+        $data=$request->validated();
+        try { $data=$this->syncPortalImage($data,$request,'gambar_file','gambar','fakultas',$faculty->gambar); } catch (\Throwable $e) { return $this->portalUploadFailure($request,$e); }
+        $data['slug']=$this->makeUniqueSlug(Faculty::class,$data['slug'] ?? $data['nama'],$faculty->id);
         $faculty->update($data);
         return redirect()->route('admin.faculties.index')->with('status','Fakultas berhasil diperbarui.');
     }
