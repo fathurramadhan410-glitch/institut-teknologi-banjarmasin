@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PostRequest;
 use App\Models\Post;
 use App\Support\GeneratesUniqueSlug;
+use App\Support\UploadsPortalMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,6 +14,7 @@ use Illuminate\View\View;
 class PostController extends Controller
 {
     use GeneratesUniqueSlug;
+    use UploadsPortalMedia;
 
     public function index(Request $request): View
     {
@@ -37,6 +39,7 @@ class PostController extends Controller
     public function store(PostRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita');
         $data['slug'] = $this->makeUniqueSlug(Post::class, $data['slug'] ?? $data['judul']);
         $data['user_id'] = $request->user()->id;
         Post::query()->create($data);
@@ -51,6 +54,7 @@ class PostController extends Controller
     public function update(PostRequest $request, Post $post): RedirectResponse
     {
         $data = $request->validated();
+        $data = $this->syncPortalImage($data, $request, 'gambar_file', 'gambar', 'berita', $post->gambar);
         $data['slug'] = $this->makeUniqueSlug(Post::class, $data['slug'] ?? $data['judul'], $post->id);
         $post->update($data);
         return redirect()->route('admin.posts.index')->with('status', 'Berita/pengumuman berhasil diperbarui.');
@@ -58,6 +62,7 @@ class PostController extends Controller
 
     public function destroy(Post $post): RedirectResponse
     {
+        $this->deletePortalImage($post->gambar, 'berita');
         $post->delete();
         return redirect()->route('admin.posts.index')->with('status', 'Berita/pengumuman berhasil dihapus.');
     }

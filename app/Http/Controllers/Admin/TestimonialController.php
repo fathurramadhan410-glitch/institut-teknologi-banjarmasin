@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TestimonialRequest;
 use App\Models\Testimonial;
+use App\Support\UploadsPortalMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TestimonialController extends Controller
 {
+    use UploadsPortalMedia;
+
     public function index(Request $request): View
     {
         $q = trim((string) $request->query('q', ''));
@@ -21,15 +24,18 @@ class TestimonialController extends Controller
     }
     public function create(): View { return view('admin.testimonials.create', ['testimonial' => new Testimonial()]); }
     public function store(TestimonialRequest $request): RedirectResponse {
-        Testimonial::query()->create($request->validated());
+        $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni');
+        Testimonial::query()->create($data);
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimoni berhasil ditambahkan.');
     }
     public function edit(Testimonial $testimonial): View { return view('admin.testimonials.edit', compact('testimonial')); }
     public function update(TestimonialRequest $request, Testimonial $testimonial): RedirectResponse {
-        $testimonial->update($request->validated());
+        $data = $this->syncPortalImage($request->validated(), $request, 'foto_file', 'foto', 'testimoni', $testimonial->foto);
+        $testimonial->update($data);
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimoni berhasil diperbarui.');
     }
     public function destroy(Testimonial $testimonial): RedirectResponse {
+        $this->deletePortalImage($testimonial->foto, 'testimoni');
         $testimonial->delete();
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimoni berhasil dihapus.');
     }

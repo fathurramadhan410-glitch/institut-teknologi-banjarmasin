@@ -34,6 +34,11 @@
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
             {{-- Kolom Kiri: Data Prodi & Prospek Karier --}}
             <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+                @if (!empty($program['gambar']))
+                    <x-card variant="outlined" class="p-0 overflow-hidden">
+                        <img src="{{ \App\Support\PortalMedia::url($program['gambar']) }}" alt="{{ $program['nama'] }}" onerror="this.style.display='none'" class="w-full h-48 object-cover">
+                    </x-card>
+                @endif
                 <x-card variant="subtle">
                     <h2 class="font-title text-title-lg text-light-on-surface">Data Program Studi</h2>
                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">

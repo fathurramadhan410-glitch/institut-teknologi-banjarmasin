@@ -61,7 +61,7 @@
                     <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">format_quote</span>
                 </div>
                 <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface">
-                    <img src="{{ asset($faculty['gambar']) }}" alt="{{ $faculty['dekan'] }}" class="w-full h-72 object-cover object-top">
+                    <img src="{{ \App\Support\PortalMedia::url($faculty['gambar'], 'images/dekan_ft.jpg') }}" alt="{{ $faculty['dekan'] }}" class="w-full h-72 object-cover object-top">
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                     <h3 class="font-title text-title-lg text-light-on-surface">{{ $faculty['dekan'] }}</h3>

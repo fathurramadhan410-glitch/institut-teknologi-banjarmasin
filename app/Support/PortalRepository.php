@@ -114,7 +114,7 @@ class PortalRepository
                             'tagline' => $meta['tagline'] ?? $r->deskripsi,
                             'sejarah' => $r->deskripsi ?: ($meta['sejarah'] ?? ''),
                             'gambar' => $r->gambar ?: ($meta['gambar'] ?? 'images/dekan_ft.jpg'),
-                            'visual' => $meta['visual'] ?? $meta['gambar'] ?? 'images/fak_teknik_lab.jpg',
+                            'visual' => $r->gambar ?: ($meta['visual'] ?? $meta['gambar'] ?? 'images/fak_teknik_lab.jpg'),
                             'icon' => $meta['icon'] ?? 'school',
                             'jumlah_prodi' => $prodiCount,
                         ]);
@@ -159,6 +159,7 @@ class PortalRepository
                             'kode' => $meta['kode'] ?? '-',
                             'masa_studi' => $meta['masa_studi'] ?? ($r->jenjang === 'S3' ? '6 Semester (48 SKS)' : ($r->jenjang === 'S2' ? '4 Semester (42 SKS)' : '8 Semester (144 SKS)')),
                             'akreditasi' => $r->akreditasi,
+                            'gambar' => $r->gambar,
                             'sk' => $meta['sk'] ?? 'BAN-PT / LAM',
                             'is_pascasarjana' => (bool) $r->is_pascasarjana,
                             'deskripsi' => $r->deskripsi,
@@ -576,6 +577,7 @@ class PortalRepository
                         'nama' => $t->nama,
                         'peran' => $t->peran,
                         'isi' => $t->isi,
+                        'foto' => $t->foto,
                     ]);
                 }
             } catch (Throwable) {

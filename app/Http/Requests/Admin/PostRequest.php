@@ -23,7 +23,7 @@ class PostRequest extends FormRequest
             'tipe' => ['required', Rule::in(['berita', 'pengumuman'])],
             'ringkasan' => ['nullable', 'string'],
             'isi' => ['required', 'string'],
-            'gambar' => ['nullable', 'string', 'max:255'],
+            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'published_at' => ['nullable', 'date'],
         ];
     }

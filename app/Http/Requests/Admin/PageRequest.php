@@ -21,7 +21,7 @@ class PageRequest extends FormRequest
             'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', Rule::unique('pages', 'slug')->ignore($id)],
             'judul' => ['required', 'string', 'max:255'],
             'isi' => ['nullable', 'string'],
-            'gambar' => ['nullable', 'string', 'max:255'],
+            'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

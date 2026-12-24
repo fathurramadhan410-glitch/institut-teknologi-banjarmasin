@@ -61,7 +61,7 @@
                         <a href="{{ route('berita.show', $post['slug']) }}" class="group h-full rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors flex flex-col justify-between">
                             <div>
                                 @if (!empty($post['gambar']))
-                                    <img src="{{ asset($post['gambar']) }}" alt="{{ $post['judul'] }}" class="w-full h-48 object-cover">
+                                    <img src="{{ \App\Support\PortalMedia::url($post['gambar'], 'images/berita_kampus.jpg') }}" alt="{{ $post['judul'] }}" class="w-full h-48 object-cover">
                                 @else
                                     <div class="w-full h-36 bg-navy-utama/5 border-b border-light-outline-variant flex items-center justify-center">
                                         <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">campaign</span>

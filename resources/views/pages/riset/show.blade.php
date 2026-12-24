@@ -100,7 +100,7 @@
                 <div class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
                     <span class="font-label text-label-md text-light-secondary">Penulis / Dosen</span>
                     <div class="flex items-center gap-gutter-md">
-                        <img src="{{ asset($publication['foto_dosen'] ?? 'images/dekan_ft.jpg') }}" alt="{{ $publication['dosen'] }}" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant bg-light-surface-container-low shrink-0">
+                        <img src="{{ \App\Support\PortalMedia::url($publication['foto_dosen'] ?? null, 'images/dekan_ft.jpg') }}" alt="{{ $publication['dosen'] }}" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant bg-light-surface-container-low shrink-0">
                         <div class="flex flex-col gap-0.5 min-w-0">
                             <p class="font-title text-title-md text-light-on-surface">{{ $publication['dosen'] }}</p>
                             <p class="font-body text-body-sm text-light-on-surface-variant">{{ $publication['jabatan_dosen'] ?? 'Dosen Peneliti' }}</p>

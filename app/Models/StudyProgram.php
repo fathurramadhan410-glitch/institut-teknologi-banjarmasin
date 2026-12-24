@@ -10,7 +10,7 @@ class StudyProgram extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['faculty_id','nama','slug','jenjang','akreditasi','deskripsi','prospek_karier','is_pascasarjana'];
+    protected $fillable = ['faculty_id','nama','slug','jenjang','akreditasi','deskripsi','gambar','prospek_karier','is_pascasarjana'];
 
     protected function casts(): array
     {

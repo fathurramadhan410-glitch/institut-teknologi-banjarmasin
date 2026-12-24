@@ -19,7 +19,7 @@
         <div class="relative min-h-[520px] lg:min-h-[560px] flex items-center">
             @foreach ($slides as $i => $slide)
                 <img
-                    src="{{ asset($slide['gambar']) }}"
+                    src="{{ \App\Support\PortalMedia::url($slide['gambar'], 'images/hero_kampus_1.jpg') }}"
                     alt="{{ $slide['alt'] }}"
                     x-show="active === {{ $i }}"
                     x-transition:enter="transition ease-out duration-500"
@@ -94,7 +94,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
                 <div class="lg:col-span-4">
                     <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low max-w-sm mx-auto lg:max-w-none">
-                        <img src="{{ asset($profile['rektor_foto']) }}" alt="{{ $profile['rektor_nama'] }}, {{ $profile['rektor_jabatan'] }}" class="w-full h-80 lg:h-96 object-cover object-top">
+                        <img src="{{ \App\Support\PortalMedia::url($profile['rektor_foto'] ?? null, 'images/rektor_portrait.jpg') }}" alt="{{ $profile['rektor_nama'] }}, {{ $profile['rektor_jabatan'] }}" class="w-full h-80 lg:h-96 object-cover object-top">
                     </div>
                 </div>
                 <div class="lg:col-span-8 flex flex-col gap-gutter-md">
@@ -122,7 +122,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
                     @foreach ($profile['pimpinan_utama'] as $leader)
                         <article class="h-full flex flex-col rounded-md overflow-hidden bg-light-surface border border-light-outline-variant">
-                            <img src="{{ asset($leader['foto']) }}" alt="{{ $leader['nama'] }}" class="w-full h-64 object-cover object-top bg-light-surface-container-low">
+                            <img src="{{ \App\Support\PortalMedia::url($leader['foto'] ?? null, 'images/rektor_portrait.jpg') }}" alt="{{ $leader['nama'] }}" class="w-full h-64 object-cover object-top bg-light-surface-container-low">
                             <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
                                 <span class="font-label text-label-sm text-light-secondary uppercase tracking-wide">{{ $leader['jabatan'] }}</span>
                                 <h4 class="font-title text-title-md text-light-on-surface">{{ $leader['nama'] }}</h4>
@@ -134,7 +134,7 @@
 
                 <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
                     <div class="flex items-center gap-gutter-md">
-                        <img src="{{ asset($profile['direktur_pascasarjana']['foto']) }}" alt="{{ $profile['direktur_pascasarjana']['nama'] }}" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant shrink-0">
+                        <img src="{{ \App\Support\PortalMedia::url($profile['direktur_pascasarjana']['foto'] ?? null, 'images/direktur_pascasarjana.jpg') }}" alt="{{ $profile['direktur_pascasarjana']['nama'] }}" class="w-16 h-16 rounded-full object-cover object-top border border-light-outline-variant shrink-0">
                         <div class="flex flex-col gap-0.5">
                             <span class="font-label text-label-sm text-light-secondary">Pimpinan Pascasarjana &amp; Lintas Disiplin</span>
                             <h4 class="font-title text-title-md text-light-on-surface">{{ $profile['direktur_pascasarjana']['nama'] }}</h4>
@@ -184,7 +184,7 @@
                 @foreach ($faculties as $faculty)
                     <article class="h-full flex flex-col justify-between rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors duration-150">
                         <div>
-                            <img src="{{ asset($faculty['visual'] ?? $faculty['gambar']) }}" alt="{{ $faculty['nama'] }} - fasilitas laboratorium" class="w-full h-44 object-cover">
+                            <img src="{{ \App\Support\PortalMedia::url($faculty['visual'] ?? $faculty['gambar'], 'images/fak_teknik_lab.jpg') }}" alt="{{ $faculty['nama'] }} - fasilitas laboratorium" class="w-full h-44 object-cover">
                             <div class="p-gutter-lg flex flex-col gap-gutter-xs">
                                 <span class="font-label text-label-sm text-light-secondary">{{ $faculty['short'] }}</span>
                                 <h3 class="font-title text-title-lg text-light-on-surface">{{ $faculty['nama'] }}</h3>
@@ -270,7 +270,7 @@
                 @if ($beritaUtama)
                     <a href="{{ route('berita.show', $beritaUtama['slug']) }}" class="group rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors flex flex-col">
                         @if (!empty($beritaUtama['gambar']))
-                            <img src="{{ asset($beritaUtama['gambar']) }}" alt="{{ $beritaUtama['judul'] }}" class="w-full h-56 lg:h-60 object-cover">
+                            <img src="{{ \App\Support\PortalMedia::url($beritaUtama['gambar'], 'images/berita_kampus.jpg') }}" alt="{{ $beritaUtama['judul'] }}" class="w-full h-56 lg:h-60 object-cover">
                         @endif
                         <div class="p-gutter-lg flex flex-col gap-gutter-sm">
                             <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ \Illuminate\Support\Carbon::parse($beritaUtama['published_at'])->locale('id')->translatedFormat('d F Y') }}</span>
@@ -316,7 +316,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg">
                 @foreach ($facilities as $facility)
                     <article class="rounded-md overflow-hidden bg-light-surface border border-light-outline-variant flex flex-col">
-                        <img src="{{ asset($facility['gambar']) }}" alt="{{ $facility['nama'] }}" class="w-full h-52 object-cover">
+                        <img src="{{ \App\Support\PortalMedia::url($facility['gambar'], 'images/fasilitas_lab_ai.jpg') }}" alt="{{ $facility['nama'] }}" class="w-full h-52 object-cover">
                         <div class="p-gutter-lg flex flex-col gap-gutter-xs">
                             <h3 class="font-title text-title-lg text-light-on-surface">{{ $facility['nama'] }}</h3>
                             <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ $facility['deskripsi'] }}</p>
@@ -328,9 +328,14 @@
                 @foreach ($testimonials as $testi)
                     <blockquote class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
                         <p class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty">&ldquo;{{ $testi['isi'] }}&rdquo;</p>
-                        <footer class="flex flex-col">
-                            <cite class="not-italic font-title text-title-md text-light-on-surface">{{ $testi['nama'] }}</cite>
-                            <span class="font-body text-body-sm text-light-on-surface-variant">{{ $testi['peran'] }}</span>
+                        <footer class="flex items-center gap-gutter-sm">
+                            @if (!empty($testi['foto']))
+                                <img src="{{ \App\Support\PortalMedia::url($testi['foto']) }}" alt="{{ $testi['nama'] }}" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0 bg-light-surface-container-low">
+                            @endif
+                            <div class="flex flex-col">
+                                <cite class="not-italic font-title text-title-md text-light-on-surface">{{ $testi['nama'] }}</cite>
+                                <span class="font-body text-body-sm text-light-on-surface-variant">{{ $testi['peran'] }}</span>
+                            </div>
                         </footer>
                     </blockquote>
                 @endforeach

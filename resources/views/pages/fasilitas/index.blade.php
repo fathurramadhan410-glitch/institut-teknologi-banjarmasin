@@ -41,7 +41,7 @@
                         x-transition
                         class="rounded-md overflow-hidden bg-light-surface border border-light-outline-variant flex flex-col"
                     >
-                        <img src="{{ asset($facility['gambar']) }}" alt="{{ $facility['nama'] }}" class="w-full h-56 object-cover">
+                        <img src="{{ \App\Support\PortalMedia::url($facility['gambar'], 'images/fasilitas_lab_ai.jpg') }}" alt="{{ $facility['nama'] }}" class="w-full h-56 object-cover">
                         <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
                             <div class="mb-1">
                                 <x-badge variant="publikasi">{{ $facility['kategori'] }}</x-badge>

@@ -21,7 +21,7 @@
             <article class="lg:col-span-8 flex flex-col gap-gutter-lg">
                 @if (!empty($post['gambar']))
                     <div class="rounded-lg overflow-hidden border border-light-outline-variant">
-                        <img src="{{ asset($post['gambar']) }}" alt="{{ $post['judul'] }}" class="w-full max-h-[460px] object-cover">
+                        <img src="{{ \App\Support\PortalMedia::url($post['gambar'], 'images/berita_kampus.jpg') }}" alt="{{ $post['judul'] }}" class="w-full max-h-[460px] object-cover">
                     </div>
                 @endif
 

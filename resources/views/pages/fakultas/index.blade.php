@@ -15,7 +15,7 @@
                     <article class="h-full rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors flex flex-col justify-between">
                         <div>
                             <div class="relative h-56 bg-light-surface-container-low border-b border-light-outline-variant">
-                                <img src="{{ asset($faculty['visual'] ?? $faculty['gambar']) }}" alt="{{ $faculty['nama'] }} - fasilitas laboratorium" class="w-full h-full object-cover">
+                                <img src="{{ \App\Support\PortalMedia::url($faculty['visual'] ?? $faculty['gambar'], 'images/fak_teknik_lab.jpg') }}" alt="{{ $faculty['nama'] }} - fasilitas laboratorium" class="w-full h-full object-cover">
                                 <div class="absolute top-3 right-3">
                                     <x-badge variant="numeric">{{ $faculty['jumlah_prodi'] }} Prodi</x-badge>
                                 </div>

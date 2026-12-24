@@ -12,7 +12,7 @@
     <label class="block font-label text-label-md mb-1.5">Foto Profil</label>
     @if ($researcher->foto)
       <div class="mb-3 flex items-center gap-3">
-        <img src="{{ asset($researcher->foto) }}" alt="Foto {{ $researcher->nama }}" class="w-16 h-16 rounded-lg object-cover border border-light-outline-variant bg-light-surface-container-low">
+        <img src="{{ \App\Support\PortalMedia::url($researcher->foto, 'images/rektor_portrait.jpg') }}" alt="Foto {{ $researcher->nama }}" onerror="this.style.display='none'" class="w-16 h-16 rounded-lg object-cover border border-light-outline-variant bg-light-surface-container-low">
         <span class="font-body text-body-sm text-light-on-surface-variant break-all">{{ $researcher->foto }}</span>
       </div>
     @endif

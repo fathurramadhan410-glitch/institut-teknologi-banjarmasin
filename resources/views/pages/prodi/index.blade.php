@@ -112,6 +112,9 @@
                     @foreach ($programs as $prodi)
                         <x-card variant="interactive" :href="route('prodi.show', $prodi['slug'])">
                             <div class="flex flex-col gap-gutter-sm">
+                                @if (!empty($prodi['gambar']))
+                                    <img src="{{ \App\Support\PortalMedia::url($prodi['gambar']) }}" alt="{{ $prodi['nama'] }}" onerror="this.style.display='none'" class="w-full h-36 object-cover rounded-md border border-light-outline-variant">
+                                @endif
                                 <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
                                     <x-badge :variant="in_array($prodi['jenjang'], ['S2', 'S3'], true) ? 'riset' : 'publikasi'">
                                         {{ $prodi['jenjang'] }}@if (!empty($prodi['gelar'])) • {{ $prodi['gelar'] }}@endif

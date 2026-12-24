@@ -12,7 +12,7 @@
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
             <div class="lg:col-span-4">
                 <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-                    <img src="{{ asset($profile['rektor_foto']) }}" alt="{{ $profile['rektor_nama'] }}" class="w-full h-80 lg:h-96 object-cover object-top">
+                    <img src="{{ \App\Support\PortalMedia::url($profile['rektor_foto'] ?? null, 'images/rektor_portrait.jpg') }}" alt="{{ $profile['rektor_nama'] }}" class="w-full h-80 lg:h-96 object-cover object-top">
                     <div class="p-gutter-md border-t border-light-outline-variant">
                         <p class="font-title text-title-md text-light-on-surface">{{ $profile['rektor_nama'] }}</p>
                         <p class="font-body text-body-sm text-light-secondary font-medium">{{ $profile['rektor_jabatan'] }}</p>
@@ -86,7 +86,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
                 @foreach ($profile['pimpinan_utama'] as $leader)
                     <article class="h-full rounded-md overflow-hidden bg-light-surface border border-light-outline-variant flex flex-col">
-                        <img src="{{ asset($leader['foto']) }}" alt="{{ $leader['nama'] }}" class="w-full h-72 object-cover object-top bg-light-surface-container-low">
+                        <img src="{{ \App\Support\PortalMedia::url($leader['foto'] ?? null, 'images/rektor_portrait.jpg') }}" alt="{{ $leader['nama'] }}" class="w-full h-72 object-cover object-top bg-light-surface-container-low">
                         <div class="p-gutter-md flex flex-col gap-1 flex-1">
                             <span class="font-label text-label-sm text-light-secondary uppercase tracking-wide">{{ $leader['jabatan'] }}</span>
                             <h3 class="font-title text-title-md text-light-on-surface">{{ $leader['nama'] }}</h3>
@@ -97,7 +97,7 @@
             </div>
 
             <div class="p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col md:flex-row items-start md:items-center gap-gutter-lg">
-                <img src="{{ asset($profile['direktur_pascasarjana']['foto']) }}" alt="{{ $profile['direktur_pascasarjana']['nama'] }}" class="w-28 h-28 rounded-lg object-cover object-top border border-light-outline-variant bg-light-surface shrink-0">
+                <img src="{{ \App\Support\PortalMedia::url($profile['direktur_pascasarjana']['foto'] ?? null, 'images/direktur_pascasarjana.jpg') }}" alt="{{ $profile['direktur_pascasarjana']['nama'] }}" class="w-28 h-28 rounded-lg object-cover object-top border border-light-outline-variant bg-light-surface shrink-0">
                 <div class="flex flex-col gap-gutter-xs flex-1">
                     <span class="font-label text-label-md text-light-secondary">Sekolah Pascasarjana &amp; Sekolah Interdisipliner</span>
                     <h3 class="font-headline text-headline-sm text-light-on-surface">{{ $profile['direktur_pascasarjana']['nama'] }}</h3>

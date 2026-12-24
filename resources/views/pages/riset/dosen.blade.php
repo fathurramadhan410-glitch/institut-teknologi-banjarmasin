@@ -55,17 +55,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
                     @foreach ($researchers as $dosen)
                         @php
-                            $rawFoto = ltrim((string) ($dosen['foto'] ?? ''), '/');
-                            if (empty($rawFoto)) {
-                                $fotoUrl = asset('images/rektor_portrait.jpg');
-                            } elseif (str_starts_with($rawFoto, 'http')) {
-                                $fotoUrl = $rawFoto;
-                            } elseif (str_starts_with($rawFoto, 'images/')) {
-                                $fotoUrl = asset($rawFoto);
-                            } else {
-                                $cleanPath = str_starts_with($rawFoto, 'storage/') ? substr($rawFoto, 8) : $rawFoto;
-                                $fotoUrl = \Illuminate\Support\Facades\Storage::disk('s3')->url($cleanPath);
-                            }
+                            $fotoUrl = \App\Support\PortalMedia::url($dosen['foto'] ?? null, 'images/rektor_portrait.jpg');
                         @endphp
                         <x-card variant="action">
                             <div class="flex flex-col gap-gutter-md">
