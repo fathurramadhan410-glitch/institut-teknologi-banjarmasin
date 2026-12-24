@@ -175,7 +175,7 @@
         </div>
     </section>
 
-    {{-- Grid 5 Fakultas & Sekolah Pascasarjana (foto lab/fasilitas, bukan foto dekan; pascasarjana foto gedung) --}}
+    {{-- Grid 5 Fakultas & Sekolah Pascasarjana --}}
     <section id="fakultas" class="py-gutter-xl lg:py-section bg-light-surface-container-low border-y border-light-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-lg lg:gap-gutter-xl">
             <x-section-header eyebrow="Struktur Akademik" title="5 Fakultas & Sekolah Pascasarjana" description="Pilihan disiplin ilmu teknik, komputasi, dan rekayasa terapan yang terakreditasi nasional dan bermitra dengan industri." :link-href="route('fakultas.index')" link-label="Lihat Semua Fakultas" />
@@ -184,7 +184,7 @@
                 @foreach ($faculties as $faculty)
                     <article class="h-full flex flex-col justify-between rounded-md overflow-hidden bg-light-surface border border-light-outline-variant hover:border-biru-aksen transition-colors duration-150">
                         <div>
-                            <img src="{{ \App\Support\PortalMedia::url($faculty['visual'] ?? $faculty['gambar'], 'images/fak_teknik_lab.jpg') }}" alt="{{ $faculty['nama'] }} - fasilitas laboratorium" class="w-full h-44 object-cover">
+                            @include('partials._faculty-visual', ['faculty' => $faculty, 'sizeClass' => 'w-full h-44'])
                             <div class="p-gutter-lg flex flex-col gap-gutter-xs">
                                 <span class="font-label text-label-sm text-light-secondary">{{ $faculty['short'] }}</span>
                                 <h3 class="font-title text-title-lg text-light-on-surface">{{ $faculty['nama'] }}</h3>

@@ -17,8 +17,11 @@ RUN npm ci && npm run build && rm -rf node_modules
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 
 RUN mkdir -p storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 8080
 
-CMD sh -c "php artisan config:clear && php artisan route:clear && php artisan view:clear && php-fpm -t && nginx -t && php-fpm -D && nginx -g 'daemon off;'"
+CMD sh -c "php-fpm -D && nginx -g 'daemon off;'"
+
+

@@ -114,7 +114,7 @@ class PortalRepository
                             'tagline' => $meta['tagline'] ?? $r->deskripsi,
                             'sejarah' => $r->deskripsi ?: ($meta['sejarah'] ?? ''),
                             'gambar' => $r->gambar ?: ($meta['gambar'] ?? 'images/dekan_ft.jpg'),
-                            'visual' => $r->gambar ?: ($meta['visual'] ?? $meta['gambar'] ?? 'images/fak_teknik_lab.jpg'),
+                            'visual' => $r->cover_path ?: null,
                             'icon' => $meta['icon'] ?? 'school',
                             'jumlah_prodi' => $prodiCount,
                         ]);
@@ -128,6 +128,7 @@ class PortalRepository
         $programs = collect(PortalFallbackData::studyPrograms());
         return collect(PortalFallbackData::faculties())->map(function ($f) use ($programs) {
             $f['jumlah_prodi'] = $programs->where('faculty_slug', $f['slug'])->count();
+            $f['visual'] = null;
             return $f;
         });
     }

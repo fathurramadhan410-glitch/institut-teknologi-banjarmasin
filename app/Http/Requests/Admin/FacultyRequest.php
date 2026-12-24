@@ -22,6 +22,7 @@ class FacultyRequest extends FormRequest
             'dekan' => ['nullable', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'gambar_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'cover_file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 }

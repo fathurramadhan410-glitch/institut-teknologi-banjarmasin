@@ -10,7 +10,7 @@ class Faculty extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nama','slug','dekan','deskripsi','gambar'];
+    protected $fillable = ['nama','slug','dekan','deskripsi','gambar','cover_path'];
 
     public function studyPrograms(): HasMany
     {
